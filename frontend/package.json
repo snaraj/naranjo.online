@@ -17,8 +17,8 @@
   "devDependencies": {
     "@playwright/test": "1.65.0",
     "@sveltejs/vite-plugin-svelte": "7.3.1",
-    "svelte": "5.57.3",
-    "svelte-check": "4.7.8",
+    "svelte": "5.60.2",
+    "svelte-check": "4.7.9",
     "typescript": "6.0.3",
     "vite": "8.3.6"
   }
