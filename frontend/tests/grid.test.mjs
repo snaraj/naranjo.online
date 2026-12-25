@@ -78,6 +78,26 @@ test('day arithmetic is UTC calendar arithmetic and survives month ends', () => 
   assert.equal(addDays('not-a-date', 1), '');
 });
 
+/* addDays remembers the days it has spelled (issue 427). It must answer as the
+ * plain calendar walk does, whether a day is asked for first or again, and
+ * after more days than it holds. */
+test('addDays spells every day as the calendar walk does, first asked and asked again', () => {
+  const walk = (date, days) => {
+    const parsed = new Date(`${date}T00:00:00Z`);
+    return Number.isNaN(parsed.getTime())
+      ? ''
+      : new Date(Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate() + days)).toISOString().slice(0, 10);
+  };
+  const dates = ['2024-02-29', '2025-03-09', '2026-12-31', '1970-01-01', '1999-12-31', '2100-02-28', '2026-02-30', '2026-13-01', '2026-1-5', '', 'x'];
+  for (const pass of ['first', 'again']) {
+    for (const date of dates) {
+      for (let days = -800; days <= 800; days += 1) {
+        assert.equal(addDays(date, days), walk(date, days), `${date} ${days >= 0 ? '+' : ''}${days}, ${pass}`);
+      }
+    }
+  }
+});
+
 test('weekStartsOn is the one Sunday-start convention every column reads (issue 189)', () => {
   assert.equal(
     weekStartsOn,

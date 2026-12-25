@@ -145,16 +145,26 @@ export const pendingWeeks = 53;
 
 /* addDays walks a calendar date forward in UTC. Dates in this file are plain
  * calendar labels, never instants, so UTC arithmetic keeps them stable in
- * every visitor's time zone. */
+ * every visitor's time zone.
+ *
+ * Each day is spelled once (issue 427): the trackers lay the same two years of
+ * days several times for one payload, and spelling them was two thirds of that
+ * work. The bound is over ten years of days. */
+const spelledDays = new Map<number, string>();
 export function addDays(date: string, days: number): string {
-  const parsed = new Date(`${date}T00:00:00Z`);
-  if (Number.isNaN(parsed.getTime())) {
+  const moved = Date.parse(`${date}T00:00:00Z`) + days * 86_400_000;
+  if (Number.isNaN(moved)) {
     return '';
   }
-  const moved = new Date(
-    Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate() + days)
-  );
-  return moved.toISOString().slice(0, 10);
+  let spelled = spelledDays.get(moved);
+  if (spelled === undefined) {
+    spelled = new Date(moved).toISOString().slice(0, 10);
+    if (spelledDays.size >= 4096) {
+      spelledDays.clear();
+    }
+    spelledDays.set(moved, spelled);
+  }
+  return spelled;
 }
 
 /* seriesCells turns a start date plus daily magnitudes into grid cells. */
