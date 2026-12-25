@@ -1168,6 +1168,7 @@
      1440x1920: its last row is its first, every repeat is a fold rather than
      a cut (2.6 and 1.4 a pixel now, against 2.0 and 0.9 between neighbours). */
   --keep-texture-wall-night: url('./assets/images/keep/wall-night.webp');
+  --keep-texture-wall-night-phone: url('./assets/images/keep/wall-night-phone.webp');
   --keep-texture-wall-day: url('./assets/images/keep/wall-day.webp');
   --keep-wall-tile: 1440px 1920px;
   /* The colour under the night wall, its own mean, for the moment before the
@@ -1330,6 +1331,25 @@
   --gallery-stage-ground: var(--palette-projection-ground);
   --keep-sheet: var(--keep-texture-wall-night);
   --keep-sheet-ground: var(--palette-keep-wall-night);
+}
+
+/* A PHONE'S NIGHT WALL (issue 428). A phone never shows the right of the
+ * 1440px tile, yet decoded all of it. It gets the tile's first 976px and, for
+ * the repeat under the frame's left edge, its last 32px, at the same scale:
+ * the same stones in the same places, 30% less to decode.
+ *
+ * Asked of the SCREEN, not the window, so turning the phone or resizing a
+ * window never swaps the wall or downloads the second one: a phone is 480px
+ * across at most, whichever way it is held (iOS states the upright width in
+ * both, Android the current one). The 1008px is the tile's own width and no
+ * layout breakpoint: a wider sheet, such as a phone asking for the desktop
+ * site, keeps the full wall, and so does an engine that cannot read the
+ * query. */
+@media ((max-device-width: 480px) or (max-device-height: 480px)) and (max-width: 1008px) {
+  :root:not([data-sky='day']) {
+    --keep-sheet: var(--keep-texture-wall-night-phone);
+    --keep-wall-tile: 1008px 1920px;
+  }
 }
 
 * {

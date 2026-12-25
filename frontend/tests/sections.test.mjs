@@ -901,15 +901,22 @@ test('the sheet is an opaque wall in every reading mode and filters nothing behi
   // Sharp, not pixelated (owner, 2026-10-19: "less pixelated and more sharp").
   assert.doesNotMatch(sheet, /image-rendering: pixelated;/, 'the wall is drawn in square pixels again');
   /* The wall's own ceiling, as every asset class carries one: exactly the
-     two tiles, WebP, each within 192 KiB (193,088 and 100,012 bytes as
+     two tiles and the night one's cut for a phone, WebP, each within 192 KiB (193,088 and 100,012 bytes as
      drawn since each is its photograph over its own mirror, 2026-11-02), so
      a sharper or larger wall is a decision rather than drift. The tile is
      drawn at the mirrored file's own proportion, 1440x1920, so the fold
      lands on the repeat; the browser lanes measure the seam itself. */
   assert.match(styles, /--keep-wall-tile: 1440px 1920px;/, 'the wall is not drawn at its mirrored tile’s size, so the repeat cuts it');
+  /* A phone's cut is chosen by the screen, never the window alone, so turning
+     the phone does not fetch a second wall (issue 428). */
+  assert.match(
+    styles,
+    /@media \(\(max-device-width: 480px\) or \(max-device-height: 480px\)\) and \(max-width: 1008px\) \{\s*:root:not\(\[data-sky='day'\]\) \{\s*--keep-sheet: var\(--keep-texture-wall-night-phone\);\s*--keep-wall-tile: 1008px 1920px;\s*\}\s*\}/,
+    'a phone’s wall is not chosen by its screen, or is drawn at a size other than its own'
+  );
   const wallDir = new URL('../src/assets/images/keep/', import.meta.url);
-  assert.deepEqual((await readdir(wallDir)).sort(), ['wall-day.webp', 'wall-night.webp']);
-  for (const name of ['wall-day.webp', 'wall-night.webp']) {
+  assert.deepEqual((await readdir(wallDir)).sort(), ['wall-day.webp', 'wall-night-phone.webp', 'wall-night.webp']);
+  for (const name of ['wall-day.webp', 'wall-night-phone.webp', 'wall-night.webp']) {
     const bytes = await readFile(new URL(name, wallDir));
     assert.ok(bytes.length <= 192 * 1024, `${name} is ${bytes.length} bytes, past the wall's 192 KiB ceiling`);
     assert.equal(bytes.subarray(0, 4).toString('latin1') + bytes.subarray(8, 12).toString('latin1'), 'RIFFWEBP', `${name} is not a WebP`);
