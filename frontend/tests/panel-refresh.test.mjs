@@ -3,10 +3,16 @@
  * real behavioral tests of watchPanel — no browser, no wall clock, no
  * sleeping, and no nondeterminism. */
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
+import { bossTickerProps } from '../src/lib/bossLog.ts';
+import { chronicleAdapter, chronicleProps } from '../src/lib/chronicle.ts';
+import { projectsCommitsProps } from '../src/lib/commits.ts';
 import {
   panelEnvelopeSchema,
+  panelKinds,
+  panelReadTimeoutMs,
   panelRefreshIntervalMs,
   watchPanel
 } from '../src/lib/panels.ts';
@@ -514,4 +520,237 @@ test('two readers of one panel share one loop, and the loop stops with its last 
   assert.deepEqual(right.canceled, [], 'one host leaving cancels nothing of the other');
   stopRight();
   assert.deepEqual(right.canceled, [0]);
+});
+
+/* AN UNCHANGED PAYLOAD COSTS NOTHING TO DRAW (issue 427). Every tab reads every
+ * panel each thirty seconds, and most answers carry what is already drawn. The
+ * loop says so by handing over the SAME data object, and the diagram's adapter
+ * works its props out again only for a new one. The payloads are the embedded
+ * snapshots, so what is compared is what the origin serves. */
+const snapshot = async (id, kind) => ({
+  schema: panelEnvelopeSchema,
+  id,
+  kind,
+  title: id,
+  status: 'stale',
+  ...JSON.parse(await readFile(new URL(`../../internal/panels/snapshots/${id}.json`, import.meta.url), 'utf8'))
+});
+const served = {
+  activity: await snapshot('vcs-activity', panelKinds.vcsActivity),
+  usage: await snapshot('token-usage', panelKinds.tokenUsage),
+  projects: await snapshot('coding-projects', panelKinds.codingProjects),
+  bosses: await snapshot('boss-log', panelKinds.bossLog)
+};
+
+/* watched drives one panel over a list of answers, one per tick, and returns
+ * what the loop delivered. An answer is an envelope, or an Error to throw. */
+async function watched(id, answers) {
+  const host = fakeHost();
+  const seen = [];
+  let at = 0;
+  host.respond = () => {
+    const answer = answers[at];
+    at += 1;
+    if (answer instanceof Error) {
+      throw answer;
+    }
+    return { ok: true, json: async () => structuredClone(answer) };
+  };
+  const stop = watchPanel(id, (envelope) => seen.push(envelope), { host });
+  await flush();
+  while (at < answers.length) {
+    host.scheduled[0].callback();
+    await flush();
+  }
+  stop();
+  return seen;
+}
+
+test('a read that says the same thing delivers the same data object, whatever its timestamp and status', async () => {
+  const later = '2026-12-25T00:01:00Z';
+  const changed = structuredClone(served.activity);
+  changed.data.totalContributions += 1;
+  const seen = await watched('vcs-activity', [
+    served.activity,
+    served.activity,
+    { ...served.activity, generatedAt: later },
+    { ...served.activity, status: 'ok' },
+    new Error('network down'),
+    { ...served.activity, status: 'ok' },
+    changed
+  ]);
+  assert.equal(seen.length, 7, 'an unchanged answer was not delivered, so nothing that ages can move');
+  for (const [index, envelope] of seen.slice(0, 6).entries()) {
+    assert.equal(envelope.data, seen[0].data, `delivery ${index} brought a new object for the same payload`);
+    assert.ok(index === 0 || envelope !== seen[index - 1], 'a delivery reused the envelope, so its adapter would not run');
+  }
+  assert.equal(seen[2].generatedAt, later, 'the new timestamp was dropped with the unchanged payload');
+  assert.deepEqual(
+    seen.slice(3, 6).map((envelope) => envelope.status),
+    ['ok', 'stale', 'ok'],
+    'the status of an unchanged payload stopped moving'
+  );
+  assert.notEqual(seen[6].data, seen[0].data);
+  assert.deepEqual(seen[6].data, changed.data, 'a changed payload was not delivered as it was served');
+});
+
+test('the diagram is worked out again for a new payload or a new UTC day, and for nothing else', async () => {
+  const adapt = chronicleAdapter();
+  /* A day no snapshot reaches past, so the calendar ends on the clock's day. */
+  const day = Object.values(served).map((envelope) => envelope.generatedAt.slice(0, 10)).sort().at(-1);
+  const morning = new Date(`${day}T08:00:00Z`);
+  const envelopes = [served.activity, served.usage, served.projects];
+  const first = adapt(envelopes, morning);
+  assert.deepEqual(first, chronicleProps(envelopes, morning));
+  const drawn = Object.keys(first).filter((key) => key !== 'status' && key !== 'generatedAt');
+
+  /* Every drawn prop is the same value or object, so nothing under it runs. */
+  const moved = [{ ...served.activity, status: 'ok', generatedAt: '2026-12-25T00:01:00Z' }, { ...served.usage }, { ...served.projects }];
+  const evening = new Date(`${day}T23:59:59Z`);
+  const again = adapt(moved, evening);
+  for (const key of drawn) {
+    assert.equal(again[key], first[key], `an unchanged payload worked out "${key}" again`);
+  }
+  assert.equal(again.status, 'ok', 'the status of an unchanged payload is not shown');
+  assert.equal(again.generatedAt, '2026-12-25T00:01:00Z', 'the timestamp of an unchanged payload is not shown');
+  assert.deepEqual(again, chronicleProps(moved, evening), 'the clock changes something within one day, and the held props hide it');
+
+  /* Midnight, with nothing else changed. */
+  const midnight = new Date(evening.getTime() + 1000);
+  const tomorrow = adapt(moved, midnight);
+  assert.notEqual(tomorrow.days, first.days, 'the calendar did not turn over with the UTC day');
+  assert.deepEqual(tomorrow, chronicleProps(moved, midnight));
+  assert.ok(tomorrow.days[tomorrow.lastDay].date > first.days[first.lastDay].date);
+
+  /* Each payload in its turn, and a panel that has nothing any more. */
+  for (const index of [0, 1, 2]) {
+    const other = [...moved];
+    other[index] = { ...moved[index], data: structuredClone(moved[index].data) };
+    const before = adapt(moved, midnight);
+    assert.notEqual(adapt(other, midnight).days, before.days, `a new payload in slot ${index} was not drawn`);
+    const gone = [...moved];
+    gone[index] = null;
+    assert.deepEqual(adapt(gone, midnight), chronicleProps(gone, midnight));
+    gone[index] = { ...moved[index], kind: '', status: 'unavailable', data: null };
+    assert.deepEqual(adapt(gone, midnight), chronicleProps(gone, midnight), 'a failed panel reads as one still on its way');
+  }
+  assert.equal(adapt([null, null, null], midnight), null);
+});
+
+test('a usage window that says when it resets does not make the held diagram wrong', () => {
+  const day = served.activity.data.endDate;
+  const usage = structuredClone(served.usage);
+  usage.data.sources[0].windows = [
+    { period: 'week', inputTokens: 1, outputTokens: 2, utilizationPct: 40, resetsAt: new Date(Date.now() + 90 * 60_000).toISOString() }
+  ];
+  const envelopes = [served.activity, usage, served.projects];
+  const props = chronicleProps(envelopes, new Date(`${day}T08:00:00Z`));
+  assert.ok(props.accounts[0].facts.length > 0);
+  /* The day is the adapter's only clock because no figure here ages by the
+     minute. One that starts to must widen the adapter's key. */
+  assert.doesNotMatch(JSON.stringify(props), /resets in|\bago\b/, 'the diagram shows an age that the held props would freeze');
+});
+
+test('the ages in the stream move while the payload does not', async () => {
+  const seen = await watched('vcs-activity', [served.activity, served.activity, served.activity]);
+  const newest = Date.parse(served.activity.data.recentCommits[0].at);
+  const ages = seen.map((envelope, index) => projectsCommitsProps([null, envelope], new Date(newest + (index + 3) * 60_000)).rows);
+  assert.deepEqual(
+    ages.map((rows) => rows.find((row) => row.kind !== 'private').age),
+    ['3m ago', '4m ago', '5m ago'],
+    'an unchanged payload froze the ages drawn from it'
+  );
+});
+
+/* The loop keeps one payload for as long as it does not change, so an adapter
+ * that wrote into it would spoil every later delivery. */
+test('no adapter writes into the payload it reads', () => {
+  const frozen = (value) => {
+    if (typeof value === 'object' && value !== null) {
+      Object.values(value).forEach(frozen);
+      Object.freeze(value);
+    }
+    return value;
+  };
+  const { activity, usage, projects, bosses } = frozen(structuredClone(served));
+  const now = new Date(`${activity.data.endDate}T12:00:00Z`);
+  assert.ok(chronicleProps([activity, usage, projects], now));
+  assert.ok(projectsCommitsProps([projects, activity], now).rows.length > 0);
+  assert.ok(bossTickerProps(bosses, new Map()).items.length > 0);
+});
+
+/* The two components on that path. Deep state would hand every adapter a new
+ * proxy for the same payload; props read straight from the one object they
+ * arrive in would all move when the timestamp does. The browser lanes measure
+ * the result; these name the line. */
+test('the host keeps payloads raw, and the diagram takes each prop as a value of its own', async () => {
+  const source = (name) => readFile(new URL(`../src/lib/components/${name}.svelte`, import.meta.url), 'utf8');
+  const block = await source('Block');
+  assert.equal(block.match(/\$state\.raw\b/g)?.length, 3);
+  assert.doesNotMatch(block, /\$state(?!\.raw\b)/, 'Block.svelte keeps something in deep state again');
+  assert.match(await source('Chronicle'), /const \{[^}]*\bdays\b[^}]*\} = \$derived\(given\);/);
+});
+
+/* EVERY READ ENDS (issue 427). A connection that went quiet used to hold the
+ * loop's one in-flight slot for good, so its panel never read again. The
+ * transport here is the production one over a stubbed fetch and clock. */
+test('a read that never settles is aborted, logged, and tried again on the next tick', async (t) => {
+  const realFetch = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = realFetch;
+  });
+  const logged = t.mock.method(console, 'error', () => {});
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const never = (signal) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+  let reads = 0;
+  let answer;
+  globalThis.fetch = async (_, { signal }) => {
+    reads += 1;
+    return answer(signal);
+  };
+  const ok = async () => ({ ok: true, json: async () => ({ ...structuredClone(served.activity), status: 'ok' }) });
+
+  const { fetcher: _, ...host } = fakeHost();
+  const seen = [];
+  answer = ok;
+  const stop = watchPanel('vcs-activity', (envelope) => seen.push(envelope), { host });
+  await flush();
+  assert.equal(seen[0].status, 'ok');
+
+  /* Once with no answer at all, once with a body that stops part-way. */
+  for (const stalled of [never, async (signal) => ({ ok: true, json: () => never(signal) })]) {
+    const before = { seen: seen.length, reads, logs: logged.mock.callCount() };
+    answer = stalled;
+    host.scheduled[0].callback();
+    await flush();
+    host.scheduled[0].callback();
+    await flush();
+    assert.equal(reads, before.reads + 1, 'a second read was stacked behind the stalled one');
+    t.mock.timers.tick(panelReadTimeoutMs - 1);
+    await flush();
+    assert.equal(seen.length, before.seen, 'the read was cut before its time');
+
+    t.mock.timers.tick(1);
+    await flush();
+    assert.equal(seen.length, before.seen + 1, 'the read never ended');
+    assert.equal(seen.at(-1).status, 'stale');
+    assert.equal(seen.at(-1).data, seen[0].data, 'the last good payload did not outlive the timeout');
+    assert.equal(logged.mock.callCount(), before.logs + 1);
+    assert.match(logged.mock.calls.at(-1).arguments[0], /"vcs-activity" failed to load/);
+    assert.equal(logged.mock.calls.at(-1).arguments[1].name, 'TimeoutError', 'the log does not say it was a timeout');
+    assert.equal(reads, before.reads + 1, 'a timeout was retried at once rather than on the next tick');
+
+    answer = ok;
+    host.scheduled[0].callback();
+    await flush();
+    assert.equal(seen.at(-1).status, 'ok', 'the panel did not recover once the origin did');
+  }
+  stop();
+});
+
+test('the limit on a read leaves a slow first load room, and frees the slot before the third tick', () => {
+  /* The whole cold page with four payloads at the origin's cap, at 400 kbps. */
+  const slowestFirstLoadMs = (2_900_000 / 50_000) * 1000;
+  assert.ok(panelReadTimeoutMs > slowestFirstLoadMs * 1.4, 'a slow phone would have its first load cut short');
+  assert.ok(panelReadTimeoutMs < 3 * panelRefreshIntervalMs);
 });

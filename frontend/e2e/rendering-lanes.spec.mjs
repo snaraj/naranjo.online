@@ -3035,6 +3035,59 @@ test('a refresh drops the reading rather than re-pointing it at a different day 
   await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
+/* THE OTHER HALF (issue 427). Every panel is read again each thirty seconds,
+ * and most answers carry the payload already drawn. Such a refresh may move the
+ * timestamp and the status the panel publishes; it draws nothing in the diagram
+ * and leaves the reader on their day. A read that fails is the same: the last
+ * good payload stands. */
+test('a refresh whose payload is unchanged draws nothing and keeps the day being read (issue 427)', async ({ page }) => {
+  const stamps = ['2026-12-01T00:00:00Z', '2026-12-01T00:01:00Z'];
+  let served = 0;
+  let failing = false;
+  await page.route('**/api/panels/vcs-activity', async (route) => {
+    if (failing) {
+      await route.abort();
+      return;
+    }
+    const response = await route.fetch({ headers: { ...route.request().headers(), 'if-none-match': '' } });
+    const envelope = { ...(await response.json()), status: 'ok', generatedAt: stamps[Math.min(served, 1)] };
+    served += 1;
+    await route.fulfill({ json: envelope });
+  });
+  await visit(page);
+  const panel = page.locator('.panel-shell').filter({ has: page.locator('.chronicle') });
+  const chart = page.locator('.chronicle-chart');
+  await chart.scrollIntoViewIfNeeded();
+  await diagramAtRest(page);
+  await expect(panel).toHaveAttribute('data-panel-generated-at', stamps[0]);
+  const last = Number(await chart.getAttribute('aria-valuemax'));
+  await scrubTo(page, last - 1);
+  await expect(chart).toHaveAttribute('aria-valuenow', String(last - 1));
+  await page.evaluate(() => {
+    window.__drawn = 0;
+    new MutationObserver((records) => (window.__drawn += records.length)).observe(
+      window.document.querySelector('.chronicle'),
+      { subtree: true, childList: true, attributes: true, characterData: true }
+    );
+  });
+  const refresh = () => page.evaluate(() => window.document.dispatchEvent(new Event('visibilitychange')));
+  const undisturbed = async (what) => {
+    expect(await page.evaluate(() => window.__drawn), `${what} drew the diagram again`).toBe(0);
+    await expect(chart, `${what} dropped the day being read`).toHaveAttribute('aria-valuenow', String(last - 1));
+    await expect(chart).toHaveAttribute('data-scrubbing', 'true');
+  };
+
+  await refresh();
+  await expect(panel, 'the new timestamp never reached the page').toHaveAttribute('data-panel-generated-at', stamps[1]);
+  await undisturbed('a new timestamp');
+
+  failing = true;
+  await refresh();
+  await expect(panel, 'a failed read did not mark the panel stale').toHaveAttribute('data-panel-status', 'stale');
+  await undisturbed('a failed read');
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
+
 test('a finger taps a day and the answer stays, without taking the page its scroll (owner 2026-09-11, issue 316; 2026-10-16)', async ({
   page,
   isMobile,

@@ -183,6 +183,16 @@ function sourceLabelOf(set: CalendarSet): string {
   return set.key;
 }
 
+/* What the props say about when they were read, which is all of them that can
+ * change while the payloads do not. */
+function freshness(envelopes: readonly (PanelEnvelope | null)[]): Pick<ChronicleProps, 'status' | 'generatedAt'> {
+  const [activityEnvelope = null, usageEnvelope = null] = envelopes;
+  return {
+    status: activityEnvelope?.status ?? usageEnvelope?.status ?? 'unavailable',
+    generatedAt: activityEnvelope?.generatedAt ?? usageEnvelope?.generatedAt
+  };
+}
+
 export function chronicleProps(
   envelopes: readonly (PanelEnvelope | null)[],
   now: Date = new Date()
@@ -360,8 +370,7 @@ export function chronicleProps(
   const months = reference === undefined ? [] : monthTicks(reference.columns, anchor).map((tick) => ({ column: tick.column, label: tick.abbrev }));
 
   return {
-    status: activityEnvelope?.status ?? usageEnvelope?.status ?? 'unavailable',
-    generatedAt: activityEnvelope?.generatedAt ?? usageEnvelope?.generatedAt,
+    ...freshness(envelopes),
     days,
     /* The calendar's weeks; while either calendar panel is still in flight,
        the year it will fill, so the graph and the calendar hold their boxes
@@ -378,5 +387,26 @@ export function chronicleProps(
     lastDay: last,
     emptyNote: chronicleEmptyNote,
     ariaLabel: 'Trackers over the past year'
+  };
+}
+
+/* The adapter the block binds: chronicleProps, worked out again only when a
+ * payload or the UTC day changed (issue 427). Every tab re-reads its panels
+ * every thirty seconds and most answers carry the payload already drawn;
+ * watchPanel hands those over as the SAME data object, and the same props then
+ * leave the diagram, and the day a reader is on, alone. The status and the
+ * timestamp are read again on every delivery. The day is the only clock
+ * chronicleProps reads; a figure that ages by the minute needs a wider key. */
+export function chronicleAdapter(): (
+  envelopes: readonly (PanelEnvelope | null)[],
+  now?: Date
+) => ChronicleProps | null {
+  let held: { key: readonly unknown[]; props: ChronicleProps | null } | null = null;
+  return (envelopes, now = new Date()) => {
+    const key = [now.toISOString().slice(0, 10), ...envelopes.flatMap((envelope) => [envelope?.kind, envelope?.data])];
+    if (held === null || key.length !== held.key.length || key.some((part, index) => part !== held?.key[index])) {
+      held = { key, props: chronicleProps(envelopes, now) };
+    }
+    return held.props === null ? null : { ...held.props, ...freshness(envelopes) };
   };
 }
