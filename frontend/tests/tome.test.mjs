@@ -5,6 +5,7 @@
  * the chain hanging as a chain does, from its hasp to its staple, below the
  * straight line between them, its links alternating at an even pitch. */
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import {
   baseBook,
@@ -175,4 +176,15 @@ test('a leaf’s folio is its number in roman numerals, written small', () => {
   );
   assert.equal(toRoman(40), 'xl');
   assert.equal(toRoman(1994), 'mcmxciv');
+});
+
+/* Every canvas of the tome is drawn on the CPU (issue 428): one left on the
+ * graphics processor makes the page wait for it to be read back each time it
+ * is used, 13.5 times a step while the column is dragged. */
+test('the tome draws every canvas where it is read, so a drag never waits on the graphics processor', async () => {
+  const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+  const [drawing, tome] = await Promise.all([read('../src/lib/tomeDraw.ts'), read('../src/lib/components/Tome.svelte')]);
+  assert.match(tome, /const cpu: CanvasRenderingContext2DSettings = \{ willReadFrequently: true \};/);
+  const asked = [...`${drawing}${tome}`.matchAll(/getContext\('2d'(?:, ([^)]+))?\)/g)].map(([, how]) => how);
+  assert.deepEqual([...new Set(asked)].sort(), ['cpu', '{ willReadFrequently: true }'], 'a canvas of the tome is left on the graphics processor');
 });
