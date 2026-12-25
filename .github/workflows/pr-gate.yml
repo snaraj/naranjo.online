@@ -193,7 +193,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: '1.26.10'
+          go-version: '1.26.12'
           check-latest: false
           # The build cache spares recompiling unchanged packages; every
           # `go test` below passes -count=1, so no cached RESULT ever stands in
@@ -207,7 +207,7 @@ jobs:
         run: |
           test "$(node --version)" = "v24.22.1"
           test "$(npm --version)" = "11.19.1"
-          test "$(GOTOOLCHAIN=local go env GOVERSION)" = "go1.26.10"
+          test "$(GOTOOLCHAIN=local go env GOVERSION)" = "go1.26.12"
       - name: Build and check Svelte
         working-directory: frontend
         run: |
