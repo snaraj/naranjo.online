@@ -7,6 +7,31 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.105] - 2026-12-25
+
+### Security
+
+- The server is built with Go 1.26.12, which fixes four high-severity
+  vulnerabilities in the standard library of Go 1.26.10: CVE-2026-97044,
+  CVE-2026-97048, CVE-2026-97049 and CVE-2026-97053, in `net/http` and
+  `mime/multipart`. The weekly release audit found them in the published
+  0.1.104 image on 2026-12-21, and no release still on 1.26.10 could pass the
+  publisher's own image scan (#425).
+- The frontend is built with Vite 8.4.4. Vite 8.3.6's development server could
+  run code sent to it over a network (CVE-2026-140097, critical). This
+  repository starts that server on 127.0.0.1 only, and it is not part of the
+  published image (#425).
+- Code scanning runs on the CodeQL action 4.39.7, which stops credentials given
+  to its `init` step from leaking into later steps, debug artifacts or caches
+  (GHSA-r4rr-x8p7-qv2x). This repository gives it none (#425).
+
+### Changed
+
+- Svelte 5.61.1, svelte-check 4.8.1, the Svelte plugin for Vite 7.3.3 and
+  Playwright 1.66.1; and in the workflows, setup-go 7.1.0, setup-node 7.2.0,
+  the dependency review action 5.0.1, create-github-app-token 3.5.0 and the
+  cosign installer 4.1.4. Nothing a visitor sees changes (#425).
+
 ## [0.1.104] - 2026-11-10
 
 ### Security
