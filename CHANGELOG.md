@@ -7,6 +7,20 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.106] - 2026-12-25
+
+### Changed
+
+- First visits on slow links open sooner. The reading font's latin file no
+  longer carries the variations of its width axis, which nothing on the page
+  uses: 38,312 bytes instead of 90,096. The page waits for that file before it
+  mounts, and it draws every weight exactly as before (#428).
+- J rests while he is off the screen and goes on from the same pose when the
+  reader comes back, so a page left open further down uses less of the
+  processor (#428).
+- Dragging the column no longer waits on the graphics processor for the
+  tome's stone and wood grain (#428).
+
 ## [0.1.105] - 2026-12-25
 
 ### Security
