@@ -37,7 +37,7 @@ RUN npm run build
 
 # The Go battery runs once: these stages name no target, so every target
 # platform shares them rather than testing once per architecture.
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.26.10-trixie@sha256:7202554ed358a37f41c44e4910ae29bbc5ef0715f289ac637218adbb0ca132dd AS backend-source
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.26.12-trixie@sha256:b2c8c53becd3d01a624909c470eb30447fd04bbdd6785b24dfc6ec9842f73045 AS backend-source
 ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local
 WORKDIR /src

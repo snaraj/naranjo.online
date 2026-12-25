@@ -173,10 +173,12 @@
   const cursorValue = $derived(cursor === null ? null : (layer?.series.values[cursor] ?? null));
   /* The reading above the cursor stays inside the graph's box at either end,
      by its own width — measured from its box once its new words are in
-     (the update runs before the text is written, so the measurement waits
-     for the end of that same update), rather than reported a frame later by
-     an observer: either way a reading that grew longer was clamped by the
-     width of the one before it and ran past the graph. */
+     (Svelte 5.61.1 runs this update after the text is written, earlier
+     versions before it, so the measurement waits for the end of that same
+     update and holds in either order), rather than reported a frame later by
+     an observer: measured sooner or later than that, a reading that grew
+     longer was clamped by the width of the one before it and ran past the
+     graph. */
   function placeStamp(node: HTMLElement, at: { x: number; width: number; words: string }): { update: (next: typeof at) => void } {
     const place = ({ x, width }: typeof at): void => {
       queueMicrotask(() => {

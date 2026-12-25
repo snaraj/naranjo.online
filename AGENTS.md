@@ -18,7 +18,7 @@ the owner. In order:
    verify remote facts directly (`gh pr view`, `git ls-remote`).
 3. Verify identity and tooling: `gh auth status` shows the owner's
    account; commits carry the noreply identity per "Commit identity
-   mechanics"; know CI's pinned toolchain (Go 1.26.10, Node 24.22.1,
+   mechanics"; know CI's pinned toolchain (Go 1.26.12, Node 24.22.1,
    npm 11.19.1 — the gate verifies these exactly).
 4. Survey the live state yourself: `gh issue list`, `gh pr list` —
    including the open-agent-PR count against the PR budget below.
@@ -815,7 +815,7 @@ repair its own protection, an inexact receipt is an intentional Ready blocker.
   finds, each module in its own process, all at once (issue #296) — `gitleaks
   git` over full history, `gitleaks dir`), `dependency-review` (PRs only;
   fails on high severity), `application` (toolchain pinned AND verified — Node
-  24.22.1, npm 11.19.1, Go 1.26.10; npm and Go build caches, never a cached
+  24.22.1, npm 11.19.1, Go 1.26.12; npm and Go build caches, never a cached
   test result; frontend check/test/build; gofmt/vet/tests/race; the coverage
   floor; on main pushes, the measured totals handed over as the
   `coverage-totals` artifact), `chart` (the four chart pin scripts; helm lint
