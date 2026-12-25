@@ -12288,6 +12288,47 @@ for (const width of [1440, 390]) {
   });
 }
 
+/* J RESTS WHERE NOBODY CAN SEE HIM (issue 428). His sprite repaints at every
+ * frame, so off the screen his three animations are paused, and back on it
+ * they go on from the moment they stopped rather than from where the clock
+ * has moved on to. */
+test('J pauses off the screen and goes on from the same pose when the reader returns (issue 428)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page);
+  const flight = () =>
+    page.evaluate(() =>
+      window.document
+        .querySelector('.j-flight')
+        .getAnimations({ subtree: true })
+        .map((animation) => ({ state: animation.playState, at: Number(animation.currentTime) }))
+    );
+  const states = async () => [...new Set((await flight()).map(({ state }) => state))].join();
+  await expect.poll(states, 'J is not flying while he is on the screen').toBe('running');
+  await page.evaluate(() => window.scrollTo(0, window.document.documentElement.scrollHeight));
+  await expect.poll(states, 'J flies on where nobody can see him').toBe('paused');
+  const left = await flight();
+  expect(left, 'J no longer flies with three animations').toHaveLength(3);
+  await page.waitForTimeout(1000);
+  expect(await flight(), 'J moved while he was paused').toEqual(left);
+  const back = await page.evaluate(async () => {
+    const mark = window.document.querySelector('.j-flight');
+    window.scrollTo(0, 0);
+    const opened = performance.now();
+    for (;;) {
+      const animations = mark.getAnimations({ subtree: true });
+      if (animations.every((animation) => animation.playState === 'running') || performance.now() - opened > 5000) {
+        return { waited: performance.now() - opened, flight: animations.map((animation) => ({ state: animation.playState, at: Number(animation.currentTime) })) };
+      }
+      await new Promise((done) => requestAnimationFrame(done));
+    }
+  });
+  back.flight.forEach(({ state, at }, index) => {
+    expect(state, 'J did not fly on when the reader came back').toBe('running');
+    expect(at, 'J started over instead of going on').toBeGreaterThanOrEqual(left[index].at);
+    expect(at - left[index].at, 'J jumped ahead instead of going on from his pose').toBeLessThanOrEqual(back.waited + 50);
+  });
+});
+
 /* THE WALL REPEATS DOWN THE PAGE WITHOUT A LINE (owner, 2026-11-02: "I don't
  * like this hard background cutoff where you can see the image just
  * copy/pasted with a hard edge"). Each wall tile was cut where it repeats: its
