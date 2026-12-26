@@ -16,6 +16,7 @@ import {
   panelRefreshIntervalMs,
   watchPanel
 } from '../src/lib/panels.ts';
+import { knownSourceKeys } from '../src/lib/token-usage.ts';
 
 /* flush drains the microtask queue so an awaited fetch settles before the
  * assertion reads its effect. */
@@ -525,21 +526,42 @@ test('two readers of one panel share one loop, and the loop stops with its last 
 /* AN UNCHANGED PAYLOAD COSTS NOTHING TO DRAW (issue 427). Every tab reads every
  * panel each thirty seconds, and most answers carry what is already drawn. The
  * loop says so by handing over the SAME data object, and the diagram's adapter
- * works its props out again only for a new one. The payloads are the embedded
- * snapshots, so what is compared is what the origin serves. */
-const snapshot = async (id, kind) => ({
+ * works its props out again only for a new one. */
+const envelopeOf = (id, kind, data) => ({
   schema: panelEnvelopeSchema,
   id,
   kind,
   title: id,
+  generatedAt: '2026-08-06T09:00:00Z',
   status: 'stale',
-  ...JSON.parse(await readFile(new URL(`../../internal/panels/snapshots/${id}.json`, import.meta.url), 'utf8'))
+  data
 });
 const served = {
-  activity: await snapshot('vcs-activity', panelKinds.vcsActivity),
-  usage: await snapshot('token-usage', panelKinds.tokenUsage),
-  projects: await snapshot('coding-projects', panelKinds.codingProjects),
-  bosses: await snapshot('boss-log', panelKinds.bossLog)
+  activity: envelopeOf('vcs-activity', panelKinds.vcsActivity, {
+    totalContributions: 10,
+    weeks: [[1, 0, 3, 2, 0, 1, 0], [0, 1, 0, 2, 0, 0, 0]],
+    endDate: '2026-08-06',
+    streak: 1,
+    recentCommits: [{ repo: 'fixture', sha: 'a'.repeat(40), message: 'a change (#1)', at: '2026-08-06T08:00:00Z' }]
+  }),
+  usage: envelopeOf('token-usage', panelKinds.tokenUsage, {
+    sources: [
+      {
+        label: knownSourceKeys[0],
+        windows: [{ period: 'week', inputTokens: 1, outputTokens: 2 }],
+        stats: [{ key: 'lifetime', label: 'Lifetime', unit: 'tokens', value: 1_000 }],
+        series: { startDate: '2026-08-01', totals: [5, 0, 7, 1, 2, 3] }
+      }
+    ]
+  }),
+  projects: envelopeOf('coding-projects', panelKinds.codingProjects, {
+    repos: [{ name: 'fixture', description: '', stars: 0, pushedAt: '2026-08-01T00:00:00Z', closedPulls: 3 }]
+  }),
+  bosses: envelopeOf('boss-log', panelKinds.bossLog, {
+    account: 'fixture',
+    skills: [],
+    bosses: [{ name: 'Fixture', kc: 1, rank: 2 }]
+  })
 };
 
 /* watched drives one panel over a list of answers, one per tick, and returns
@@ -596,8 +618,7 @@ test('a read that says the same thing delivers the same data object, whatever it
 
 test('the diagram is worked out again for a new payload or a new UTC day, and for nothing else', async () => {
   const adapt = chronicleAdapter();
-  /* A day no snapshot reaches past, so the calendar ends on the clock's day. */
-  const day = Object.values(served).map((envelope) => envelope.generatedAt.slice(0, 10)).sort().at(-1);
+  const day = served.activity.data.endDate;
   const morning = new Date(`${day}T08:00:00Z`);
   const envelopes = [served.activity, served.usage, served.projects];
   const first = adapt(envelopes, morning);
