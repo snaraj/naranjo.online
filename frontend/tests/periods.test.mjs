@@ -5,7 +5,7 @@
  * THE WINDOWING SUITE THAT USED TO LIVE HERE IS GONE, deliberately. It pinned
  * a closed range vocabulary, the week arithmetic behind each range, the
  * per-panel coverage window of issue 268, and the two sentences under a
- * windowed graph. The ledger redesign (owner directive, 2026-09-03, issue
+ * windowed graph. The ledger redesign (2026-09-03, issue
  * 287) retired every reader of those — the range control, the lens control
  * and the per-panel window went with UsageTracker, ActivityTracker and
  * StatTracker — and SPEC §8.8 replaces the coverage window with ONE shared

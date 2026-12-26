@@ -165,9 +165,8 @@ describe('loadPanel', () => {
     assert.equal(calls, 1);
   });
 
-  // "A data-retrieval failure logs an error … it is not an expected state a
-  // visitor manages with a manual refresh control" (owner directive, issue
-  // 179, which retired that control). Executed against a captured
+  // Retrieval errors are logged without a manual refresh control (issue 179).
+  // Executed against a captured
   // console.error rather than trusted from the shape of the catch block.
   it('logs an error for every fault, and stays silent on a real read (issue 179)', async () => {
     const faults = [

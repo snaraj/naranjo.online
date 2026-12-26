@@ -1,5 +1,5 @@
-// livedata_test covers the two producers the owner's live-data directive
-// added — the credentialed contribution calendar and the repository-metadata
+// livedata_test covers the two producers added for live data — the credentialed
+// contribution calendar and the repository-metadata
 // panel — plus the admission hardening that stopped a figure nobody measured
 // from being published as a zero.
 //
@@ -834,7 +834,7 @@ func listingAnswer(rows ...listedRepo) string {
 }
 
 // queriedRepo is one row of a CREDENTIALED repository answer: the same facts
-// the listing carries plus the two the owner's columns added (issue #317).
+// the listing carries plus the two the extra columns added (issue #317).
 type queriedRepo struct {
 	name        string
 	private     bool
@@ -1213,8 +1213,8 @@ func figureOf(value int64) *int64 { return &value }
 // listing, not a listing with a bad row.
 //
 // This tier is where the retired "a name is never the document's to choose"
-// rule now lives: the name IS the document's — that is the owner's
-// dynamic-roster ruling (issue 281) — and what makes it safe is the account
+// rule now lives: the name IS the document's — that is the dynamic roster rule (issue
+// 281) — and what makes it safe is the account
 // pin, the name grammar, and the privacy check standing in front of it.
 func TestTheRepositoryListingFailsClosed(t *testing.T) {
 	t.Parallel()
@@ -2498,7 +2498,7 @@ func TestTheHistoryRequestIsBoundedByRecency(t *testing.T) {
 // TestTheCommitRoundIsTwoDocumentsAndNeverMore drives the whole round over the
 // wire: discovery, then history, then the merged list — with the request count
 // pinned, because "never one call per repository per refresh" is the rate
-// property the owner's ruling rests on.
+// property the rule depends on.
 func TestTheCommitRoundIsTwoDocumentsAndNeverMore(t *testing.T) {
 	t.Parallel()
 	repos := make([]fixtureContributionRepo, 0, maxHistoryRepositories)

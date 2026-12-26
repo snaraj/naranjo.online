@@ -1,4 +1,4 @@
-/* The gallery's mosaic (owner, 2026-11-02, issue 399, mock 06). The claim is
+/* The gallery's mosaic (2026-11-02, issue 399, mock 06). The claim is
  * that every page of one to five tiles fills its rows to the edge, with no
  * hole, at the reading width and on a phone. It is proved by laying each
  * pattern into a simulated grid exactly as CSS grid's auto-placement does —

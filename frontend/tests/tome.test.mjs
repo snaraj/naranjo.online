@@ -1,4 +1,4 @@
-/* THE CHAINED TOME (owner, 2026-10-20: T3, "the corbel"). Its pure half is
+/* THE CHAINED TOME (T3, corbel mount, 2026-10-20). Its pure half is
  * pinned here as arithmetic: which leaves an opening shows, so every account
  * is read and none twice; the corbel stepping in course by course at every
  * width; the cloth hanging the same on every load and inside its desk; and
@@ -134,8 +134,8 @@ test('the links alternate face-on and edge-on at an even pitch, each turned to p
   assert.equal(chainLinks(catenary([0, 0], [4, 0], 1.1), thickness).links.length, 3, 'a short chain has fewer than three links');
 });
 
-/* THE BOOK SAYS IT HAS MORE LEAVES (owner, 2026-11-02, issue 399: "this is a
- * book, so use that"). The stacks along the open leaves count LEAVES — on a
+/* THE BOOK SAYS IT HAS MORE LEAVES (2026-11-02, issue 399). The stacks along the
+ * open leaves count LEAVES — on a
  * spread a turned pair is two edges, as it is two leaves — at the first, a
  * middle and the last opening, on a phone and on a spread, and never more
  * than the cap however long the book. */

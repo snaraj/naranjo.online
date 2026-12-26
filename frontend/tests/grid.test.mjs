@@ -119,7 +119,7 @@ test('every calendarColumns window opens on the weekStartsOn weekday, whatever w
   }
 });
 
-// The direction the owner's reference designs draw: a series younger than
+// The direction the reference designs draw: a series younger than
 // its window front-pads with DATED absences, never a blank hole — "before
 // the series existed" still names a real calendar day.
 test('calendarColumns front-pads a series younger than its window with dated absences (issue 189)', () => {
@@ -288,7 +288,7 @@ test('thousands grouping is locale-independent', () => {
   assert.equal(formatWhole(1234567), '1,234,567');
 });
 
-/* Human-readable magnitudes (owner directive, 2026-08-25: a heatmap cell read
+/* Human-readable magnitudes (2026-08-25: a heatmap cell read
  * "627,742,457 on Aug 11" while the sentence under the same graph read "7.7B
  * tokens over 15 days" — two ways of writing one number, on one card). This
  * is the ONE implementation both readings now come from; lib/token-usage's
@@ -361,8 +361,8 @@ test('the calendar window is exactly the shipped year of weeks', () => {
 
 // The series arrives from a capture file on the owner's machine, through a
 // snapshot, through the origin, into this DOM — so every string on that path
-// has to reach the page as TEXT and never as markup (owner directive,
-// 2026-08-24). The browser lanes prove the rendered result; this proves the
+// has to reach the page as TEXT and never as markup (2026-08-24). The browser lanes
+// prove the rendered result; this proves the
 // label builder hands a payload string back verbatim. (The component half —
 // no {@html} — follows the calendar into the Chronicle: activity.test.mjs.)
 test('a cell label carries a payload string verbatim, never sanitised', () => {

@@ -487,13 +487,13 @@ describe('isValidCommitSha / commitShaUrl', () => {
   });
 });
 
-/* The contribution calendar is drawn inside the Chronicle now (owner
-   direction, 2026-10-16): the year's cells under the token lines, one
+/* The contribution calendar is drawn inside the Chronicle now (2026-10-16): the year's
+ * cells under the token lines, one
    timeline. Its own component, its shared grid and its block binding retired
    with that direction; the Chronicle is read here for the pins that were
    always about the panel rather than the grid (no label, no stale line, no
-   docking). The log that used to ride under it is Ongoing Work's stream (owner,
-   2026-11-02, issue #399), drawn by Stream — read here too, because the rows
+   docking). The log that used to ride under it is Ongoing Work's stream (2026-11-02,
+   issue #399), drawn by Stream — read here too, because the rows
    and the reserve are still this payload's and the pins that describe them
    belong beside the admission they come from. */
 const [chronicle, stream, manifest, helpers, sheet] = await Promise.all([
@@ -532,13 +532,13 @@ test('the adapter renders the figures, the strip, and the noun the panel always 
     data: goodActivity
   };
   const rendered = contributionCalendarProps([envelope, null]);
-  /* No panel label (owner directive, 2026-09-04, issue 294): the envelope's
+  /* No panel label (2026-09-04, issue 294): the envelope's
      title names one host and the calendar opens on a token series, so the
      adapter hands the shell no title at all rather than a false one. */
   assert.equal(rendered.title, undefined, 'the commit block grew a panel label back');
   assert.equal(rendered.status, 'ok');
   assert.equal(rendered.generatedAt, '2026-08-11T00:12:00Z');
-  /* AND NO READING SENTENCE (owner directive, 2026-09-12, issue 323). The two
+  /* AND NO READING SENTENCE (2026-09-12, issue 323). The two
      headline figures became the calendar's own caption at issue 287 and left
      the page altogether here: "1,287 contributions · 9-day streak" over a grid
      that draws every one of those days is the same fact twice, and the
@@ -593,11 +593,11 @@ test('a stalled payload draws its missing days as dated absences up to today, an
   };
   const now = new Date('2026-09-03T10:00:00Z');
   const rendered = contributionCalendarProps([envelope, null], now);
-  /* THE LINE IS GONE, THE WINDOW IS NOT (owner directive, 2026-09-12, issue
+  /* THE LINE IS GONE, THE WINDOW IS NOT (2026-09-12, issue
      323). Issue 285's repair was two halves: the window trails the reader's
      today so every day past the payload's end is a dated absence the reader
-     can SEE growing, and the head carried a sentence dating the payload. The
-     owner removed the sentence after reading it on the live page; the half
+     can SEE growing, and the head carried a sentence dating the payload. The sentence
+     was removed; the half
      that draws the gap is the half that was doing the work, and it is measured
      in full below. */
   assert.equal(rendered.staleNote, undefined, 'the calendar composed a stale line again');
@@ -665,7 +665,7 @@ const activityWith = (count) => ({
 });
 
 test('an empty stream says so instead of showing invented history', () => {
-  /* The rows are Ongoing Work's stream (owner, 2026-11-02, issue #399), so the
+  /* The rows are Ongoing Work's stream (2026-11-02, issue #399), so the
      empty branch is Stream's: the shown feed's own words (issue #401), in the
      same reserve the list would fill, and the stream opens on the commits. */
   assert.match(stream, /\{#if filtered\.length === 0\}\s*<p class="stream-note">\{filteredEmpty\}<\/p>/);
@@ -678,7 +678,7 @@ test('an empty stream says so instead of showing invented history', () => {
   assert.deepEqual(empty.rows, []);
   assert.equal(empty.status, 'unavailable');
   /* The calendar's own empty face is unchanged, and it still hands the shell
-     no title (owner directive, 2026-09-04, issue 294). */
+     no title (2026-09-04, issue 294). */
   const noCalendar = contributionCalendarProps([null, null]);
   assert.equal(noCalendar.sets[0].emptyNote, 'activity data unavailable');
   assert.equal(noCalendar.title, undefined, 'an empty calendar block grew a panel label');
@@ -686,8 +686,7 @@ test('an empty stream says so instead of showing invented history', () => {
 });
 
 test('the stream reserves one page of entries at a fixed pitch, and the pitch is arithmetic (issue #399)', () => {
-  /* FIVE A PAGE (owner, 2026-11-02: "Keep it at 5 entries with sleek
-     pagination"), and the list reserves exactly that page before a payload
+  /* FIVE A PAGE (2026-11-02), and the list reserves exactly that page before a payload
      lands — the count is the adapter's, handed to the component as data and
      set on the stream as the one custom property the reserve multiplies. */
   assert.equal(streamPageRows, 5);
@@ -714,7 +713,7 @@ test('the stream reserves one page of entries at a fixed pitch, and the pitch is
   const pitchRem = length('line') + length('sub') + 2 * length('pad');
   assert.ok(pitchRem >= floorRem, `the entry pitch (${pitchRem}rem) dropped under the touch floor`);
   assert.match(ruleIn(streamStyle, '.stream-title'), /min-block-size: var\(--control-target\);/);
-  /* The separator is PAINTED, never a border (owner directive, 2026-08-25; a
+  /* The separator is PAINTED, never a border (2026-08-25; a
      twig since 2026-10-19): a border adds its pixel to every entry and five of
      them overflow a reserve exactly five entries tall. The last entry of a
      page draws none. */
@@ -810,8 +809,8 @@ test('the stream pages and filters with the shared pure functions, and persists 
   assert.match(stream, /<Pager page=\{at\} \{pages\} previousLabel="Newer entries" nextLabel="Older entries"/);
 });
 
-/* THE SHORT IDENTITY IS ON EVERY ENTRY (owner direction, 2026-10-16: "give
- * more information"), at the entry's end. Never hidden by CSS, which would
+/* THE SHORT IDENTITY IS ON EVERY ENTRY (2026-10-16), at the entry's end. Never
+ * hidden by CSS, which would
  * leave it in the accessibility tree — it is rendered unconditionally and
  * hidden nowhere. */
 test('every entry renders its short identity, and nothing hides it', () => {
@@ -852,7 +851,7 @@ test('every entry href is built by the validated helpers, and the component buil
     }
   ]);
   const [badRepo, noReference, referenced, shaOnly, badSha] = hostile.rows;
-  /* THE REPOSITORY IS A LINK AGAIN (owner, 2026-11-02, issue #399: the entry's
+  /* THE REPOSITORY IS A LINK AGAIN (2026-11-02, issue #399: the entry's
      byline), built by the validated slug helper and nothing else, so a hostile
      name is text with no address and poisons the entry's subject link too. */
   assert.equal(badRepo.source.text, 'evil.com/x', 'the text still renders, as text');
@@ -899,7 +898,7 @@ test('every entry href is built by the validated helpers, and the component buil
   assert.match(stream, /const uid = \$props\.id\(\);/, 'the ids are not unique to the instance');
 });
 
-/* THE SECTION SPEAKS NO FRESHNESS LINE (owner ruling, 2026-09-12, on the live
+/* THE SECTION SPEAKS NO FRESHNESS LINE (2026-09-12, on the live
  * page: "DATA THROUGH SEP 12, 2026 · LAST CAPTURE JUST NOW" goes). It composed
  * one from whichever of its two envelopes had something to say; the figures in
  * both columns are dated in their own rows, and an unavailable panel still
@@ -974,8 +973,8 @@ test('activity sources stay local-origin and provider-neutral', () => {
 
 test('the manifest mounts the chronicle exactly once, bound to the calendar’s two panels', async () => {
   /* The fences retired with the table-of-contents App (issue 165): the
-     manifest IS the mount list, so the pin lives on it. What moved (owner
-     design decision, 2026-09-11, issue 318) is WHICH section the calendar is
+     manifest IS the mount list, so the pin lives on it. What moved (2026-09-11, issue
+     318) is WHICH section the calendar is
      in: it led a COMMITS section of its own since issue 287 and is a TRACKER
      now, between the token board and the game ticker. What did NOT move is how
      many panels its block reads — two, because the segmented control cycles
@@ -983,8 +982,8 @@ test('the manifest mounts the chronicle exactly once, bound to the calendar’s 
      series. Exactly one block module does that binding, and the stack lists it
      exactly once.
 
-     The calendar is drawn INSIDE the chronicle now (owner direction,
-     2026-10-16): the token lines over the year's cells, one timeline, one
+     The calendar is drawn INSIDE the chronicle now (2026-10-16): the token lines over
+     the year's cells, one timeline, one
      cursor. The chronicle reads the calendar's two panels in the
      calendar's own order, named once, so the two cannot disagree. */
   const importLines = manifest.match(
@@ -1011,7 +1010,7 @@ test('the manifest mounts the chronicle exactly once, bound to the calendar’s 
     /panelsBlock\(\s*'tracker-chronicle',\s*Chronicle,\s*chroniclePanelIds,/
   );
   // …plus the projects panel, for the pull requests its repositories closed
-  // (owner direction, 2026-10-16: "Pull Requests Closed").
+  // (2026-10-16: "Pull Requests Closed").
   assert.match(
     chronicleAdapter,
     /export const chroniclePanelIds: readonly string\[\] = \[\.\.\.calendarPanelIds, codingProjectsPanelId\];/

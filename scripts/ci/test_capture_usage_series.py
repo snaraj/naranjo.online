@@ -5498,7 +5498,7 @@ class RawIdentityTest(unittest.TestCase):
                 self.assertEqual(capture_usage_series.raw_model_identity(value), self.BUCKET)
 
     def test_an_identifier_shaped_value_that_is_not_a_model_is_kept_as_itself(self):
-        # The DECIDED boundary (owner ruling 2026-10-13, issue #371 review
+        # The DECIDED boundary (2026-10-13, issue #371 review
         # F1): every model ever used is recorded, so ANY identifier-shaped
         # value is kept; telling a model from a session-like token is not
         # this function's job. The end-to-end half — recorded locally, never

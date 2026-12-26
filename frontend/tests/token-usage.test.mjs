@@ -44,8 +44,8 @@ import {
   pendingWeeks
 } from '../src/lib/grid.ts';
 
-/* THE BOARD'S FIGURES REACH THE PAGE THROUGH THE CHRONICLE (owner direction,
- * 2026-10-16). The board of cards, its daily lines and the cycling calendar
+/* THE BOARD'S FIGURES REACH THE PAGE THROUGH THE CHRONICLE (2026-10-16). The board of
+ * cards, its daily lines and the cycling calendar
  * the tracker used to own were three components; the Chronicle draws their
  * figures, facts and model rows on one timeline now, read off this module's
  * tokenBoardProps by lib/chronicle.ts, and the three components retired. So
@@ -53,7 +53,7 @@ import {
  * rule it always did — and the component pins that described behaviour the
  * Chronicle shares (the shell, the slider, the CSP-safe custom properties, the
  * absence sweeps) read Chronicle.svelte instead — and the accounts' leaves,
- * since the accounts became the chained tome (owner, 2026-10-20), read the
+ * since the accounts became the chained tome (2026-10-20), read the
  * tome the Chronicle hands them to.
  *
  * styles.css joins it because the page-level tokens these figures are drawn
@@ -167,7 +167,7 @@ describe('formatTokenCount', () => {
     // "627,742,457". One function is what makes those the same reading, so
     // this pin drives both names across the whole interesting range rather
     // than trusting the delegation to stay.
-    /* RE-AIMED at the spelling the board reads (owner directive, 2026-09-11):
+    /* RE-AIMED at the spelling the board reads (2026-09-11):
        formatTokenCount is formatMagnitudeFixed, which keeps the decimal place
        a column of figures needs. The claim is unchanged and is asserted on the
        property that matters — both names pick the SAME UNIT through the same
@@ -298,10 +298,10 @@ describe('tokenUsageSources admission', () => {
 describe('the board of cards: source contract', () => {
   it('renders inside the shared PanelShell with the envelope status and age, and nothing in its head', () => {
     assert.match(chronicle, /import PanelShell from '\.\/PanelShell\.svelte'/);
-    /* THE HEAD IS EMPTY (owner directive, 2026-09-12, issue 323). The board's
+    /* THE HEAD IS EMPTY (2026-09-12, issue 323). The board's
        title row said "TOKEN USAGE" under a section head that already says so,
-       and its end column carried the data-through line; the owner removed
-       both, so the shell is handed status and provenance and nothing it could
+       and its end column carried the data-through line; both were removed, so the shell
+       is handed status and provenance and nothing it could
        draw. Status stays MACHINE-readable — data-panel-status is what a lane
        or a later presentation reads — and that is asserted below. */
     assert.equal(
@@ -311,7 +311,7 @@ describe('the board of cards: source contract', () => {
     );
     assert.match(chronicle, /<\/PanelShell>/);
     assert.ok(!chronicle.includes('staleNote'), 'the chronicle still carries a stale-note prop');
-    // No panel offers a manual refresh any more (owner directive, issue 179):
+    // No panel offers a manual refresh any more (issue 179):
     // this panel hands its shell no refresher and holds no watcher handle of
     // its own — the block host enrols it through watchPanel, which keeps
     // itself current, and a failed read logs an error instead of waiting on
@@ -344,8 +344,8 @@ describe('the board of cards: source contract', () => {
     assert.match(tome, /const leaves = \$derived\(tomeLeaves\(accounts\)\);/);
     assert.match(tome, /\{#each leaves as leaf, index \(`\$\{leaf\.kind\}-\$\{leaf\.account\.key\}`\)\}/);
     assert.match(tome, /leaf\.account\.label/);
-    /* THE BOOK SAYS IT HAS MORE LEAVES (owner, 2026-11-02, issue 399: "this is
-       a book, so use that"): one stack of edges for the leaves still to turn
+    /* THE BOOK SAYS IT HAS MORE LEAVES (2026-11-02, issue 399): one stack of edges for
+   the leaves still to turn
        and one for those turned, counted by lib/tome.ts (executed in
        tests/tome.test.mjs), and a folio in every leaf's foot — decoration to
        assistive technology, out of the flow so no leaf grows. No dots, no
@@ -478,7 +478,7 @@ describe('the board of cards: source contract', () => {
     assert.equal(bareSource.note, tokenUsageSourceEmptyNote);
     assert.equal(tokenUsageSourceEmptyNote, 'No usage recorded for this source yet.');
     /* AND THE DASH IS THE PAGE'S ONE MARK, not two hyphens beside a column of
-       real figures (owner directive, 2026-09-11). */
+       real figures (2026-09-11). */
     assert.equal(unknownFigure, '\u2014');
   });
 
@@ -504,8 +504,8 @@ describe('the board of cards: source contract', () => {
        measure the reading after its words are in, so it calls setProperty
        itself — the same custom property, the same CSSOM write.
 
-       The share is a UNITLESS fraction since the bar became a sword (owner,
-       2026-10-19: "we should have swords"): the stylesheet multiplies the
+       The share is a UNITLESS fraction since the bar became a sword (2026-10-19):
+       the stylesheet multiplies the
        blade's length by it, and a percentage there is not a number calc() can
        multiply a length by. The percentage the adapter composes is divided
        once, here, and nowhere else (sections.test.mjs holds the sword). */
@@ -523,10 +523,8 @@ describe('the board of cards: source contract', () => {
   });
 
   it('composes no turn and no per-card paint, and names every card', () => {
-    /* "THESE SHOULDN'T CHANGE COLOUR WHEN I CLICK ON THEM" (owner directive,
-       2026-09-11, issue 316) took the control; "everything should follow the
-       same pattern" (2026-09-12, issue 323) took the rhythm the control used
-       to toggle. The board that drew the cards retired on 2026-10-16; what
+    /* Issue 316 retired the control on 2026-09-11. Issue 323 removed its alternating
+   colours on 2026-09-12. The board that drew the cards retired on 2026-10-16; what
        the adapter still composes carries no turn copy and no flag on any card
        that would let one be painted differently from the cards beside it. */
     assert.doesNotMatch(helper, /boardTurnLabel|boardReturnLabel/, 'the adapter still writes turn copy');
@@ -554,7 +552,7 @@ describe('the board of cards: source contract', () => {
 
   it('puts the chronicle’s reading on its chart, for a finger and a keyboard alike', () => {
     /* CARRIED FROM THE DAILY LINE (issue 316) to the Chronicle's chart, which
-       has the same behaviour (owner direction, 2026-10-16): the chart is the
+       has the same behaviour (2026-10-16): the chart is the
        control a reader scrubs, so it is a slider with a focus stop and a key
        handler, its pointer half is the gesture layer's, it hands the page its
        vertical scroll, it wears the site's focus ring, and it is taller than
@@ -579,8 +577,8 @@ describe('the board of cards: source contract', () => {
   });
 
   it('prints no hint, no chip and no caption on the board or its shell', () => {
-    /* THE BOARD SAYS WHAT IT MEASURED AND NOTHING ELSE (owner directive,
-       2026-09-11): no turn hint beside the cards, no refresh or records or
+    /* THE BOARD SAYS WHAT IT MEASURED AND NOTHING ELSE (2026-09-11): no turn hint beside
+ * the cards, no refresh or records or
        categories chip, no caption under a chart, and no legend spelling the
        accounting classes out a second time. Swept over the component, the
        adapter and the sheet together, because a retired chrome word coming
@@ -622,14 +620,14 @@ describe('manifest mount', () => {
   it('lists this block exactly once, bound to its panel id', () => {
     /* The fences retired with the table-of-contents App (issue 165): the
        manifest IS the mount list, so the per-panel pin moves to it. The block
-       module was renamed with the component it binds (owner directive of
-       2026-09-03, issue 287, and again on 2026-09-11): tokenUsage →
+       module was renamed with the component it binds (2026-09-03, issue 287, and again
+       on 2026-09-11): tokenUsage →
        tokenSquares → tokenBoard, UsageTracker → LedgerBoard. The PANEL ID is
        untouched, which is the half that matters — the wire contract did not
        move, only the rendering did. The canonical whole-section listing lives
        in panels-ui.test.mjs. */
-    /* The board's figures reach the page through the chronicle now (owner
-       direction, 2026-10-16): the cards' headline figures, facts and model
+    /* The board's figures reach the page through the chronicle now (2026-10-16): the cards'
+ * headline figures, facts and model
        rows are read off tokenBoardProps by lib/chronicle.ts, so the board's
        adapter keeps every rule it proves and the manifest lists the one
        block that draws them. */
@@ -813,7 +811,7 @@ describe('the board of cards: live surface', () => {
 
   it('draws every model row without a provenance mark, whatever the source mixes', () => {
     /* The per-row mark, and the sentence it used to decide, left the page with
-       the owner's directive of 2026-09-06 (issue 299): provenance stays in
+       the change on 2026-09-06 (issue 299): provenance stays in
        the payload's `recorded` flags and the board prints nothing for it. The
        ungated forms this page retired earlier are still named exactly, in
        every component, because any one of them returning is the regression. */
@@ -853,11 +851,10 @@ describe('the board of cards: live surface', () => {
   });
 
   it('draws ONE graph client-side over the whole delivered series', () => {
-    /* RE-AIMED TWICE, and never relaxed. The owner's 2026-08-28 reversal took
-       the display menu away ("remove this entire menu. it doesnt look good and
-       it doesn't provide any value"); the directive of 2026-09-03 (issue 287)
+    /* RE-AIMED TWICE, and never relaxed. The change on 2026-08-28 took
+       the display menu away; the change on 2026-09-03 (issue 287)
        moved the graph itself out of this panel and into the commits section,
-       and the owner's direction of 2026-10-16 drew it inside the Chronicle,
+       and the change on 2026-10-16 drew it inside the Chronicle,
        on one timeline with every token source's daily series. The claim is
        the same shape it has always been — one delivered payload, read
        client-side, no extra bytes, and none of the retired menu's vocabulary
@@ -872,7 +869,7 @@ describe('the board of cards: live surface', () => {
       assert.doesNotMatch(source, /viewColumns/, name);
       assert.doesNotMatch(source, /rangeColumns/, name);
       // The retired menu's vocabulary is not offered back. (The Chronicle's
-      // span buttons are the owner's own direction of 2026-10-16 — a
+      // span buttons are the 2026-10-16 rule — a
       // brokerage chart's row of spans — not that menu, so the blanket
       // range-state pin retired with the board.)
       assert.doesNotMatch(source, /seriesViews|seriesRanges|defaultSeriesRange/, name);
@@ -900,8 +897,7 @@ describe('the board of cards: live surface', () => {
   });
 
   it('renders a token calendar only where there is a series to draw', () => {
-    /* INVERTED by the owner's ruling of 2026-08-24 and MOVED by the directive
-       of 2026-09-03 (issue 287). The rule is unchanged: a source that
+    /* Inverted on 2026-08-24 and moved on 2026-09-03 (issue 287). The rule is unchanged: a source that
        publishes no daily record gets no graph-shaped box held open for
        something that can never arrive, and it keeps every figure it genuinely
        reports. What changed is that the graph is now one of the calendar's
@@ -957,7 +953,7 @@ describe('the board of cards: live surface', () => {
     assert.equal(set.noun, 'token');
     assert.equal(set.stripLabel, `${sourceName('s')} token calendar: daily totals, newest last`);
     assert.ok(set.columns.length > 0, 'a real series draws its window');
-    /* AND IT CARRIES NO READING SENTENCE (owner directive, 2026-09-12, issue
+    /* AND IT CARRIES NO READING SENTENCE (2026-09-12, issue
        323; the standing ruling already forbids a chart caption). "30.4B tokens
        over 30 days · peak 3B · data through 2026-09-11" restated four figures
        the grid, the board and the cells already carry, so a set is now its
@@ -978,8 +974,8 @@ describe('the board of cards: live surface', () => {
   });
 
   it('lays every source onto the ONE window the section derives, never one each', () => {
-    /* Issue 268's rule, carried into the cycler (owner directive of
-       2026-09-03, issue 287): several series in one section have to be read
+    /* Issue 268's rule, carried into the cycler (2026-09-03, issue 287): several series in
+ * one section have to be read
        against each other, so every set is laid onto the SAME calendar — the
        week that ends the contribution window ends every window. A source that
        stopped capturing early would otherwise draw a window silently offset
@@ -994,8 +990,8 @@ describe('the board of cards: live surface', () => {
       new Date('2026-09-03T10:00:00Z')
     );
     const lastDayOf = (set) => set.columns.at(-1).at(-1).date;
-    // Token sets lead and contributions closes the row (owner directive,
-    // 2026-09-04, issue 294); neither fixture label is the lead source, so
+    // Token sets lead and contributions closes the row (2026-09-04, issue 294); neither
+    // fixture label is the lead source, so
     // the two keep their payload order.
     const [first, second, contributions] = props.sets;
     assert.equal(contributions.key, 'contributions');
@@ -1212,8 +1208,8 @@ describe('category lens helpers', () => {
   });
 
   it('reports an UNKNOWN share for an empty window, never a zero one', () => {
-    // Re-aimed by the owner's 2026-08-28 ruling: "if its either 0 or unknown I
-    // rather it be Unknown". A share of nothing is not zero percent — the
+    // Zero and missing values display as Unknown (2026-08-28). A share of nothing
+    // is not zero percent — the
     // denominator never existed — and 0 was a claim the data could not
     // support, rendered with a bar under it.
     const empty = {
@@ -1532,8 +1528,8 @@ describe('the model breakdown (token-usage/v2)', () => {
   });
 
   it('reports an UNKNOWN share for an empty window, never a zero one', () => {
-    // The same ruling as the category twin above, and this is the one the
-    // owner actually SAW: an empty model window rendered five insight rows all
+    // The same ruling as the category twin above, and this is the observed case: an
+    // empty model window rendered five insight rows all
     // reading "0%", each carrying a provenance mark, implying five measured
     // proportions where nothing had been measured at all.
     assert.deepEqual(
@@ -1575,8 +1571,8 @@ describe('the model vocabulary is one data file', () => {
     }
     assert.equal(modelSlot(vocabulary.residual.key), vocabulary.residual.slot);
     assert.equal(modelLabel(vocabulary.residual.key), vocabulary.residual.label);
-    /* THE VENDOR GROUP IS NO LONGER READ ANYWHERE (owner directive,
-       2026-09-11): a models card is headed by the SOURCE whose split it
+    /* THE VENDOR GROUP IS NO LONGER READ ANYWHERE (2026-09-11): a models card is headed by
+ * the SOURCE whose split it
        draws, so the group's written name, its declared row reserve and the
        "which group is present" walk went with the blocks they headed. The
        groups are still the file's own structure and still what gives each
@@ -1604,7 +1600,7 @@ describe('the model vocabulary is one data file', () => {
        attribute this". The stylesheet must therefore cover every slot the
        vocabulary can return, in every reading mode — the day, the :root
        default, and the night every visit opens on, mapped over it unless the
-       sky's control has turned the page to day (owner, 2026-10-19). Each mode
+       sky's control has turned the page to day (2026-10-19). Each mode
        declares the swatch AND maps the active slot onto it, so neither can
        fall through to the other's. */
     const slots = new Set([
@@ -1704,8 +1700,7 @@ describe('the models card is one card per source', () => {
   });
 
   it('renders exactly the members the envelope carries, by usage, largest first', () => {
-    /* BY USAGE (owner directive, 2026-09-12, issue 323: "sort the entries of
-       the model lists by usage"). A card is a ranking once its rows are drawn
+    /* BY USAGE (2026-09-12, issue 323). A card is a ranking once its rows are drawn
        as rules against the largest of them, and laying them out in a fixed
        vocabulary order made the reader do the sort by eye.
 
@@ -1826,8 +1821,8 @@ describe('the models card is one card per source', () => {
   });
 
   it('draws the five largest members and leaves the tail recorded but undrawn (owner ruling, 2026-10-13)', () => {
-    /* "just show the top 4-5 but make it responsive" (owner ruling,
-       2026-10-13, issue #369). The adapter's half of that is a cut at FIVE,
+    /* Limit the visible set to four or five models depending on space (2026-10-13,
+   issue #369). The adapter's half of that is a cut at FIVE,
        taken from the usage order so that what goes is always the tail;
        whether the box then shows four or five of them is the stylesheet's
        half, measured in the browser lanes.
@@ -1956,7 +1951,7 @@ describe('the models card is one card per source', () => {
   });
 
   it('folds an unnamed identifier into the residual, which never renders and never leaves the total', () => {
-    /* "I AM NOT SURE THIS IS A REAL MODEL?" (owner directive, 2026-09-11,
+    /* Only known model labels appear as rows (2026-09-11,
        issue 316). A feature identifier the Codex journals record where a
        model id normally sits was rendering as a model row, so it left the
        vocabulary; the producer folds every identifier the file does not name
@@ -2006,8 +2001,7 @@ describe('the models card is one card per source', () => {
     assert.ok(cards.length > 0);
     // A source with neither a partition nor a lifetime accounting: same answer.
     assert.deepEqual(modelCards({ sources: [{ label: 's', windows: [] }] }), []);
-    // And the frozen insight set is NOT a fallback any more (owner directive,
-    // 2026-09-11: ignore insights entirely).
+    // And the frozen insight set is NOT a fallback any more (2026-09-11: ignore insights entirely).
     assert.deepEqual(
       modelCards({
         sources: [{ label: 's', windows: [], insights: [{ label: 'Frozen', pct: 100 }] }]
@@ -2329,8 +2323,8 @@ describe('the lifetime model accounting is admitted strictly', () => {
 
 describe('the card surface renders payload strings as data', () => {
   it('lists the accounting classes as ruled facts, in the sheet\u2019s own order', () => {
-    /* THE FOUR CLASSES ARE LIFETIME STATS ON A SOURCE CARD (owner directive,
-       2026-09-11). They used to be the per-day category composition on a
+    /* THE FOUR CLASSES ARE LIFETIME STATS ON A SOURCE CARD (2026-09-11). They used to be
+ * the per-day category composition on a
        square's back face; the reading is the same division of the same
        tokens, printed as ruled lines a reader sees without pressing anything.
        The order is the sheet's own closed list, and a class the source does
@@ -2488,14 +2482,14 @@ describe('count admission holds the shared numeric contract', () => {
   });
 });
 
-/* THE HONEST DATA-THROUGH LINE IS GONE FROM THE PAGE (owner directive,
- * 2026-09-12, issue 323), and this is what replaces the suite that pinned it.
+/* THE HONEST DATA-THROUGH LINE IS GONE FROM THE PAGE (2026-09-12, issue 323), and this
+ * is what replaces the suite that pinned it.
  *
  * Issue 276 added it for a real defect: a stalled capture pipeline was
  * invisible, because the origin keeps serving its last good payload at status
- * ok and nothing anywhere said the figures were days old. The owner read the
- * result on the live page — "DATA THROUGH SEP 11, 2026 · LAST CAPTURE 11H AGO"
- * over a board of figures — and removed the line.
+ * ok and nothing anywhere said the figures were days old. The previous layout showed
+ * the date line — "DATA THROUGH SEP 11, 2026 · LAST CAPTURE 11H AGO"
+ * over the figures — until the line was removed.
  *
  * WHAT LEFT IS THE DRAWING, NOT THE MODEL. Every envelope still carries its
  * status and its generatedAt, the shell still publishes both as data
@@ -2551,11 +2545,11 @@ describe('no panel head draws a freshness line', () => {
   });
 });
 
-/* NO PROVENANCE SENTENCE, ANYWHERE (owner directive, 2026-09-06, issue 299).
+/* NO PROVENANCE SENTENCE, ANYWHERE (2026-09-06, issue 299).
  *
  * The board used to print "recorded out of band, not fetched live" on the
- * back of a square whose figures mixed provenance. The owner removed every
- * instance of it. The `recorded` flags stay in the payload for the envelope's
+ * back of a square whose figures mixed provenance. The page no longer shows it. The
+ * `recorded` flags stay in the payload for the envelope's
  * readers; the page says nothing about them, and the session card lost its
  * "N days active of M days tracked" line in the same directive. */
 describe('no card prints a provenance sentence or the days-tracked line', () => {
@@ -2605,7 +2599,7 @@ describe('no card prints a provenance sentence or the days-tracked line', () => 
 });
 
 /* ---------------------------------------------------------------------------
- * THE SIX CARDS (owner directive, 2026-09-11, issues 267 and 311)
+ * THE SIX CARDS (2026-09-11, issues 267 and 311)
  *
  * The board's composition, driven through the adapter with a payload shaped
  * like the one the origin serves: every figure, every fact and every share is
@@ -2753,7 +2747,7 @@ describe('the six-card board', () => {
   });
 
   it('words every day of every line: its date, its compacted figure and its exact one', () => {
-    /* THE COMPONENT FORMATS NOTHING (owner directive, 2026-09-11, issue 316),
+    /* THE COMPONENT FORMATS NOTHING (2026-09-11, issue 316),
        so the three readings a scrubbed day needs arrive written and parallel
        to the series itself. The source's line is dated from its OWN start
        date; the combined line is dated from the INTERSECTION's, which is the
@@ -2792,7 +2786,7 @@ describe('the six-card board', () => {
   });
 
   it('gives each source card its figure, its classes and its windows, and no records', () => {
-    /* THE RECORDS MOVED TO THE RECORDS CARD (owner directive, 2026-09-12,
+    /* THE RECORDS MOVED TO THE RECORDS CARD (2026-09-12,
        issue 323). A source card used to print "27-day streak / longest session
        1d 17h 55m" beside its lifetime figure — two records under a total the
        reader is comparing across cards — so both moved to the card the other
@@ -2827,7 +2821,7 @@ describe('the six-card board', () => {
   });
 
   it('gathers every source\u2019s streak and longest session, and closes on the record', () => {
-    /* THE RECORDS CARD (owner directive, 2026-09-12, issue 323). Its figure is
+    /* THE RECORDS CARD (2026-09-12, issue 323). Its figure is
        still the session count of whichever source keeps one; what joined it is
        every source's streak and longest session, which used to ride as a sub
        line on that source's own card. Two rows per source in SERVE order, each
@@ -2962,7 +2956,7 @@ describe('the six-card board', () => {
 });
 
 /* ---------------------------------------------------------------------------
- * THE FORMATTERS, executed (owner directive, 2026-09-11)
+ * THE FORMATTERS, executed (2026-09-11)
  * ------------------------------------------------------------------------ */
 describe('the board writes every figure one way', () => {
   it('keeps the decimal place on a compact figure, so a column of them lines up', () => {
@@ -3001,7 +2995,7 @@ describe('the board writes every figure one way', () => {
 });
 
 /* ---------------------------------------------------------------------------
- * THE DAY ARRAYS a source's line carries (owner directive, 2026-09-11, issue
+ * THE DAY ARRAYS a source's line carries (2026-09-11, issue
  * 316): every day's date and figures, worded by the adapter. The line's own
  * geometry (lib/spark.ts) and the scrub lookup over these arrays retired
  * with the board on 2026-10-16; the arrays are still what tokenBoardProps

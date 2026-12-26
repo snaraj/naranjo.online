@@ -499,7 +499,7 @@ func hostOf(t *testing.T, endpoint string) string {
 }
 
 // TestPublicProducerCadencesStayInsideTheRateBudget is the CADENCE pin the
-// owner's ruling asked for, expressed as arithmetic over the shipped
+// requirement specifies, expressed as arithmetic over the shipped
 // configuration rather than as a constant somebody has to trust.
 //
 // The property: for every host this origin contacts, the worst-case number of
@@ -553,7 +553,7 @@ func TestPublicProducerCadencesStayInsideTheRateBudget(t *testing.T) {
 		}
 	}
 	// And the other direction: a cadence so slow the panel stops being live.
-	// The owner's ruling put the calendar at roughly a quarter hour, so a
+	// The schedule put the calendar at roughly a quarter hour, so a
 	// producer that drifted past that has quietly become a snapshot.
 	for _, endpoint := range ownedEndpoints(t, document) {
 		if interval := time.Duration(endpoint.interval) * time.Minute; interval > 15*time.Minute {

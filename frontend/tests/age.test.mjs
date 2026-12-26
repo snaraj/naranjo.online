@@ -1,4 +1,4 @@
-/* The live-age formatter (owner directive, issue 268).
+/* The live-age formatter (issue 268).
  *
  * Every band is executed against a FIXED clock rather than asserted around a
  * moving one, and every boundary is checked from both sides, because a band
@@ -77,8 +77,8 @@ test('the phrases the retired updatedLabel produced are unchanged', () => {
      `updatedLabel` (lib/projects.ts). Everything from a day upward reads
      exactly as it did, so the Coding Projects cards say the same thing about
      the same push instants; the only case that MOVED is the one that used to
-     flatten every sub-day age to "updated today", which is the flattening the
-     owner asked to replace with a real clock. */
+     flatten every sub-day age to "updated today", which is the flattening replaced with
+     a real clock. */
   assert.equal(at('2026-08-26T02:00:00Z').phrase, 'updated 1 day ago');
   assert.equal(at('2026-07-30T12:00:00Z').phrase, 'updated 28 days ago');
   assert.equal(at('2026-07-27T12:00:00Z').phrase, 'updated 1 month ago');

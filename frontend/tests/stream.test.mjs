@@ -1,10 +1,8 @@
-/* Ongoing Work as one stream (owner, 2026-11-02, issue 399, mock 04:
- * "Implement the 04 one stream and combine both entries … Keep it at 5 entries
- * with sleek pagination").
+/* Ongoing Work as one stream (2026-11-02, issue 399).
  *
  * Two things are executed here. The stream's three pure functions, which the
  * component pages and filters with, at the edges a page has — the three feeds
- * of the latest work (owner, 2026-11-03, issue 401), each keeping its own
+ * of the latest work (2026-11-03, issue 401), each keeping its own
  * kinds, each cut at the origin's cap, every entry in exactly one. And the
  * adapter's claims: the merge and release entries it builds from the wire, and
  * a commit carrying its repository's version EXACTLY when the

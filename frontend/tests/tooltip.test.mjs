@@ -1,8 +1,8 @@
-/* The hover-detail primitive (issue #136 rule 1; owner directive 2026-08-24).
+/* The hover-detail primitive (issue #136 rule 1; 2026-08-24).
  *
  * The page had TWO details and one of them was not designed: the boss tiles
  * carried a styled readout, the skill tiles carried a bare `title=` attribute,
- * and the owner asked for the two to be ALIGNED — same look, same behaviour,
+ * and the two must be ALIGNED — same look, same behaviour,
  * following the cursor rather than opening over a grid cell a row away from
  * it. This suite is the half of that guarantee that can be proven without a
  * browser: the placement arithmetic (executed, not pattern-matched), the
@@ -86,7 +86,7 @@ test('a followed detail sits beside the cursor and flips before it leaves the vi
   const size = { width: 100, height: 60 };
   const frame = { width: 800, height: 600 };
   // The ordinary case: one gap down and to the end side of the cursor. This
-  // is the number the owner's complaint was about — the box is 12px from the
+  // is the affected value — the box is 12px from the
   // pointer, not a row away from it.
   assert.deepEqual(pointerPlacement({ x: 300, y: 200 }, size, frame, metrics), { x: 312, y: 212 });
   // Near the end edge it flips to the other side of the cursor rather than
@@ -170,8 +170,8 @@ test('the placement tokens and their code fallback are the same two numbers', ()
   );
 });
 
-/* THE STRIP BUILDS ONE DETAIL SHAPE FROM THE NULLABLE RENDERERS (owner
- * directive, 2026-09-03, issue 287: the skills grid is cut, so there is one
+/* THE STRIP BUILDS ONE DETAIL SHAPE FROM THE NULLABLE RENDERERS (2026-09-03, issue 287:
+ * the skills grid is cut, so there is one
  * collection left rather than two).
  *
  * The claim this test carries is unchanged and is the one that mattered: a
@@ -273,8 +273,8 @@ test('a hostile row name is data all the way to the DOM', () => {
 });
 
 /* ===========================================================================
- * One primitive, not two. These are the pins that make the owner's "align
- * them" a property of the tree rather than a state somebody restores by hand
+ * One primitive, not two. These are the pins that make alignment a property of the
+ * tree rather than a state somebody restores by hand
  * after the next change.
  * ======================================================================== */
 
@@ -356,7 +356,7 @@ function elementEnd(source, openIndex, tag) {
   }
 }
 
-/* THE GRID BECAME A STRIP (owner directive, 2026-09-03, issue 287) and the
+/* THE GRID BECAME A STRIP (2026-09-03, issue 287) and the
  * pin came with it, item for item. What it proves is unchanged: every figure
  * the payload carries is interrogable through the ONE detail primitive, and
  * none of them carries the browser's own `title` — which has no touch trigger
@@ -589,7 +589,7 @@ test('the detail is fixed, clamped, and can never take the pointer that opened i
   assert.match(token('--tip-max-inline-size'), /^min\(/, 'the tip’s width must be bounded by the viewport');
   // Nothing animates, so nothing has to be switched off for a reader who
   // asked for less motion — and the reveal costs no frame of easing, which
-  // is the responsiveness the owner asked to keep.
+  // is the original responsiveness.
   assert.doesNotMatch(block, /transition|animation/);
 });
 
@@ -639,8 +639,8 @@ test('every dimension the detail has resolves from a token', () => {
   ]) {
     assert.ok(token(name).length > 0, `${name} has no global default`);
   }
-  // The look is the panel layer's, derived rather than restated: the owner
-  // called the boss detail's presentation the reference, so the surface, the
+  // The look is the panel layer's, derived rather than restated: the boss detail's
+  // presentation is the reference, so the surface, the
   // rule, the ink and the orange heading all still come from --panel-*.
   assert.equal(token('--tip-surface'), 'var(--panel-tip-surface)');
   assert.equal(token('--tip-ink'), 'var(--panel-text)');

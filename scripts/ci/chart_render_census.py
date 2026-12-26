@@ -321,7 +321,7 @@ POLICY_METADATA_KEYS = ("name", "namespace", "labels")
 # total deny it replaced was stated here as a constant: it is not
 # configuration, and an expectation read out of the template under test would
 # pass for anything that template renders. Until 2026-08-27 this was the empty
-# list. The owner directed live panel fetches, so the pinned contract is now
+# list. Live panels require outbound fetches, so the pinned contract is now
 # these two rules and nothing else -- the change is a deliberate replacement of
 # one exactly-pinned shape with another exactly-pinned shape, never a relaxation
 # into "some egress is fine".
@@ -2767,7 +2767,7 @@ def mutations(facts: PolicyFacts) -> list[tuple[str, Rewriter]]:
              workload_selector_anchor + _SHADOW_UNINSTALLABLE_EXPRESSION_SHAPE)),
         # --- the pinned allowance itself, widened ----------------------------
         #
-        # The allowance replaced a total deny on 2026-08-27 (owner directive),
+        # The allowance replaced a total deny on 2026-08-27,
         # so this battery replaced the deny's. It is the same discipline about
         # a different pinned shape, and it deliberately covers BOTH directions:
         # widening the allowance is the danger, and narrowing it back to the

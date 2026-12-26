@@ -637,7 +637,7 @@ func TestLoadFetchConfigFailsClosed(t *testing.T) {
 // TestNoRepositoryListSurvivesInConfiguration is what replaced the rename pin
 // (issue #315). The old test existed because the commit producer spelled three
 // repository names in configuration, and a rename left a row wearing a retired
-// label; the owner's ruling deleted the list, so the invariant to hold is the
+// label; the change removed the list, so the invariant to hold is the
 // stronger one — NO repository name is written in this file at all, for any
 // producer, so no rename can ever strand a row again.
 //
@@ -926,8 +926,7 @@ func TestMapContributionsFailsClosedOnDrift(t *testing.T) {
 }
 
 // TestShippedActivitySnapshotIsSelfConsistent is what the cross-check against
-// the captured calendar fixture became, and the reason it had to move is the
-// owner's ruling rather than a convenience.
+// the captured calendar fixture became, and the reason it had to move is a requirement.
 //
 // The old pin compared the SHIPPED SNAPSHOT's total, streak and end date to
 // the numbers the `testdata` calendar fixture maps to. That held exactly while

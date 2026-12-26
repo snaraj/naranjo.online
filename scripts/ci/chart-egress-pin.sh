@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# chart-egress-pin — prove the rendered application NetworkPolicy carries the
-# EXACT outbound allowance the owner directed and nothing wider: it declares the
+# chart-egress-pin — prove the rendered application NetworkPolicy carries the EXACT
+# required outbound allowance and nothing wider: it declares the
 # Egress policy type AND exactly two egress rules, over a pod selector that
 # names this workload.
 #
 # WHAT CHANGED ON 2026-08-27, AND WHY THIS IS NOT A WEAKENED GATE. Until then
 # this file pinned a total deny — the Egress policy type over an exactly empty
 # rule list — and its own header promised that the day an allowance arrived it
-# would be "an exact allow-list, never a widening of this one". The owner
-# directed live panel fetches, so that day came. The pinned contract was
+# would be "an exact allow-list, never a widening of this one". Live panels require
+# outbound fetches, so that day came. The pinned contract was
 # REPLACED, not relaxed: one exactly-pinned shape gave way to another
 # exactly-pinned shape, compared the same way (whole sub-tree equality), proven
 # refusable the same way (a hostile mutation battery run against the real

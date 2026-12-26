@@ -1,14 +1,14 @@
-/* The owner's live-data directive, frontend half (issue 242).
+/* Live data, frontend half (issue 242).
  *
  * Three claims are pinned here, each in both directions:
  *
  *   - The contribution payload declares which coverage it is, because the two
  *     producers count different things and the number moves by hundreds
  *     between them — admitted as a closed vocabulary, worded nowhere since the
- *     captions left (owner directive, 2026-09-12, issue 323).
+ *     captions left (2026-09-12, issue 323).
  *   - The repositories panel's releases reach the stream as the host reports
  *     them now, and a panel the page cannot read marks no release at all
- *     rather than an old one (owner, 2026-11-02, issue #399).
+ *     rather than an old one (2026-11-02, issue #399).
  *   - The block that feeds it is bound to the panel rather than to a frozen
  *     props object.
  */
@@ -48,7 +48,7 @@ const liveRow = (name, extra = {}) => ({
 });
 
 describe('the contribution payload declares its coverage', () => {
-  /* THE WORD IT USED TO PUT ON THE PAGE IS GONE (owner directive, 2026-09-12,
+  /* THE WORD IT USED TO PUT ON THE PAGE IS GONE (2026-09-12,
      issue 323). The field exists because the two producers count different
      things: an anonymous read of the public document reports only what an
      anonymous reader may see, a credentialed read reports the account holder's
@@ -239,8 +239,8 @@ describe('the stream’s releases follow the host (issue #399)', () => {
 test('the Ongoing Work block is bound to its panels, not to a frozen props object', async () => {
   // The structural half of the commission: a static binding cannot follow the
   // host however good the adapter is, so the binding itself is pinned. It is a
-  // MULTI-panel binding since the sheet paired the two columns (owner design
-  // decision, 2026-09-11, issue 318) — the repositories and the contributions
+  // MULTI-panel binding since the sheet paired the two columns (2026-09-11, issue 318)
+  // — the repositories and the contributions
   // record, in that order.
   const binding = await read('../src/lib/blocks/projectsCommits.ts');
   assert.match(binding, /panelsBlock\(/);
@@ -251,7 +251,7 @@ test('the Ongoing Work block is bound to its panels, not to a frozen props objec
 });
 
 test('no source file prints a provenance sentence, and no detail carries one (issue 299)', async () => {
-  /* The owner removed every instance of "recorded out of band, not fetched
+  /* The page no longer shows "recorded out of band, not fetched
      live" (2026-09-06, issue 299). The sentence used to be ONE exported
      constant; now it is nothing — no constant, no literal, no detail row —
      and this pin reads every frontend source file so a copy cannot come back
