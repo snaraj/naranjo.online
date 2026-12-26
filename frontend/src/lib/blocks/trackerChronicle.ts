@@ -9,12 +9,12 @@
  * vendor and no host. */
 
 import { panelsBlock, type PageBlock } from '../blocks.ts';
-import { chroniclePanelIds, chronicleProps } from '../chronicle.ts';
+import { chronicleAdapter, chroniclePanelIds } from '../chronicle.ts';
 import Chronicle from '../components/Chronicle.svelte';
 
 export const trackerChronicle: PageBlock = panelsBlock(
   'tracker-chronicle',
   Chronicle,
   chroniclePanelIds,
-  (envelopes) => chronicleProps(envelopes)
+  chronicleAdapter()
 );

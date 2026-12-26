@@ -393,7 +393,15 @@ export function unavailablePanel(id: string, title = ''): PanelEnvelope<never> {
   };
 }
 
-export type PanelFetcher = (url: string) => Promise<Response>;
+/* How long one read may take before it is ended (issue 427). Generous, because
+ * a limit that cuts a slow link short leaves its panels empty for good. At
+ * 400 kbps the largest payload takes 3 s alone, but a first load shares the
+ * link with the whole page: about 2.9 MB with four payloads at the origin's
+ * cap, 57 s if a panel came last. And just under three refresh intervals, so
+ * the slot is free when the third tick after a stalled read comes. */
+export const panelReadTimeoutMs = 85_000;
+
+export type PanelFetcher = (url: string, signal: AbortSignal) => Promise<Response>;
 
 /* EVERY PANEL READ REVALIDATES, stated on this side rather than assumed from
  * the other. The origin already sends `Cache-Control: no-cache` on every panel
@@ -406,7 +414,7 @@ export type PanelFetcher = (url: string) => Promise<Response>;
  * validators, so every read would download the whole envelope — up to 104,508
  * bytes for the token-usage panel — instead of the empty 304 the panel API's
  * digest ETags exist to produce. */
-const defaultFetcher: PanelFetcher = (url) => globalThis.fetch(url, { cache: 'no-cache' });
+const defaultFetcher: PanelFetcher = (url, signal) => globalThis.fetch(url, { cache: 'no-cache', signal });
 
 /* loadPanel performs exactly one same-origin request — no retries, no
  * backoff; the origin already serves prepared bytes and a failure simply
@@ -415,21 +423,35 @@ const defaultFetcher: PanelFetcher = (url) => globalThis.fetch(url, { cache: 'no
  * any more, so a failure has to say so somewhere instead of silently
  * degrading and waiting for a visitor to notice and press a button that no
  * longer exists. The non-ok branch throws into the same catch precisely so
- * there is one call site for that, not two. */
+ * there is one call site for that, not two.
+ *
+ * AND EVERY READ ENDS (issue 427). The signal aborts the request and its body
+ * alike, so a connection that went quiet becomes an ordinary failure, logged
+ * here and retried by nobody but the next tick. The timer is this file's own
+ * because AbortSignal.timeout needs Safari 16. */
 export async function loadPanel<Data = unknown>(
   id: string,
   fetcher: PanelFetcher = defaultFetcher
 ): Promise<PanelEnvelope<Data>> {
   const url = panelUrl(id);
+  const controller = new AbortController();
+  const timer = setTimeout(
+    () => controller.abort(new DOMException(`no complete answer in ${panelReadTimeoutMs / 1000}s`, 'TimeoutError')),
+    panelReadTimeoutMs
+  );
   try {
-    const response = await fetcher(url);
+    const response = await fetcher(url, controller.signal);
     if (!response.ok) {
       throw new Error(`panel "${id}" responded ${response.status}`);
     }
     return parsePanelEnvelope(await response.json()) as PanelEnvelope<Data>;
   } catch (error) {
-    console.error(`panel "${id}" failed to load`, error);
+    /* The signal's own reason when there is one: WebKit reports an ended read
+       as "Fetch is aborted" and does not say it ran out of time. */
+    console.error(`panel "${id}" failed to load`, controller.signal.reason ?? error);
     return unavailablePanel(id);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -616,6 +638,12 @@ function startWatch<Data = unknown>(
      genuinely served as unavailable is still delivered as the origin said,
      and forgets the last good one with it. */
   let lastGood: PanelEnvelope<Data> | null = null;
+  /* That envelope's payload as text. A read whose payload says the same thing
+     is delivered with the SAME data object (issue 427), so an adapter can tell
+     "nothing changed" by comparing objects. The envelope around it is always a
+     new one: its timestamp may have moved, and an adapter that writes ages has
+     to run again. */
+  let lastGoodText = '';
   /* This panel joins the pending count the moment it is watched and leaves it
      on its first delivery — or on stop(), because a panel torn down before it
      ever answered is no longer something the page is waiting for. `settled`
@@ -661,7 +689,12 @@ function startWatch<Data = unknown>(
           return;
         }
         if (envelope.kind !== '') {
+          const text = JSON.stringify(envelope.data);
+          if (lastGood !== null && text === lastGoodText) {
+            envelope.data = lastGood.data;
+          }
           lastGood = envelope.status === 'unavailable' ? null : envelope;
+          lastGoodText = text;
         }
         onEnvelope(envelope);
       });
@@ -695,9 +728,10 @@ function startWatch<Data = unknown>(
  * that commit landed.
  *
  * Coarse on purpose and NOT ticked: an age is recomputed when its row is
- * rebuilt, which watchPanel already does every thirty seconds — faster than a
- * "3m ago" would need — so there is no second timer and no rendered age can
- * outlive its own panel's data. */
+ * rebuilt, which every delivery from watchPanel does, each thirty seconds,
+ * whether or not the payload changed — faster than a "3m ago" would need — so
+ * there is no second timer and no rendered age can outlive its own panel's
+ * data. An adapter that writes ages must therefore not skip a delivery. */
 export function panelAge(generatedAt: string | undefined, now: Date = new Date()): string {
   if (!generatedAt) {
     return '';

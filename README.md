@@ -238,7 +238,11 @@ number.
 
 Mounted panels re-read their envelope every thirty seconds and stop entirely
 while the tab is hidden. Because each response carries a digest ETag, an
-unchanged panel costs a conditional request and a bodyless `304`.
+unchanged panel costs a conditional request and a bodyless `304`, and an
+unchanged payload redraws nothing in the trackers. A read that has not finished
+within its limit (`panelReadTimeoutMs` in `frontend/src/lib/panels.ts`) is
+aborted and logged; the panel keeps its last good payload, marked stale, and
+asks again on the next tick.
 
 Upstream is a different clock. The refresh loop wakes each minute
 (`ttlMinutes`), but each producer additionally carries its OWN rate budget —

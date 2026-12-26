@@ -36,7 +36,12 @@
   import PanelShell from './PanelShell.svelte';
   import Tome from './Tome.svelte';
 
-  let {
+  const given: ChronicleProps = $props();
+  /* Each prop is a derived value of its own (issue 427). The props arrive as
+     one object, so without this a refresh that moved only the timestamp would
+     re-run everything that reads any of them: the line and the cells would be
+     drawn again, and the day being read would be dropped. */
+  const {
     status,
     generatedAt,
     days,
@@ -50,7 +55,7 @@
     lastDay,
     emptyNote,
     ariaLabel
-  }: ChronicleProps = $props();
+  } = $derived(given);
 
   const uid = $props.id();
 

@@ -27,13 +27,17 @@
 
   let { block }: { block: PageBlock } = $props();
 
-  let envelope = $state<PanelEnvelope | null>(null);
+  /* RAW, all three (issue 427): a payload is replaced whole and never written
+     into. Deep state would wrap it in proxies, so every read of it would cost
+     more and an unchanged payload would arrive as a new object each time,
+     which is what an adapter compares to skip its work. */
+  let envelope = $state.raw<PanelEnvelope | null>(null);
   /* One slot per bound panel for a multi-panel block, in the binding's own
      order. Reassigned rather than mutated on every delivery, because a
      rune-tracked array is what tells the derived props below that one of its
      several sources answered. */
-  let envelopes = $state<readonly (PanelEnvelope | null)[]>([]);
-  let runtime = $state<BlockProps | null>(null);
+  let envelopes = $state.raw<readonly (PanelEnvelope | null)[]>([]);
+  let runtime = $state.raw<BlockProps | null>(null);
 
   $effect(() => {
     if (block.binding.source !== 'panel') {

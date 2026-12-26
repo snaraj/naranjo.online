@@ -7,6 +7,24 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.106] - 2026-12-25
+
+### Fixed
+
+- The page re-reads its panels every thirty seconds, and an answer that brought
+  nothing new still rebuilt the whole tracker and dropped the day a reader was
+  pointing at. Such an answer, and one that moved only its timestamp, now
+  leaves the drawing and the day alone (#427).
+- A panel whose read never finished stopped refreshing until the page was
+  reloaded. Every read now has a time limit: past it the read is ended and
+  logged, the last good figures stay, marked stale, and the next refresh asks
+  again (#427).
+
+### Changed
+
+- A refresh that does bring new figures draws the trackers with less work: each
+  calendar day is turned into text once instead of several times (#427).
+
 ## [0.1.105] - 2026-12-25
 
 ### Security
