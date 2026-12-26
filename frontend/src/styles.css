@@ -60,12 +60,13 @@
 /* THE LEDGER'S WORDS (owner directive, 2026-09-03, issue 287). The redesign
  * sets figures, labels, hashes and dates in the mono face above and everything
  * a person READS — the name, a company, a role, a commit subject — in Archivo,
- * a grotesque with a variable weight axis (100-900) and a variable WIDTH axis
- * (62-125%). Both axes matter to this design: the masthead is 900 at 100%
- * width, and a narrower cut is one token edit away rather than a second file.
+ * a grotesque with a variable weight axis (100-900). The page draws every word
+ * at the face's own width, 100%, so the latin file ships without the outlines
+ * of its width axis (issue 428): a narrower cut needs the full file back
+ * (ATTRIBUTION.md).
  *
  * Split into the same two character ranges the mono face is split into, for
- * the same reason — a visitor downloads the ~90KB range this page's text
+ * the same reason — a visitor downloads the ~38KB range this page's text
  * actually reaches instead of one everything-file — and vendored beside its
  * OFL license per the attribution convention. `font-display: swap` keeps first
  * paint honest: system text beats invisible text, and the fallback stack below

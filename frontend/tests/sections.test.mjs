@@ -22,6 +22,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 
+import { dropAxis } from '../scripts/drop-font-axis.mjs';
 import { section, sectionOrdinal, staticBlock } from '../src/lib/blocks.ts';
 import { spreadFromRem, spreadMediaQuery } from '../src/lib/columnWidth.ts';
 import { commitColumnId, projectsCommitsProps } from '../src/lib/commits.ts';
@@ -613,7 +614,7 @@ test('the card states no value of its own — every dimension is a token', () =>
   }
 });
 
-test('the card token defaults are global, and resolve through the reading modes', () => {
+test('the card token defaults are global, and resolve through the reading modes', async () => {
   const root = /:root\s*\{[^}]*\}/.exec(styles);
   assert.ok(root, 'the token layer is not where this pin expects it');
   // Every dimension the owner named as tweakable has a default here.
@@ -730,6 +731,23 @@ test('the card token defaults are global, and resolve through the reading modes'
     'the four mono faces must carry the 100-800 weight span the type ramp is drawn against'
   );
   assert.equal(variableWidthFaces, 2, 'both Archivo faces must declare the width axis the masthead reads');
+  /* The latin file no longer draws any width but the face's own (issue 428):
+     it holds weight variations and none for width, so nothing may ask for
+     another width. Asked for one, it would space the letters for a width it
+     does not draw. */
+  const archivo = await readFile(new URL('../src/assets/fonts/Archivo-Variable-latin.woff2', import.meta.url));
+  const widths = dropAxis(archivo, 'wdth');
+  assert.ok(widths.kept > 0, 'the reading face lost its weights');
+  assert.equal(widths.dropped, 0, 'the reading face carries outlines for widths nothing draws; run scripts/drop-font-axis.mjs');
+  const sources = [styles, await read('../src/privacy.css'), await read('../src/App.svelte')];
+  for (const file of await readdir(new URL('../src/lib/components/', import.meta.url))) {
+    if (file.endsWith('.svelte')) sources.push(await read(`../src/lib/components/${file}`));
+  }
+  const asked = sources.flatMap((source) =>
+    [...source.replace(/@font-face \{[^}]*\}/g, '').matchAll(/(?:font-stretch|font-width|--masthead-stretch):\s*([^;]+);/g)].map(([, width]) => width)
+  );
+  assert.deepEqual([...new Set(asked)].sort(), ['100%', 'var(--masthead-stretch)'], 'something asks for a width the reading face does not draw');
+  assert.doesNotMatch(sources.join('\n'), /font-variation-settings|\b(?:ultra-|extra-|semi-)?(?:condensed|expanded)\b\s*[;\d]/, 'an axis is set past the check above');
   // And the second family is a token like the first, so a stack is chosen in
   // exactly one place.
   assert.match(styles, /--font-sans:\s*'Archivo',/);

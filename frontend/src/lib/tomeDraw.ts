@@ -44,7 +44,10 @@ function grain(kind: 'stone' | 'oak' | 'nap'): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
-  const g = canvas.getContext('2d');
+  /* On the CPU, like the canvases it is laid on (Tome.svelte): a grain kept on
+     the graphics processor is read back for every pattern made from it, and
+     each step of a column drag makes a dozen (issue 428). */
+  const g = canvas.getContext('2d', { willReadFrequently: true });
   if (g !== null) {
     const random = fireRandom(kind === 'stone' ? 12 : kind === 'oak' ? 3 : 9);
     const lattice = (n: number): number[] => Array.from({ length: n * n }, () => random());

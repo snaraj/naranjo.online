@@ -1603,7 +1603,11 @@ test('J flies off the name from one seat, reserved, silent, still at rest, and f
   /* SILENT AND UNREACHABLE. A decorative dragon that announced itself would be
      a name every screen reader reads past on every visit, and a focusable one
      would be a new stop on the page's keyboard order. */
-  assert.match(markup, /^<span class="j-flight" aria-hidden="true"><\/span>$/, 'the mark is no longer one empty, aria-hidden span');
+  assert.match(
+    markup,
+    /^<span class="j-flight" aria-hidden="true" data-away=\{away \? 'true' : undefined\} \{@attach watch\}><\/span>$/,
+    'the mark is no longer one empty, aria-hidden span that knows only whether it is off the screen'
+  );
   assert.doesNotMatch(markup, />[^<\s][\s\S]*</, 'the mark carries text');
   assert.doesNotMatch(
     markup,
@@ -1896,6 +1900,11 @@ test('J flies off the name from one seat, reserved, silent, still at rest, and f
     /j-rock var\(--j-rock-swing\) ease-in-out infinite alternate/,
     'the rock is not a smooth, alternating swing'
   );
+  /* Off the screen he is PAUSED (issue 428), never restarted: the rule
+     touches nothing but the play state, so he goes on where he stopped. */
+  const unseen = jRule(".j-flight[data-away='true']::before", true);
+  assert.ok(unseen, 'J flies on, painting every frame, where nobody can see him');
+  assert.deepEqual(declared(unseen), { 'animation-play-state': 'paused' });
   /* The loop is the study's 8s, and the row is the loop DIVIDED by the
      sheet's 24 rows, never a written duration of its own that could drift
      from it. */

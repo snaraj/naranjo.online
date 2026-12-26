@@ -22,13 +22,35 @@ The ledger's reading face (owner directive, 2026-09-03, issue #287) is
 Project Authors, used under the SIL Open Font License 1.1 — the same licence
 and the same convention as the mono face above. The licence text ships beside
 the files as `frontend/src/assets/fonts/OFL-Archivo.txt`. The two `.woff2`
-files are the variable face carrying BOTH of its axes — weight 100–900 and
-width 62–125% — split into the latin and latin-ext character ranges by the
-Google Fonts pipeline from the same OFL sources (fonts.gstatic.com), and
-vendored here for the same reason: requirement 1 keeps this frontend
-local-origin-only, so no visitor request may leave the origin to fetch a
-letterform. Two axes in two files is what lets the masthead be set at 900 and
+files are the variable face, weight 100–900, split into the latin and latin-ext
+character ranges by the Google Fonts pipeline from the same OFL sources
+(fonts.gstatic.com), and vendored here for the same reason: requirement 1 keeps
+this frontend local-origin-only, so no visitor request may leave the origin to
+fetch a letterform. One weight axis is what lets the masthead be set at 900 and
 the prose at 400 with no second download.
+
+**The latin file is modified (2026-12-25, issue #428).** The pipeline's file
+also varies width, 62–125%, and the page draws every word at 100%, the
+default. The width variations of its outlines are removed: 1,782 of the 2,382
+in its `gvar` table. At 100% they are multiplied by zero, so every weight draws
+as it did; at any other width the letters would no longer change shape. Its
+glyphs, spacing, kerning, names and axis list are untouched, and the latin-ext
+file is the pipeline's own, both axes in it. The licence permits modified
+files, and its copyright line reserves no font name, so the family keeps its
+name. To make the file again, take the original out of this repository's
+history and run the script beside the frontend's build:
+
+    cd frontend
+    git show b18d00b:frontend/src/assets/fonts/Archivo-Variable-latin.woff2 > original.woff2
+    node scripts/drop-font-axis.mjs original.woff2 smaller.woff2 wdth
+
+| File | Bytes | SHA-256 |
+| --- | --- | --- |
+| original | 90,096 | `4c98b9d490d1698ec95f2ff17a6c7d0e72691864c0c5d7bc2a2c161b45afe5ad` |
+| modified | 38,312 | `db94dcee426d9cbc736cad333d3b3894a5c3782088f53e8f2d78922b33a9acff` |
+
+The compressed bytes depend on the brotli version inside Node; the font tables
+inside them do not.
 
 ## Instrument Serif webfont
 

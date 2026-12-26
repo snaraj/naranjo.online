@@ -36,7 +36,25 @@
   resolves each to a content-hashed same-origin URL (assetsInlineLimit is 0, so
   never a data: URI the origin's policy would refuse); the markup never learns
   a file name. -->
-<span class="j-flight" aria-hidden="true"></span>
+<script lang="ts">
+  let away = $state(false);
+
+  /* He flies only near the screen (issue 428). A sprite walked by its
+     background-position is painted again at every frame, seen or not. Paused
+     rather than stopped, so he goes on from the pose he was left in. */
+  function watch(mark: HTMLElement) {
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        away = !entries[entries.length - 1].isIntersecting;
+      },
+      { rootMargin: '200px' }
+    );
+    watcher.observe(mark);
+    return () => watcher.disconnect();
+  }
+</script>
+
+<span class="j-flight" aria-hidden="true" data-away={away ? 'true' : undefined} {@attach watch}></span>
 
 <style>
   /* THE RESERVED BOX, and every measure of him stated once, here.
@@ -95,6 +113,10 @@
         j-flight-row var(--j-flight-row) steps(20) infinite,
         j-flight-sheet var(--j-flight) steps(24) infinite,
         j-rock var(--j-rock-swing) ease-in-out infinite alternate;
+    }
+
+    .j-flight[data-away='true']::before {
+      animation-play-state: paused;
     }
   }
 
