@@ -12288,6 +12288,69 @@ for (const width of [1440, 390]) {
   });
 }
 
+/* A PHONE'S WALL IS THE SAME WALL (issue 428). A phone is served the part of
+ * the night tile it can show, chosen by its screen: turning it must never
+ * fetch the second file, and every stone it shows must be the stone the full
+ * tile has there. */
+test('every device downloads one night wall, and a phone’s is the full one’s own stones (issue 428)', async ({ page }) => {
+  const fetched = new Set();
+  page.on('request', (request) => {
+    const file = /wall-night(-phone)?-[^/]*\.webp$/.exec(new URL(request.url()).pathname);
+    if (file) fetched.add(file[1] ? 'phone' : 'full');
+  });
+  await visit(page);
+  const { width, height } = page.viewportSize();
+  const drawn = () => page.evaluate(() => /url\([^)]*wall-night(-phone)?-/.exec(getComputedStyle(window.document.querySelector('main'), '::before').backgroundImage)?.[1] ? 'phone' : 'full');
+  const first = await drawn();
+  const screens = await page.evaluate(() => [window.screen.width, window.screen.height]);
+  expect(first, `a ${screens.join('x')} screen draws the wrong wall`).toBe(Math.min(...screens) <= 480 ? 'phone' : 'full');
+  /* The runner's resize restates the SCREEN as the new window. For a narrow
+     window on a wide screen (the firefox-phone lane) that would turn a desktop
+     into a phone, which no resize does, so that one lane is not turned. */
+  if (Math.min(width, height) > 480 || Math.min(...screens) <= 480) {
+    await page.setViewportSize({ width: height, height: width });
+    await page.waitForTimeout(300);
+    expect(await drawn(), 'turning the device swapped its wall').toBe(first);
+  }
+  expect([...fetched], 'the device downloaded two walls, or none').toEqual([first]);
+
+  const apart = await page.evaluate(async () => {
+    const style = getComputedStyle(window.document.documentElement);
+    const pixels = async (token) => {
+      const image = new Image();
+      image.src = new URL(/url\(\s*["']?([^"')]+)/.exec(style.getPropertyValue(token))[1], window.location.href).href;
+      await image.decode();
+      const canvas = window.document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      return { width: canvas.width, height: canvas.height, read: (x, w) => context.getImageData(x, 0, w, canvas.height).data };
+    };
+    const full = await pixels('--keep-texture-wall-night');
+    const phone = await pixels('--keep-texture-wall-night-phone');
+    const edge = 48;
+    let sum = 0;
+    let most = 0;
+    let count = 0;
+    for (const [there, here, across] of [[0, 0, phone.width - edge], [full.width - edge, phone.width - edge, edge]]) {
+      const a = full.read(there, across);
+      const b = phone.read(here, across);
+      for (let index = 0; index < a.length; index += 1) {
+        const step = Math.abs(a[index] - b[index]);
+        sum += step;
+        most = Math.max(most, step);
+        count += 1;
+      }
+    }
+    return { heights: [full.height, phone.height], width: phone.width, mean: sum / count, most };
+  });
+  expect(apart.heights[1], 'the phone’s tile is not the full tile’s height').toBe(apart.heights[0]);
+  expect(apart.width, 'the phone’s tile is not drawn at the full tile’s scale').toBe(1008 * 1.5);
+  expect(apart.mean, 'the phone’s stones are not the full wall’s').toBeLessThan(1);
+  expect(apart.most, 'a stone of the phone’s wall is visibly another shade').toBeLessThanOrEqual(12);
+});
+
 /* THE WALL REPEATS DOWN THE PAGE WITHOUT A LINE (owner, 2026-11-02: "I don't
  * like this hard background cutoff where you can see the image just
  * copy/pasted with a hard edge"). Each wall tile was cut where it repeats: its
@@ -12304,11 +12367,17 @@ for (const width of [1440, 390]) {
 test('the wall repeats down the page as a fold, with no line where a tile meets the next (owner 2026-11-02)', async ({ page }) => {
   await visit(page);
   const walls = await page.evaluate(async () => {
-    const style = getComputedStyle(window.document.documentElement);
-    const tile = style.getPropertyValue('--keep-wall-tile').trim().split(/\s+/).map(Number.parseFloat);
-    const measure = async (token) => {
-      const src = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(style.getPropertyValue(token))?.[1] ?? null;
-      if (src === null) return { token, src };
+    const root = window.document.documentElement;
+    const style = getComputedStyle(root);
+    /* Each wall as its own sky draws it: a phone's night is its own tile. */
+    const measure = async (token, sky) => {
+      const before = root.getAttribute('data-sky');
+      root.setAttribute('data-sky', sky);
+      const tile = style.getPropertyValue('--keep-wall-tile').trim().split(/\s+/).map(Number.parseFloat);
+      const src = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(style.getPropertyValue('--keep-sheet'))?.[1] ?? null;
+      if (before === null) root.removeAttribute('data-sky');
+      else root.setAttribute('data-sky', before);
+      if (src === null) return { token, src, tile };
       const image = new Image();
       image.src = new URL(src, window.location.href).href;
       await image.decode();
@@ -12330,19 +12399,20 @@ test('the wall repeats down the page as a fold, with no line where a tile meets 
       return {
         token,
         src,
+        tile,
         width: canvas.width,
         height: canvas.height,
         repeat: step(row(canvas.height - 1), row(0)),
         neighbours: inside / 199,
       };
     };
-    return { tile, walls: [await measure('--keep-texture-wall-night'), await measure('--keep-texture-wall-day')] };
+    return [await measure('the night wall', 'night'), await measure('the day wall', 'day')];
   });
-  expect(walls.tile, 'the wall tile is not two lengths').toHaveLength(2);
-  for (const wall of walls.walls) {
+  for (const wall of walls) {
+    expect(wall.tile, 'the wall tile is not two lengths').toHaveLength(2);
     expect(wall.src, `${wall.token} names no picture the page can serve`).not.toBeNull();
-    expect(wall.height * walls.tile[0], `${wall.token} is drawn at a proportion other than its own, so the fold misses the repeat`).toBeCloseTo(
-      wall.width * walls.tile[1],
+    expect(wall.height * wall.tile[0], `${wall.token} is drawn at a proportion other than its own, so the fold misses the repeat`).toBeCloseTo(
+      wall.width * wall.tile[1],
       0
     );
     expect(

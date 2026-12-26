@@ -82,7 +82,10 @@ vendored: `frontend/src/assets/images/keep/wall-night.webp` and
 seamless, sharpened by local contrast and toned to two narrow bands of
 brightness so the page's text keeps its contrast on them; each is the
 2160x1440 derivative over its own vertical mirror, so the wall repeats down
-the page without a seam (2026-11-02). Thanks to the photographer.
+the page without a seam (2026-11-02). `wall-night-phone.webp`, 1512x2880, is
+cut from `wall-night.webp` for phones: its first 1464 columns and its last 48
+(2026-12-25, issue #428), encoded with `cwebp -m 6 -q 87` and carrying the same
+sRGB profile. Thanks to the photographer.
 
 ## Old School RuneScape boss icons
 
