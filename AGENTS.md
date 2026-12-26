@@ -26,8 +26,8 @@ the owner. In order:
 
 ## Purpose and architecture
 
-naranjo.online is the owner's personal corner of the internet: a Svelte
-frontend embedded into a single dependency-free Go binary — `cmd/server` over
+naranjo.online is a portfolio site with a Svelte frontend embedded
+into a single dependency-free Go binary — `cmd/server` over
 `internal/server` and `internal/web`, with `internal/panels` serving the panel
 envelopes, `internal/seal` and `cmd/usageseal` sealing the data they carry,
 `internal/doctrine` holding the repo-doctrine pins, and `internal/testsupport`
@@ -38,10 +38,8 @@ and is provider-neutral per the deployment-provider contract below. The
 fail-closed media subsystem — rooted filesystem capability, reserved
 operator namespaces, bounded transfer concurrency — is ENABLED by default in
 the chart since 2026-08-27, and every refusal that made the answer meaningful
-stays exactly as it was. The site is becoming a media-rich visual experience
-(music, high-quality video, graphics — a music player and visual blog
-hybrid), and the test suite is built so that growth is a conscious edit,
-never a fight (see Sanctioned evolution).
+stays exactly as it was. The gallery supports drawings and films. See Sanctioned
+evolution for changes to media types and asset limits.
 
 ## Requirements
 
@@ -898,15 +896,14 @@ repair its own protection, an inexact receipt is an intentional Ready blocker.
 
 ## Frontend and UX floors
 
-Owner directives (2026-08-11) for both site repositories; each
-implements them independently — patterns may rhyme, but code, values,
-and tests re-derive per repository (requirement 5):
+Each site implements these requirements independently. Keep code,
+values and tests specific to this repository (requirement 5).
 
 - **Design tokens only.** `styles.css` is a CSS custom-property token
   layer: the day palette on `:root`, and the night one mapped over it by a
   `:root:not([data-sky='day'])` block — every visit is the night whatever
   the device prefers, and the day is kept whole behind `data-sky="day"` with
-  no control on the page (owner, 2026-10-19). Components consume tokens —
+  no control on the page. Components consume tokens —
   never raw palette literals.
 - **Dataviz floors.** A value is never encoded by color alone: pair
   color with position, text, or shape, and use palettes validated for
@@ -990,8 +987,8 @@ Structural promises of the panels subsystem, pinned by
   `status` carries provenance for the whole payload, and inside
   `token-usage/v1` each stat tile and insight carries `recorded` for its
   own. Those flags are DATA for the envelope's readers: the page prints no
-  provenance sentence for a recorded figure (owner directive, 2026-09-06,
-  issue #299), and the flags never leave the payload. An unreported figure
+  provenance sentence for a recorded figure (issue #299), and the flags
+  never leave the payload. An unreported figure
   serves `null` and renders as a dash rather than a zero, and an invented
   figure is a doctrine violation no matter how good the panel looks with
   it.
@@ -1041,4 +1038,4 @@ Structural promises of the panels subsystem, pinned by
   OFL texts). Where Jagex game art or intellectual property is
   used — the OSRS boss-log panel — the exact Fan Content Policy notice is
   recorded in `ATTRIBUTION.md`, word for word, pinned by a frontend test. The
-  page itself does not print it (owner directive, 2026-09-04, issue #292).
+  page itself does not print it (issue #292).

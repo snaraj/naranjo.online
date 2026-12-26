@@ -148,17 +148,10 @@ row costs one row.
   an absolute `https:` URL. It is parsed, not prefix-matched, so
   `javascript:`, `data:`, and every whitespace or case trick around them are
   refused the way the browser would resolve them.
-- `set` (40) is optional and additive (issue 275): the Media block's
-  dropdown groups items under this label, verbatim after trimming. An item
-  without one falls into the kind-derived default — an image is a Drawing, a
-  video a Video — so every manifest written before the field existed renders
-  exactly as it did, and the dropdown itself appears only when the items
-  span more than one set. Publishing a new set (the owner's sketch names an
-  OldSchool RuneScape one) is therefore one field on the items that belong
-  to it, with no code, CI, or release consequence. An item whose `set` is
-  present but unreadable — blank, non-string, over the bound — refuses that
-  item, because a picture silently landing in the wrong group is a
-  caption-level lie.
+- `set` (40) is an optional label retained for compatibility (issue 275).
+  If supplied, it must be a nonblank string within the length limit.
+  Invalid labels cause the item to be rejected. Images and videos share
+  one gallery regardless of this label.
 
 ## What happens when it is not there
 
@@ -235,11 +228,9 @@ Removing a file is the same operation in reverse: take it out of the manifest
 first, then delete it. Nothing here touches git, CI, or a release — that is
 the entire point of the design.
 
-The manifest's item order IS the gallery's feed order: the page lays every
-item where the manifest lists it, drawings and films alike, and sorts nothing.
-The mosaic's pattern is by position, not by kind — a film in a drawing's slot
-takes the same tile — so the operator interleaves the kinds when publishing,
-and no page is ever one kind alone (owner, 2026-11-03, issue #401).
+The gallery displays drawings and films in manifest order. Tile shape
+depends on position. Interleave the two kinds in the manifest to include
+both on a page (issue #401).
 
 Everything about the volume's own provisioning — where it comes from, how it
 is backed up, how the operator reaches the host — is deliberately outside this

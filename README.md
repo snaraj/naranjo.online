@@ -8,11 +8,13 @@
 [![Go version](https://img.shields.io/github/go-mod/go-version/snaraj/naranjo.online)](go.mod)
 [![License: MIT](https://img.shields.io/github/license/snaraj/naranjo.online)](LICENSE)
 
-Samuel's personal corner of the internet — portfolio, professional home, and
-whatever deserves a permanent URL. A Svelte frontend embedded into a single
-dependency-free Go binary, shipped as a distroless multi-arch container and a
-Helm chart, deployed by digest onto a self-hosted Kubernetes platform behind
-Cloudflare.
+[naranjo.online](https://naranjo.online) is Samuel Naranjo’s portfolio.
+Browse professional experience, recent development activity, daily usage
+and contribution charts, and a gallery of drawings and films.
+
+The Go server embeds the Svelte frontend. The site ships as a distroless
+multi-architecture container with a Helm chart and runs on self-hosted
+Kubernetes behind Cloudflare. Deployments select the image by digest.
 
 ## How it works
 
@@ -48,8 +50,7 @@ interceptable as before; the 301 answers that exposure, it does not fix it.
 Only `preload` closes it, and only once the domain actually ships in browsers'
 preload lists. At a year with `includeSubDomains` the edge response now clears
 the list's eligibility bar on lifetime and scope; the `preload` directive is
-absent and the domain is not submitted, so the gap stays open on a deliberate
-submission decision, not on a lifetime this site was unwilling to serve.
+absent and the domain has not been submitted.
 
 `includeSubDomains` costs nothing for a first-level subdomain: the apex
 certificate already carries `*.naranjo.online`, so `www`, `blog`, and similar
@@ -57,12 +58,9 @@ inherit valid TLS automatically. The real constraint is one level deeper:
 Cloudflare's free wildcard covers exactly one label, so a host like
 `api.staging.naranjo.online` gets no certificate without Advanced Certificate
 Manager, a paid add-on; under `includeSubDomains` that would make it
-unreachable, not merely insecure, at a cost this project doesn't spend.
-Grey-clouded (DNS-only) records bypass the edge certificate entirely. Preload
-would make that constraint effectively permanent — removal from the list
-travels only as fast as browsers ship it — so submitting would bind every
-subdomain this site ever adds to the same paid-certificate trap, which is
-exactly why the step still outstanding is a decision and not a formality.
+unreachable without a valid certificate. DNS-only records bypass the edge
+certificate entirely. Before considering preload, verify certificate coverage
+for every subdomain. Removal from the preload list depends on browser updates.
 
 ## Local development
 
@@ -373,12 +371,10 @@ snapshot; a document no newer than the shipped one is refused. Refresh it in
 every release that touches the panel, so the oldest data a fresh install can
 show is the newest release, never an older one.
 
-One clause of one captured description is trimmed by hand and it is the only
-hand edit in either file: the owner's own repository text names the
-deployment's edge provider, and requirement 6 admits a provider name nowhere
-under `internal/`. The LIVE payload carries whatever the host currently says,
-which is the owner's text on the owner's origin and not this repository's tree
-at all.
+The captured snapshot omits one clause from a repository description to
+comply with requirement 6, which excludes deployment provider names from
+`internal/`. This is the only manual edit in either file. The live payload
+uses the description returned by the host.
 
 The contribution calendar half keeps its own capture instant and its own
 fixture (`internal/panels/testdata/contributions-fragment.html`); a suite pin
@@ -437,10 +433,8 @@ as the ingress and egress pins.
 
 ### Enabling live refresh (on since 2026-08-27)
 
-Live refresh was off in every deployment this repository described until the
-owner's live-sync directive of 2026-08-27. Turning it on was a reviewed
-operational change, not a code change, and it required all of the following
-together — which is also the list to re-read before changing any of them:
+The chart enables live refresh by default. Check all three parts of the
+configuration together when enabling it or changing the deployment.
 
 1. `PANELS_REFRESH=true` in the pod environment. The chart renders that
    variable from `panels.refresh.enabled`, which now defaults to `true` and is
@@ -488,9 +482,9 @@ together — which is also the list to re-read before changing any of them:
      else; when it fails, the row keeps its live description and serves a dash
      for the two counts instead of falling back whole.
 
-   Creating the token — fine-grained, read-only, minimal — and the Secret is
-   an owner step taken at the owner's own timing. Nothing in this repository
-   grants it.
+   Only the repository owner provisions the fine-grained, read-only token
+   with the minimum required permissions and creates the Secret. Neither
+   is provisioned by this repository.
 3. An egress allowance for the hosts in that file's `hosts` allowlist. This is
    the one the chart itself used to withhold: its NetworkPolicy denied every
    outbound connection, so refresh alone bought nothing but failed attempts and
@@ -529,20 +523,17 @@ it, and the pod logs that decision once at startup. Every OTHER
 refresh-backed panel is unaffected — enabling the sealed feed never silently
 disables the rest (2026-08-24 security review, finding 8).
 
-**Cluster enablement was a separate owner-reviewed step** (standing audit item
-S2) covering the Secret material, the egress policy, and the review of what the
-origin is then permitted to talk to. The owner took it on 2026-08-27, and the
-chart records the outcome: the refresh switch and the two-rule allowance ship
-together, with the host bound where a policy cannot express it. Nothing in this
-repository grants that step — the values and the policy describe a decision
-already made, and changing either is another decision, not a formality.
+**Changing live refresh requires separate owner review** of Secret provisioning,
+egress policy and allowed destinations. The review on 2026-08-27 covered
+the refresh switch and the two egress rules together. Host restrictions
+remain in the application.
 
 ## Observability contract
 
 The origin emits OpenTelemetry-conformant structured logs to stdout with
 the standard library only — one complete JSON object per line via
 `log/slog`, attribute names following OTel semantic conventions — so an
-OTel Collector can later ingest pod stdout with ZERO application change.
+OTel Collector can ingest pod stdout without changing the application.
 When stdout is not a terminal (every container) the format is JSON
 automatically; on an interactive terminal it is human-readable text. Two
 environment variables tune it, and an unrecognized value fails closed to
@@ -598,12 +589,8 @@ correlates traceless requests. An inbound `X-Request-Id` is honored only
 when it matches `^[A-Za-z0-9_-]{1,64}$`; anything else is replaced by 16
 random bytes as hex, and the response always carries `X-Request-Id`.
 
-**Roadmap.** Today: OTel-conformant logs plus W3C propagation, stdlib
-only. Phase 2: an OTel Collector on the cluster ingests this stdout
-stream — no application change. Phase 3 (owner decision, requirement 9):
-the in-process OTel SDK for internal span detail, adopted at
-configuration level. Browser-side telemetry is a separate future lane
-with its own privacy design.
+The origin has no in-process telemetry SDK. The frontend collects no
+browser telemetry.
 
 **Privacy floor, pinned by tests.** Records carry the URL path only —
 never a query string, which can carry secrets. No client IP is logged at
@@ -620,8 +607,8 @@ cluster control plane — it is served from dedicated storage on the platform.
 The one dated exception is the vendored gallery placeholder set under
 `frontend/src/assets/images/gallery/` (issue #176): a narrow requirement-11
 carve-out with provenance recorded in its `SOURCES.md`, an exact-file
-allowlist plus size ceiling pinned by test, and replacement by the real
-media pipeline tracked in issue #182.
+allowlist plus size ceiling pinned by test, and a runtime manifest that
+replaces the fallback set when available (issue #182).
 
 Media is **enabled** as of 2026-08-27. It was an operator decision needing
 ADR 0012's storage evidence and a provisioned claim, and both landed: the
