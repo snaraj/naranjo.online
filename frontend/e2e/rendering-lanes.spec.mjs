@@ -3051,11 +3051,11 @@ test('a finger taps a day and the answer stays, without taking the page its scro
   /* A TOUCH POINTER IS DESTROYED THE INSTANT IT LIFTS, so an answer cleared on
      leave would be readable for exactly as long as the finger covered it. The
      tap lands on the newest day's end of the graph, whichever day that names:
-     the graph's last half pixel, because a day on a phone is about a pixel
-     and a third wide (the line spans the calendar's weeks day by day), so
-     two pixels in names the day before whenever the newest day ends its
-     week — measured on a Saturday, 2026-10-17 UTC. */
-  await page.touchscreen.tap(box.x + box.width - 0.5, box.y + box.height / 2);
+     the last WHOLE pixel inside it. A day on a phone is about a pixel and a
+     third wide, and WebKit read a tap half a pixel from the edge as the day
+     before whenever the newest day ended its week — measured on two
+     Saturdays, 2026-10-17 and 2026-12-26 UTC. */
+  await page.touchscreen.tap(Math.ceil(box.x + box.width) - 1, box.y + box.height / 2);
   await expect(chart, 'a tap on the graph read no day').toHaveAttribute('data-scrubbing', 'true');
   await expect(chart).toHaveAttribute('aria-valuenow', String(last));
   await expect(figure).toHaveText(String(stagedWeek.at(-1)));
