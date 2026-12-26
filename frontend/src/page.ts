@@ -1,4 +1,4 @@
-/* The page manifest (owner directive, issue 165): the ONE ordered statement
+/* The page manifest (issue 165): the ONE ordered statement
  * of what the page is. Each section is an id, a label, and its blocks; each
  * block is a generic component bound to an information source in
  * lib/blocks/. Reordering the page is moving one line here. The section nav
@@ -17,10 +17,10 @@ import { projectsCommits } from './lib/blocks/projectsCommits.ts';
 import { trackerChronicle } from './lib/blocks/trackerChronicle.ts';
 import { workHistory } from './lib/blocks/workHistory.ts';
 
-/* THE LEDGER'S FOUR SECTIONS (owner design decision, 2026-09-11, issue 318),
+/* THE LEDGER'S FOUR SECTIONS (2026-09-11, issue 318),
  * and every one of them is one line, which is the whole point of the manifest.
  *
- * The sheet had five. The owner's decision — option B on the design canvas —
+ * The sheet had five. The layout — option B on the design canvas —
  * pairs Projects and Commits into ONE section of two columns and sends the
  * contribution calendar down into Trackers, under the token cards it already
  * shares a 53-week window with:
@@ -42,10 +42,10 @@ import { workHistory } from './lib/blocks/workHistory.ts';
  * through, and the nav never links it): a reader who bookmarked #commits still
  * lands on the commits.
  *
- * "About Me" is still gone (owner directive, 2026-08-28), and its absence is
+ * "About Me" is still gone (2026-08-28), and its absence is
  * still one missing line rather than a gap left behind.
  *
- * EACH SECTION ALSO CARRIES ITS MARK (owner design decision, 2026-09-11,
+ * EACH SECTION ALSO CARRIES ITS MARK (2026-09-11,
  * issue 313). The nav prints the mark and the number where the words used to
  * be, and the section head prints the mark beside them; both read this one
  * entry, so the two can never show different marks for one section. The
@@ -53,7 +53,7 @@ import { workHistory } from './lib/blocks/workHistory.ts';
  * moved renumbers itself and no two can claim the same number. */
 export const page: readonly PageSection[] = [
   section('work', 'Professional Experience', [workHistory], { mark: 'work' }),
-  section('projects', 'Ongoing Work', [projectsCommits], { mark: 'folder' }), // owner direction, 2026-10-16; id unchanged
+  section('projects', 'Ongoing Work', [projectsCommits], { mark: 'folder' }), // The heading changed on 2026-10-16. The fragment ID stayed the same.
   section('trackers', 'Trackers', [trackerChronicle, bossTicker], {
     mark: 'chip',
     layout: 'stack'

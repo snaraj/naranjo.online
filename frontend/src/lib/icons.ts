@@ -1,4 +1,4 @@
-/* The Hairline icon family (owner design decision, 2026-09-11, issue 313):
+/* The Hairline icon family (2026-09-11, issue 313):
  * the site's ONE source of icon drawings, and the only place a glyph exists.
  *
  * A GLYPH IS SHAPES, NOT MARKUP, and that is a security decision rather than
@@ -99,7 +99,7 @@ export const icons: Record<IconName, readonly IconPart[]> = {
   'play': [{ tag: 'path', attrs: { d: 'M7.5 5.5v13l11-6.5z' }, solid: true }],
 
   /* sections. The `location` pin that stood beside "California" in the chrome
-     row left with the row (owner direction, 2026-10-16): nothing draws it. */
+     row left with the row (2026-10-16): nothing draws it. */
   'work': [
     { tag: 'rect', attrs: { x: '3', y: '7', width: '18', height: '13' } },
     { tag: 'path', attrs: { d: 'M9 7V4h6v3M3 12h18' } }

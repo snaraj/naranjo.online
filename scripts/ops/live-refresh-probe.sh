@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # live-refresh-probe.sh — the validated live-update ceremony for the panels
-# refresh loop (issue #281, defect 4; owner directive 2026-09-01: "make a
-# momentary fake commit or something that gets reverted that VALIDATES the
-# live update").
+# refresh loop (issue #281, defect 4, 2026-09-01).
 #
 # WHAT IT DOES, the procedure validated by hand on 2026-09-01 with the figure
 # re-vehicled for coding-projects/v2 (2026-09-12), whose rows carry stars,

@@ -17,7 +17,7 @@ READS is set in Archivo, below.
 
 ## Archivo webfont
 
-The ledger's reading face (owner directive, 2026-09-03, issue #287) is
+The ledger's reading face (2026-09-03, issue #287) is
 [Archivo](https://fonts.google.com/specimen/Archivo), copyright The Archivo
 Project Authors, used under the SIL Open Font License 1.1 — the same licence
 and the same convention as the mono face above. The licence text ships beside
@@ -32,7 +32,7 @@ the prose at 400 with no second download.
 
 ## Instrument Serif webfont
 
-The name and the headings (owner's pick, 2026-10-19) are set in
+The name and the headings (2026-10-19) are set in
 [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif),
 copyright 2022 The Instrument Serif Project Authors
 (https://github.com/Instrument/instrument-serif), used under the SIL Open Font
@@ -46,7 +46,7 @@ request leaves the origin to fetch a letterform.
 
 ## Cormorant Garamond webfont
 
-The leaves of the chained tome (owner's pick, 2026-10-20) are set in
+The leaves of the chained tome (2026-10-20) are set in
 [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond),
 copyright 2015 the Cormorant Project Authors
 (https://github.com/CatharsisFonts/Cormorant), used under the SIL Open Font
@@ -72,7 +72,7 @@ same reason.
 
 ## Castle wall photograph
 
-The sheet's castle wall (owner's pick, 2026-10-19) is derived from
+The sheet's castle wall (2026-10-19) is derived from
 [a photograph of a rustic stone wall by Y](https://images.unsplash.com/photo-1779636826516-955b8b293989)
 on Unsplash (published 2026-05-24), used under the
 [Unsplash License](https://unsplash.com/license), which permits free use,
@@ -97,13 +97,12 @@ fan content:
 > terms of Jagex's Fan Content Policy. This content is not endorsed by or
 > affiliated with Jagex.
 
-The page no longer prints that sentence under the boss strip (owner directive,
-2026-09-04, issue #292); this document is where the attribution is kept, and a
-frontend test holds it here word for word.
+This document carries the attribution for the boss strip (2026-09-04,
+issue #292). A frontend test checks the wording exactly.
 
 The strip's lead figure, the wiki's 64px thumbnail of `Gnome_(2).png`
 vendored on 2026-09-04 (issue #292), left the repository on 2026-10-19 with
-the strip's lead, at the owner's word; it remains in the history.
+the strip's lead. It remains in the history.
 
 ### The reviewed batch (2026-08-20, issue #78)
 
@@ -116,11 +115,10 @@ nothing was re-encoded, recoloured, or cropped — so any reviewer can re-derive
 the exact bytes.
 
 **The skills directory is retired (2026-09-03, issue #287.)** The batch also
-vendored 25 skill icons (5,673 bytes), for a levels grid the owner has since
-cut. They are deleted rather than kept: this document's own rule is that
-third-party art must never outlive the data that justifies it, and art nothing
-renders is art nothing justifies. Re-vendoring them is the same recipe below,
-against the wiki's `<Skill> icon.png` files at their native size.
+vendored 25 skill icons (5,673 bytes) for a levels grid that has since been
+removed. Remove third-party art when the site stops using its associated data.
+To reproduce the icons, follow the recipe below with the wiki's
+`<Skill> icon.png` files at their native size.
 
 **How each file was derived.** Boss icons come from the lead image of the
 wiki page named by the hiscores row, requested through the MediaWiki API at
@@ -185,9 +183,9 @@ this repository has one source and one licence story.
 ## Role-row organisation marks
 
 The four square tiles under `frontend/src/assets/images/marks/` carry the
-marks of the organisations the Professional Experience rows name (owner
-ruling, 2026-09-12, issue #326: the two-letter monograms issue #313 drew are
-replaced by the real marks, uniform and square). One of them — the Panasonic
+marks of the organisations the Professional Experience rows name. They
+replaced the two-letter monograms from issue #313 on 2026-09-12
+(issue #326). One of them — the Panasonic
 wordmark — carries an explicit public-domain licence from Wikimedia Commons;
 the other three are each organisation's own published mark, reproduced
 unaltered beyond scaling to identify the organisations this page's author

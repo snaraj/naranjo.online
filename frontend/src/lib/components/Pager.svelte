@@ -1,5 +1,5 @@
-<!-- Pager turns a list one page at a time (owner, 2026-11-02, issue 399:
-  "sleek pagination"): a step back, where the reader is, a step on. It is
+<!-- Pager turns a list one page at a time (2026-11-02, issue 399): a step back,
+  where the reader is, a step on. It is
   shared by every paged list on the sheet — the stream and the gallery's
   mosaic — so a page turns the same way wherever it turns.
 

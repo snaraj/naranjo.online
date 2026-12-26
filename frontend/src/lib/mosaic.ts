@@ -1,5 +1,4 @@
-/* The gallery's mosaic (owner, 2026-11-02, issue #399, mock 06: "Implement
- * 06, and let's combine videos and drawings"). One page of the gallery is up
+/* The gallery's mosaic (2026-11-02, issue #399). One page of the gallery is up
  * to five tiles in two sizes, a square and a wide one, and which tile takes
  * which size is a fixed pattern for each count rather than a choice about the
  * picture: the pattern is what guarantees every row is filled to its edge,

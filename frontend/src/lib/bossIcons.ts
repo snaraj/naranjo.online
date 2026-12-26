@@ -9,8 +9,8 @@
 
 /* assetSlug canonicalizes a display name into the lowercase hyphenated form
  * icon files are named by, e.g. "Chambers of Xeric" into chambers-of-xeric
- * and "TzKal-Zuk" into tzkal-zuk. It was one rule for two tables until the
- * owner cut the skills grid (2026-09-03, issue 287); it stays one rule because
+ * and "TzKal-Zuk" into tzkal-zuk. It was one rule for two tables until the skills grid
+ * was removed (2026-09-03, issue 287); it stays one rule because
  * an icon file is always named by exactly the data name it serves, and the
  * the skills directory was deleted with that surface (ATTRIBUTION.md records
  * why), so there is one table and one rule again. */

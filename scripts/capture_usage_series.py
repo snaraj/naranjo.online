@@ -578,7 +578,7 @@ def require_disjoint_retirements(keys, retired):
 # the vocabulary nor on this list is still corruption and still refuses.
 RETIRED_MODEL_KEYS = frozenset(
     {
-        # Retired 2026-09-12 (owner ruling, issue #316): the Codex journals' id
+        # Retired 2026-09-12 (issue #316): the Codex journals' id
         # for the auto-review feature, never a model.
         "codex-auto-review",
     }
@@ -593,7 +593,7 @@ except CaptureError as error:  # pragma: no cover - proven by the contract test
 # THE RAW IDENTITY every model string is RECORDED under (issue #371).
 #
 # The vocabulary fold decides what the PAGE draws; this decides what the DATA
-# LAYER keeps, and the two are separate on purpose (owner ruling, 2026-10-13):
+# LAYER keeps, and the two are separate on purpose (2026-10-13):
 # the history store, the ledger block and the ledger rows record usage per raw
 # identity, and the fold to a member happens where the wire document is built,
 # on every run, from that record. A model the vocabulary names later therefore
@@ -608,9 +608,9 @@ except CaptureError as error:  # pragma: no cover - proven by the contract test
 # reserved bucket. Its leading `~` is outside the shape, so no real
 # identifier can ever be read as the bucket or the bucket as one.
 #
-# What the shape does NOT do, by owner ruling (2026-10-13): tell a model from
-# any other identifier-shaped value. The model field is written by the tool,
-# ANY value in this shape is kept so that every model ever used is recorded,
+# The format check (2026-10-13) does not distinguish a model name from
+# any other identifier. The tool writes the model field. The capture keeps
+# every value in this shape so that every model ever used is recorded,
 # new families included, and an identifier-shaped value that is not a model
 # (a session-like token, say) is recorded as itself. The record that holds it
 # is machine-local — the history store, the ledger block and rows, the raw
@@ -935,7 +935,7 @@ MILLISECONDS_PER_SECOND = 1000
 # re-derives the whole series from those sources on every run therefore serves
 # a history that silently gets SHORTER — days that WERE captured, sealed and
 # served become zeros the moment their last local evidence is deleted, which
-# is exactly the defect the owner reported on 2026-08-28. The store is the
+# is exactly the defect reported on 2026-08-28. The store is the
 # pipeline's own memory: a machine-local file (never in any repository)
 # holding, per calendar day, the best figure a real capture has measured, so
 # a day survives its sources. It preserves measurements only — a day no

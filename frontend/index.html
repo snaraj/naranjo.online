@@ -20,9 +20,8 @@
       browser accepts as an icon.
       TestBuiltFrontendServesTheDeclaredFavicon pins that it is served as a
       real image type rather than as a download.
-      The mark itself is J's head at his laptop since the owner's ruling of
-      2026-10-12 (Rime's head before it, issue 314); the LINE is unchanged,
-      because the file keeps its name. -->
+      The mark itself is J's head at his laptop since 2026-10-12
+      (Rime's head before it, issue 314). The filename is unchanged. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- The home-screen mark (issue 314). iOS ignores the icon above when a
       visitor adds the site to a home screen and looks for this link instead;
@@ -44,9 +43,8 @@
     <link rel="preload" href="/src/assets/fonts/InstrumentSerif-Regular-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/assets/fonts/CormorantGaramond-Variable-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/assets/fonts/UnifrakturMaguntia-Regular-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Link-preview identity (owner directive, 0.1.52: "when I text a link
-      to the website, I expect to see a preview... SN. white and black, very
-      simple"). These live in the STATIC head, not svelte:head, because the
+    <!-- Link-preview identity (0.1.52). These live in the STATIC head,
+      not svelte:head, because the
       scrapers that build message previews read the document as served and
       run no script — a tag added at hydration does not exist for them. The
       image URL is absolute because the Open Graph spec requires a full URL,
@@ -65,9 +63,8 @@
   </head>
   <body>
     <div id="app">
-      <!-- THE SHEET OPENS ON THE NAME, in both shells (owner direction,
-        2026-10-16: the chrome row and the picture band above the name are
-        gone). The heading sits in the same intro block the mounted page
+      <!-- THE SHEET OPENS ON THE NAME, in both shells. The heading
+        sits in the same intro block the mounted page
         draws it in, and is the SAME MARKUP, J aside: its two words as two
         lines, the j drawn dotless and the empty seat J will fly from. The
         same runs of text are then set the same way on every platform — one

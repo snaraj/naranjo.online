@@ -1,8 +1,7 @@
-/* The Professional Experience section's entries (owner directive,
- * 2026-08-25).
+/* The Professional Experience section's entries (2026-08-25).
  *
  * This module used to hold two lorem-ipsum entries under a note saying so
- * (issue 134). The owner supplied the real history, so the placeholder copy
+ * (issue 134). The roles now reflect actual work history, so the sample copy
  * and the honest-state note that accompanied it are both gone: there is
  * nothing left to disclaim, and a "placeholder entries" line over four real
  * roles would be its own kind of false statement.
@@ -27,7 +26,7 @@ export interface WorkEntry {
   /* The employer, and the entry's heading and keyed-each key. */
   readonly company: string;
   /* The employer as the LEDGER names it, and the span as the ledger writes it
-   * (owner directive, 2026-09-03, issue 287). Neither is a new fact: both are
+   * (2026-09-03, issue 287). Neither is a new fact: both are
    * shorter renderings of `company` and `dates` above, for a row that gives a
    * name one column and a span another rather than a card that gives a
    * sentence a whole line. They are DATA rather than a derivation because
@@ -39,12 +38,11 @@ export interface WorkEntry {
    * records as the employer's full name. */
   readonly short: string;
   readonly years: string;
-  /* The organisation's own MARK, as the file name of a vendored tile (owner
-   * ruling, 2026-09-12, issue 326). Issue 313 set the employer's initials in
-   * the site's own ink because a logo is a trademark; the owner has since
-   * looked at four lettered squares and asked for the real marks instead —
-   * "LinkedIn style … they all have to be uniform so square may be the best
-   * way". Each tile is one 96px square of the site's paper with the
+  /* The organisation's own MARK, as the file name of a vendored tile (2026-09-12, issue
+ * 326). Issue 313 set the employer's initials in
+   * the site's own ink because a logo is a trademark; the four square tiles now use
+   * the organisations' marks. Each tile is one 96px square of the site's paper with
+   * the
    * organisation's own mark fitted inside it, vendored under
    * assets/images/marks with its provenance and licence note beside it; the
    * marks are reproduced unaltered to identify the organisations this history
@@ -63,8 +61,8 @@ export interface WorkEntry {
   readonly dates: string;
   /* Where the role was based. */
   readonly location: string;
-  /* The employer's own home on the web (owner directive, 2026-08-28, issue
-   * 243, and kept by the owner's ruling of 2026-09-12, issue 326: the name was
+  /* The employer's own home on the web (2026-08-28, issue
+   * 243, and kept by the change on 2026-09-12, issue 326: the name was
    * printed three times, the LINK was never the objection). It is a public
    * marketing address and nothing else: no account, no portal, no private
    * host, which is what keeps it inside requirement 12's portfolio exception
@@ -145,26 +143,25 @@ export const workEntries: readonly WorkEntry[] = [
 ];
 
 /* ---------------------------------------------------------------------------
- * The ledger adapter (owner directive, 2026-09-03, issue 287)
+ * The ledger adapter (2026-09-03, issue 287)
  *
  * The same four roles, in the same order, as ruled rows that open. What
  * changed is the SHAPE: a span, a name, a role and a place across one line,
  * with the accomplishments in a drawer under it rather than always on the
- * page. The section is a summary that expands, which is what the owner asked
- * for — four cards of six bullets each was most of a screen before a reader
+ * page. The section is a summary that expands — four cards of six bullets each was
+ * most of a screen before a reader
  * had chosen to read any of it.
  *
- * THE EMPLOYER IS NAMED ONCE (owner ruling, 2026-09-12, issue 326): "inside
- * Professional Experience there is no need to list the company name 3 times in
- * a row, only once is enough." An open row said it three times — the initials
+ * THE EMPLOYER IS NAMED ONCE (2026-09-12, issue 326). An open row said it three
+ * times — the initials
  * in the tile, the short name in the heading, and the long name again in the
  * link under the bullets. The NAME was the objection, not the link: the tile
  * is the organisation's own mark now and carries no text at all, the heading
  * keeps the name, and the link under the bullets prints the HOST it goes to.
  * So the row says who once and where once, and the two are different facts.
  *
- * The host is DERIVED here rather than written down (owner decision,
- * 2026-09-12). A fourth spelling of an employer is a fourth thing to keep in
+ * The host is DERIVED here rather than written down (2026-09-12). A fourth spelling
+ * of an employer is a fourth thing to keep in
  * step with the other three, and this one has a mechanical answer: the
  * authority of the address already in `site`. The leading `www.` goes with it,
  * because it is a label the address works identically without and four rows

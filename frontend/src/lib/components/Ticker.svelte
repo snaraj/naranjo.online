@@ -1,8 +1,8 @@
-<!-- Ticker is the scrolling strip (owner directive, 2026-09-03, issue 287): a
+<!-- Ticker is the scrolling strip (2026-09-03, issue 287): a
   band whose items travel from right to left. It has no lead: the inverted
   item that once carried the collection's figure lost its name and totals as
-  noise (owner directive, 2026-09-04, issue 292), and then the figure and its
-  mark too (owner, 2026-10-19: "remove this"); the panel head above already
+  noise (2026-09-04, issue 292), and then the figure and its
+  mark too (2026-10-19); the panel head above already
   names the collection.
 
   THE ITEMS ARE WRITTEN TWICE AND THAT IS THE MECHANISM. A strip that
@@ -32,7 +32,7 @@
   import FeedCard from './FeedCard.svelte';
   import PanelShell from './PanelShell.svelte';
 
-  /* The strip prints no heading (owner direction, 2026-10-16): it is one of
+  /* The strip prints no heading (2026-10-16): it is one of
      the trackers, inside their frame, not a panel of its own. The envelope's
      title still names the collection for the adapter; the strip's own label
      is its accessible name. */

@@ -1,9 +1,4 @@
-<!-- THE TORCHES (owner, 2026-10-19: "add torches to the sides of the border and
-  light them up with nice fire animations (that you build from scratch) at
-  nighttime, during the day they can be extinguished"; then "flip them to be
-  facing outwards into the page … the light and fire should behave and look
-  like a fire reflection on a real surface. we should see slightly dimming",
-  and "a little bit more light").
+<!-- THE TORCHES (2026-10-19).
 
   Iron-cupped wooden torches hang from plates on the frame's two side bands,
   leaning out over the sheet, a pair beside the name and then a pair every
@@ -28,9 +23,7 @@
   that has been burning a while, in a steady light. By day the torches are
   out: no flame, no light, no shadow, and no loop.
 
-  NO TWO TORCHES BURN ALIKE (owner, 2026-10-19: "the lights do not all have
-  the same gif feel … in the real world the lights would all move, behave and
-  shine lights in different ways"). Each torch has its own temper, drawn once
+  NO TWO TORCHES BURN ALIKE (2026-10-19). Each torch has its own temper, drawn once
   from its number (torchTemper): its flame burns taller or shorter, breathes
   more or less, steps on its own share of the loop's frames so it flickers at
   its own tempo, leans as its own air wanders, and its light follows the
@@ -38,9 +31,7 @@
   its own way across the stone (never further than the steady reach) and,
   held still, rests at its own brightness.
 
-  THE LIGHT BREAKS ON THE STONE, AND THE AIR CATCHES IT (owner, 2026-10-19:
-  "make the lights seem a bit more real by adding light particle diffusion
-  against all the surfaces that it is hitting"). The light falls through the
+  THE LIGHT BREAKS ON THE STONE, AND THE AIR CATCHES IT (2026-10-19). The light falls through the
   stone's grain, a mask fixed to the wall, so as it flickers and leans it
   moves across the roughness rather than carrying it along; and around each
   flame a small field of motes (stepMotes) throws sparks up from its tip and

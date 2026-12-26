@@ -472,7 +472,7 @@ def admit_model_stats(members, scope):
     return admitted
 
 
-# The one-time lifetime baselines (issue #276, owner ruling 2026-09-01). A
+# The one-time lifetime baselines (issue #276, 2026-09-01). A
 # vendor whose full accounting never reaches this machine leaves a lifetime
 # figure local data cannot reconstruct: retention floors mean the local walk
 # reaches back only so far, so "sum the series" undercounts by everything

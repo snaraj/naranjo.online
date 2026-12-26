@@ -1,4 +1,4 @@
-<!-- FeedCard is the page's card primitive (owner directive, issue 134): one
+<!-- FeedCard is the page's card primitive (issue 134): one
   object that wraps any kind of content in the same chrome, because the page is
   becoming a feed of many content types rather than a layout for one.
 
@@ -47,11 +47,10 @@
     /* The card's own heading, when its content has one. */
     title?: string;
     /* Where the heading points, when the thing the card is about has a home
-       of its own (owner directive, 2026-08-28, issue 243: the Professional
-       Experience employers "turn them into links"). The card renders the
+       of its own (2026-08-28, issue 243). The card renders the
        IDENTICAL title either way — same element, same class, same type step,
-       same ink — and only wraps it in outbound navigation, because the
-       instruction was explicitly "do not change the styling".
+       same ink — and only wraps it in outbound navigation, because the link must
+       preserve the heading style.
        It lives here rather than in the header snippet the linked EntryLog
        branch already uses because that branch replaces the whole header
        region, byline and all, and these cards need to keep theirs. */
@@ -192,7 +191,7 @@
     --card-gap: var(--card-gap-compact);
   }
 
-  /* THE LEDGER FAMILY (owner directive, 2026-09-03, issue 287). Four looks,
+  /* THE LEDGER FAMILY (2026-09-03, issue 287). Four looks,
      zero new rules of substance: each is a remap of the card's own tokens onto
      the ledger roles declared in styles.css, so the redesign moves what a card
      paints without this component learning a single value. A ledger block is
@@ -237,9 +236,8 @@
     color: var(--card-title-ink);
   }
 
-  /* A LINKED TITLE LOOKS EXACTLY LIKE AN UNLINKED ONE (issue 243). The owner's
-     instruction was "do not change the styling ... instead turn them into
-     links", so every visual property is inherited from the heading above:
+  /* A LINKED TITLE LOOKS EXACTLY LIKE AN UNLINKED ONE (issue 243). Links retain the
+   original styling, so every visual property is inherited from the heading above:
      the family, the size, the weight, the tracking and the INK, which is why
      `color: inherit` is stated rather than a token — the token is already
      resolved on the parent, and reading it again here would be a second place

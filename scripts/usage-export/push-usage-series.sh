@@ -6,7 +6,7 @@
 #   export_usage_series.py  ->  usageseal -mode seal  ->  ssh (forced command)
 #      (dates+ints only)         (AES-256-GCM)             (single-file write)
 #
-# Owner rulings this file implements:
+# Requirements:
 #   * The workstation INITIATES; nothing on the cluster can reach back. The
 #     push identity is a dedicated keypair whose authorized_keys entry on the
 #     receiving host carries `restrict` and a forced command that writes
@@ -727,7 +727,7 @@ fi
 
 # The producer's capability boundary, and the reason it lives HERE rather than
 # inside the producer (2026-08-24 security review, round 3, finding 1). The
-# owner's ruling is that the step walking raw transcripts must be structurally
+# requirement is that the step walking raw transcripts must be structurally
 # unable to start a session or reach a network. An AST lint over the producer's
 # IMPORT NAMES cannot carry that claim: `pathlib` is an admitted import whose
 # module object re-exports `os`, so `pathlib.os.system(":")` restores the launch

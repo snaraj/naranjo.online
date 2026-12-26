@@ -1,5 +1,5 @@
-/* Gallery placeholder photography (issue 176, owner UX directive
- * 2026-08-25): eight different 4K photos from Lorem Picsum, vendored as
+/* Gallery placeholder photography (issue 176, 2026-08-25): eight different 4K photos
+ * from Lorem Picsum, vendored as
  * WebP pairs under assets/images/gallery/ because the origin's media
  * pipeline (lib/media.ts) needs a data volume this frontend-only change
  * cannot provision — a narrow, dated requirement-11 exception; full
@@ -16,7 +16,7 @@
  * 8" is what is verifiably true, the same discipline the retired art.ts
  * held.
  *
- * OPTIONAL METADATA (owner directive 2026-08-25, issue 202). A photograph
+ * OPTIONAL METADATA (2026-08-25, issue 202). A photograph
  * MAY carry a title, a description and a link; all three are optional and
  * every one of them is independently absent-able, because the honest state
  * of a placeholder nobody has reviewed is that there is nothing to say about

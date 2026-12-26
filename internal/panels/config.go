@@ -29,7 +29,7 @@ func buildBuiltinPanels() []panelDefinition {
 		{id: "token-usage", kind: KindTokenUsageV2, title: "Token usage", source: tokenUsageSnapshot},
 		{id: "vcs-activity", kind: KindVCSActivity, title: "Version-control activity", source: vcsActivitySnapshot},
 		// The id and kind are the panel's stable public identity and stay put;
-		// the TITLE is display copy the owner chose, and the panel now serves
+		// the title is display copy, and the panel now serves
 		// the account's skills beside its boss tallies rather than a boss log
 		// alone. Renaming identity to follow copy would break every stored
 		// URL and mint a kind version for a heading change.
@@ -457,8 +457,8 @@ func validateVCSCalendarSpec(spec *vcsCalendarFetchSpec) error {
 // nowhere to go is a configuration accident rather than a choice to read
 // anonymously.
 //
-// The exclusion list may be EMPTY: "curate nothing out" is the owner's
-// current ruling, and the field existing as data is what makes future
+// The exclusion list may be EMPTY: the default includes every entry, and the field
+// existing as data is what makes future
 // curation an edit here rather than a code change. Its entries are held to
 // the repository name grammar so a typo cannot sit in the list matching
 // nothing forever.

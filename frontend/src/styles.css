@@ -9,8 +9,7 @@
  * what a block says is a data edit beside its adapter; how the three loops
  * fit together is docs/design-iteration.md. */
 
-/* THE PAGE'S TYPEFACE, SELF-HOSTED (owner directive, 2026-08-31: the site
- * reads in JetBrains Mono, "same as my terminal"). Four files, not one:
+/* THE PAGE'S TYPEFACE, SELF-HOSTED (JetBrains Mono, 2026-08-31). Four files, not one:
  * the VARIABLE font carries every weight from 100 to 800 in one face — the
  * type ramp's 650s render at 650 rather than snapping to a static bold —
  * and the true italic is its own file because `font-synthesis: none` below
@@ -57,7 +56,7 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* THE LEDGER'S WORDS (owner directive, 2026-09-03, issue 287). The redesign
+/* THE LEDGER'S WORDS (2026-09-03, issue 287). The redesign
  * sets figures, labels, hashes and dates in the mono face above and everything
  * a person READS — the name, a company, a role, a commit subject — in Archivo,
  * a grotesque with a variable weight axis (100-900) and a variable WIDTH axis
@@ -89,7 +88,7 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Instrument Serif sets the name and the headings (owner choice, 2026-10-19):
+/* Instrument Serif sets the name and the headings (2026-10-19):
  * a narrow, high-contrast display serif, the --font-display
  * stack. It is drawn in ONE weight, so every display rule renders this cut
  * whatever weight it asks for — font-synthesis is off (below), so nothing is
@@ -113,8 +112,7 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* THE TOME'S FACES (owner, 2026-10-20, of the chained tome: "what I like the
- * most here is the font … this fixture looks great"). Its leaves are set in
+/* THE TOME'S FACES (2026-10-20). Its leaves are set in
  * Cormorant Garamond, a variable face drawn from 300 to 700, by the same two
  * ranges as every other family; its initials in UnifrakturMaguntia, a
  * blackletter of one cut that only ever draws a capital, so the latin range
@@ -176,8 +174,8 @@
  * color lives in a custom property. The page has two reading modes, the
  * night and the day of its one scene: the day palette is the :root default,
  * and the night is mapped over it unless the root says data-sky="day" (the
- * block after this one) — so the night is what every visit is (owner,
- * 2026-10-19). The control that offered slate and sepia, and the cookie the
+ * block after this one) — so the night is what every visit is (2026-10-19). The control
+ * that offered slate and sepia, and the cookie the
  * origin stamped a choice from, went with the footer.
  *
  * Two layers on purpose. The --palette-* definitions below hold each mode's
@@ -236,7 +234,7 @@
   --palette-brand-orange: #dc8a00;
   --palette-brand-orange-on-light: #8a5600;
 
-  /* THE LEDGER'S ONE CHROMATIC MARK (owner directive, 2026-09-03, issue 287;
+  /* THE LEDGER'S ONE CHROMATIC MARK (2026-09-03, issue 287;
      NO RED ANYWHERE, 2026-09-11).
      The redesign is monochrome — rules, ink and paper — and spends colour on
      exactly one thing: the extreme. The peak day of a heatmap, a hovered
@@ -305,7 +303,7 @@
      reads this token; see --gallery-stage-ground directly below. */
   --palette-projection-ground: rgb(20, 20, 20);
 
-  /* The GROUND a film sits on, light half (owner ruling 2026-08-31, the
+  /* The GROUND a film sits on, light half (2026-08-31, the
      issue-275 wave: the near-black bands on the light page are a defect, and
      the replacement is the white anthropic.com opens on — the ivory-light
      swatch of its compiled CSS, stated in the rgb form the pin in
@@ -327,8 +325,7 @@
      would step toward its own background and the busiest days would read as
      the emptiest, so light steps darker instead.
 
-     THE RAMP IS GREEN IN EVERY MODE (owner directive, 2026-09-04, issue 292:
-     "multiple shades of green and the most bright is bright green"). Level 0
+     THE RAMP IS GREEN IN EVERY MODE (graduated greens, issue 292). Level 0
      stays each palette's own empty tile — a day with nothing in it is not a
      pale green day — and levels 1..4 walk one green hue away from the card:
      darker on the light sheet, brighter on the dark one, so the busiest
@@ -336,11 +333,11 @@
      the palette's most saturated green — on the dark sheet also its
      lightest; on the light sheet it sits between levels 1 and 2 in
      luminance and separates by chroma — and its own token below, rather than
-     the page's highlight: the busiest day of the window is the one cell the
-     owner asked to glow, and a red tile in a green calendar would be a
+     the page's highlight: the busiest day of the window is the only glowing cell,
+     and a red tile in a green calendar would be a
      different picture from the one asked for. The true dark keeps its
-     hueless surfaces; the calendar is the one thing in it the owner chose to
-     colour, and the neutrality pin in tests/experience.test.mjs names the
+     hueless surfaces; the calendar is its only coloured element, and the neutrality
+     pin in tests/experience.test.mjs names the
      ramp as that one exception. The direction is still per palette and still
      derived rather than assumed. */
   --palette-light-grid-0: #e4e4dc;
@@ -355,8 +352,7 @@
      Dark's fourth step clears 8:1 and is the mark as it is. */
   --palette-light-mark: #0b6223;
 
-  /* The night's greens are moss and lichen (owner, 2026-10-19: colour "more
-     in line with the medieval, cave, castle" look), the greens the calendar's
+  /* The night's greens are moss and lichen (2026-10-19), the greens the calendar's
      stones grow, rather than a screen's green. */
   --palette-dark-grid-0: #2a2a2a;
   --palette-dark-grid-1: #2c4a22;
@@ -454,7 +450,7 @@
   /* Stacking order, as a token rather than a magic number: the column's
      resize rails are drawn against the column's own edges, above whatever
      the page scrolls past. (The reading-mode popover that once sat above
-     them went with the footer, owner 2026-10-19.) */
+     them went with the footer, 2026-10-19.) */
   --layer-rail: 10;
 
   /* The page column: one width for the header, the name, every section and
@@ -462,11 +458,11 @@
      beside them and a section added later inherits the column instead of
      choosing a width of its own.
 
-     It is a CENTRED COLUMN, wider than the design it replaces (owner
-     directive, issue 134). Four widths have now been asked for and this is
+     It is a CENTRED COLUMN, wider than the design it replaces (issue 134). Four widths
+     have been used and this is
      the fourth: a 30rem maximum was a narrow ribbon down the middle of a
-     desktop, filling the viewport tiled the trackers three across, and the
-     owner then wanted everything stacked in one container wider than the
+     desktop, filling the viewport tiled the trackers three across, and everything
+     was then stacked in one container wider than the
      ribbon was — 60rem, double the 30rem card the trackers were designed at,
      so a tracker keeps room to be a table rather than a list.
 
@@ -474,12 +470,11 @@
      unchanged: min(…, 100%) resolves to the viewport on every phone width,
      so the column is the screen there exactly as it has always been.
 
-     That later issue arrived (owner directive, 2026-08-24): the reader drags
+     That later issue arrived (2026-08-24): the reader drags
      the column in and out, and --page-column-width is the ONE token the drag
      writes. Everything below is what makes a written value safe.
 
-     THE PAGE SHIPS AT ITS CEILING (owner directive, 2026-09-04, issue 292:
-     "the longest you can drag it out to while still keeping two borders").
+     THE PAGE SHIPS AT ITS CEILING (maximum width with both borders visible, issue 292).
      --page-column-base is the width the page ships at and the width a
      double-click returns to, and it is now the same number as the ceiling: a
      desktop opens at the widest column the drag can reach — the two gutters
@@ -507,7 +502,7 @@
      short of the 2560px and 3840px widths where one column becomes a line
      nobody can track back to its own start. This ceiling is now the ONLY
      thing bounding a line of prose on this page: --card-measure used to hold
-     card text to 42rem and no longer does (owner directive 2026-08-26, issue
+     card text to 42rem and no longer does (2026-08-26, issue
      212 — filled width wins over the measure cap), so a reader who drags the
      column out gets the width in the cards as well as in the trackers, and
      100rem is the width at which that stops being a favour. */
@@ -518,7 +513,7 @@
   --page-gutter: 1rem;
   --page-stack-gap: 0.75rem;
 
-  /* THE RAILS' OWN BREAKPOINT (owner directive, 2026-09-04, issue 292): the
+  /* THE RAILS' OWN BREAKPOINT (2026-09-04, issue 292): the
      viewport width from which the two hit lanes are rendered and the column's
      ceiling gives them their room. It used to be arithmetic — the shipped
      column plus its two gutters and two lanes, 60 + 2x1 + 2x2.75 = 67.5rem —
@@ -532,26 +527,24 @@
      holds the two equal. */
   --page-rails-from: 67.5rem;
 
-  /* The space above the sheet (owner directive, 2026-08-25: "Samuel Naranjo"
-     sat hard against the top of the viewport — "it almost feels like it's
-     about to escape"). It was derived from the chrome row it cleared — the
+  /* The space above the sheet (top spacing, 2026-08-25). It was derived from the
+   chrome row it cleared — the
      row's top inset plus the 44px hit lane the row was. The row is gone
-     (owner direction, 2026-10-16: "do away with it for now") and the space
+     (2026-10-16) and the space
      keeps exactly that measure, so the name still has the sky above it. */
   --page-top-space: calc(var(--page-gutter) + var(--page-rail-size));
 
   /* --page-rail-size is a HIT LANE, not a visible object: 44px of grab area
      reserved beside each column edge, the same floor every other control on
-     this page clears. It paints NOTHING at rest or during a drag (owner
-     directive, issue 177: "no bar, no highlight, no animation" — the
-     resting/live ink pair this rail used to carry is retired along with the
-     mark it drew). The affordance is the cursor (col-resize, below) over the
+     this page clears. It paints NOTHING at rest or during a drag (issue 177, no
+     resting or active track paint). The affordance is the cursor (col-resize,
+     below) over the
      hot zone, plus the ordinary site focus ring for a keyboard reader
-     (ColumnHandles.svelte) — invisible until addressed either way, per the
-     owner's a11y instruction on issue 168. */
+     (ColumnHandles.svelte) — invisible until addressed either way, as required for
+     accessibility in issue 168. */
   --page-rail-size: 2.75rem;
 
-  /* RETIRED WITH THE CORNER (owner directive, 2026-09-03, issue 287). The
+  /* RETIRED WITH THE CORNER (2026-09-03, issue 287). The
      chrome row was pinned to the viewport's top-end corner and needed insets
      of its own to clear a notch or a home indicator; it is a row across the
      sheet now, inside #app, so #app's own safe-area padding clears both for it
@@ -566,7 +559,7 @@
      READ site. Anything reintroducing an env() custom property here needs to
      know that.
 
-     The header's own corner position (owner directive, issue 168): pinned to
+     The header's own corner position (issue 168): pinned to
      the top-end corner, independent of the column's width, so dragging the
      feed never moves it. Insets rather than a bare page-gutter literal so a
      notch or a home indicator is cleared the same way the rest of the page
@@ -590,7 +583,7 @@
      this site's entire browser-support window since before issue 168
      shipped, so there is no fallback to write; the honest form is the one
      declaration below. */
-  /* The feed-card token layer (owner directive, issue 134). The page is
+  /* The feed-card token layer (issue 134). The page is
      becoming a feed of many content types, so the card is a primitive with
      regions rather than a layout for one kind of thing — and every visual
      dimension it has is a token declared HERE, once, against the reading-mode
@@ -615,7 +608,7 @@
      restate values: the compact variant points --card-padding at
      --card-padding-compact, so the tight rhythm is still one number defined
      in one place. */
-  /* THE CARD SITS ON THE PAGE'S OWN PAPER NOW (owner directive, 2026-09-03,
+  /* THE CARD SITS ON THE PAGE'S OWN PAPER NOW (2026-09-03,
      issue 287). It used to sit on the raised surface, which is what made a
      card read AS a card — a slightly lifted plate with a seam around it. The
      ledger has no plates: rows are separated by rules drawn in the ink and
@@ -637,7 +630,7 @@
   --card-header-gap: 0.125rem;
   --card-body-gap: 0.5rem;
   --card-meta-gap: 0.25rem 0.875rem;
-  /* The floor under a linked card's counter tracks (owner sketch 2026-08-31,
+  /* The floor under a linked card's counter tracks (2026-08-31,
      issue 275: the counters are a compact two-column icons-and-figures
      cluster at the card's top-right). One token floors BOTH tracks on EVERY
      card, which is what keeps the cluster columns landing at the same x
@@ -698,21 +691,18 @@
   --card-focus-ring-width: 0.125rem;
   --card-focus-ring-offset: 0.125rem;
   --card-link-underline-offset: 0.2em;
-  /* The card's optional reading-measure cap — NONE by default (owner
-     directive, 2026-08-26, issue 212).
+  /* The card's optional reading-measure cap — NONE by default (2026-08-26, issue 212).
 
-     It used to be 42rem, and that number is the whole of the defect the owner
-     reported three separate times: a capped block start-ALIGNS inside a
+     It used to be 42rem, and that number is the source of a recurring defect: a capped
+     block start-ALIGNS inside a
      full-width card, so at the shipped 60rem column every summary, bullet
      list and empty note broke at 672px and left the last ~270px of the card
      blank. The typographic argument for a measure is real — a long line is
-     harder to track back to its own start — but the owner has ruled on the
-     trade for THIS site: filled width wins. The standing rule the ruling sets
-     is measurable rather than aesthetic, which is why it can be pinned: any
-     content block that ends noticeably short of its container's inline end,
-     without being a deliberately centred composition, is a defect.
+     harder to track back to its own start — but the layout favors filled width. The
+     layout check flags content that ends noticeably short of the container's
+     inline end unless the composition is deliberately centred.
 
-     The token survives the ruling rather than being deleted, and the
+     The token stays available, and the
      declarations that read it survive with it, because between them they are
      the card primitive's per-instance channel: `none` is the default every
      card gets, and a single surface that genuinely wants a measure sets
@@ -722,7 +712,7 @@
      channel with a fork the day one surface needs it. */
   --card-measure: none;
 
-  /* THE LEDGER LAYER (owner directive, 2026-09-03, issue 287). The page is a
+  /* THE LEDGER LAYER (2026-09-03, issue 287). The page is a
      ruled sheet now: two-pixel rules over each section head, hairlines between
      rows, ink on paper, and one red for the extreme. Nothing below is a colour
      of its own — each is a ROLE mapped onto the reading-mode tokens above, so
@@ -758,14 +748,14 @@
   --ledger-section-gap: 2.5rem;
   --ledger-row-pad: 0.875rem;
   --ledger-column-gap: 1.5rem;
-  /* The organisation mark's square (owner ruling, 2026-09-12, issue 326): a
+  /* The organisation mark's square (2026-09-12, issue 326): a
      hairline box holding the organisation's own tile. Its own token because
      the row grid declares it as a TRACK and the tile declares it as a box, and
      a row whose track and tile disagree is a row with a gap down one side of
      every entry.
 
-     IT IS THE SITE'S CONTROL TARGET, not a length of its own (owner decision,
-     2026-09-12). The first cut drew the tiles at 1.75rem, the size of the
+     IT IS THE SITE'S CONTROL TARGET, not a length of its own (2026-09-12). The first
+     cut drew the tiles at 1.75rem, the size of the
      letters they replaced, and a wordmark fitted into that box — Panasonic's
      is 8.7:1 — drew about 22 x 3 CSS pixels and read as a dark bar rather than
      as a mark. 2.75rem is the one length this sheet already uses for something
@@ -784,9 +774,9 @@
   --ledger-name-size: 1.0625rem;
 
   /* The masthead. It clamps rather than sitting at the 180px the desktop
-     drawing shows, because the owner's first requirement is the phone: at
+     drawing shows, because the primary requirement is the phone: at
      320px a fixed 180px "samuel naranjo" overflows the viewport, and the
-     clamp's own vw term wraps it to the two lines the owner saw and accepted
+     clamp's own vw term wraps it to the two visible lines
      instead. The ceiling IS the drawing's 180px. */
   --masthead-size: clamp(4rem, 12vw, 11.25rem);
   --masthead-weight: 900;
@@ -812,7 +802,7 @@
   --ticker-item-pad: var(--ticker-item-pad-block) var(--ticker-item-pad-inline);
   --ticker-dim: 0.35;
 
-  /* THE STREAM (owner, 2026-11-02, issue 399): Ongoing Work's one column of
+  /* THE STREAM (2026-11-02, issue 399): Ongoing Work's one column of
      entries. An entry is a byline over a subject between two paddings, and its
      pitch is made of those lengths and nothing else, so the page the list
      reserves is exact before any payload lands. A desktop subject takes one
@@ -869,7 +859,7 @@
      dissolving into each palette's neutral. In the true dark that is the
      ONLY chromatic token the mode carries, which is the point of it. */
   --panel-surface: var(--card-surface);
-  /* THE SHELL IS FRAMELESS UNDER THE LEDGER (owner directive, 2026-09-03,
+  /* THE SHELL IS FRAMELESS UNDER THE LEDGER (2026-09-03,
      issue 287). PanelShell still reads every one of its dimensions from this
      layer — it states none of its own, which is the whole reason these three
      can move the panels without a component edit — and the ledger's answer to
@@ -929,7 +919,7 @@
   --grid-cell-2: var(--color-grid-2);
   --grid-cell-3: var(--color-grid-3);
   --grid-cell-4: var(--color-grid-4);
-  /* THE PEAK IS NOT A RAMP LEVEL (owner directive, 2026-09-03, issue 287).
+  /* THE PEAK IS NOT A RAMP LEVEL (2026-09-03, issue 287).
      The busiest day of a window wears its own ink, and it wears it through
      its own attribute rather than through a sixth bucket — a step inside the
      ramp would break the monotone-lightness property the ramp is measured
@@ -939,7 +929,7 @@
      cell itself draws no figure: the count is every cell's accessible name
      and the detail card's reading, so a reader who asks is never left with
      the colour, while a reader who only looks reads both facts from it. The
-     ink is the palette's most saturated green (owner directive, 2026-09-04,
+     ink is the palette's most saturated green (2026-09-04,
      issue 292), read through the same per-mode slot the levels use rather
      than the page highlight. */
   --grid-cell-peak: var(--color-grid-peak);
@@ -1019,8 +1009,8 @@
   --color-cat-10: var(--palette-light-cat-10);
   /* The page's one font stack, as a token: a card's type ramp reads it rather
      than restating it, so the family is chosen in exactly one place. The face
-     is the self-hosted JetBrains Mono declared at the top of this file (owner
-     directive, 2026-08-31), and the fallbacks behind it are each platform's
+     is the self-hosted JetBrains Mono declared at the top of this file (2026-08-31),
+     and the fallbacks behind it are each platform's
      own monospace so the swap-window text is at least the right SHAPE of
      type. The token is named for what it holds — a mono stack — because a
      token called sans holding a mono face is the kind of small lie the
@@ -1029,7 +1019,7 @@
   --font-mono-fallback: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --font-mono: 'JetBrains Mono', var(--font-mono-fallback);
 
-  /* And the page's OTHER stack (owner directive, 2026-09-03, issue 287). The
+  /* And the page's OTHER stack (2026-09-03, issue 287). The
      ledger sets two kinds of thing in two faces, which is the whole of its
      typographic idea: anything MEASURED — a figure, a date, a hash, a label —
      stays in the mono face above, and anything a person READS is set in
@@ -1040,7 +1030,7 @@
   --font-sans-fallback: 'Helvetica Neue', Arial, sans-serif;
   --font-sans: 'Archivo', var(--font-sans-fallback);
 
-  /* The Hairline family's three sizes (owner design decision, 2026-09-11,
+  /* The Hairline family's three sizes (2026-09-11,
      issue 313). A mark is sized by the SLOT it sits in — the chrome row, a
      list or control line, a table figure — never by the surface that draws
      it, so every mark on a line is the same height as every other mark on
@@ -1060,12 +1050,12 @@
      still be ONE number. */
   --icon-gap: 0.375rem;
 
-  /* THE KEEP (owner direction, 2026-10-16): the page is a castle wall (owner,
-     2026-10-19) — dark stone at night, pale stone by day — inside a drawn
+  /* THE KEEP (2026-10-16): the page is a castle wall (2026-10-19) — dark stone at night,
+ * pale stone by day — inside a drawn
      stone frame, lit by torches at night, under the sky of the hour the
-     reader chose: the night, or the day. Without gold (owner, 2026-10-17): the frame is
+     reader chose: the night, or the day. Without gold (2026-10-17): the frame is
      grey stone, and the name and the section titles are set in Instrument
-     Serif (owner choice, 2026-10-19) in the page's own ink. The wall is vendored under
+     Serif (2026-10-19) in the page's own ink. The wall is vendored under
      src/assets/images/keep/; the frame is a drawn SVG
      (src/assets/images/frame/), the sky and the fire are drawn in code
      (lib/sky.ts, lib/fire.ts). The
@@ -1081,7 +1071,7 @@
   --font-initial-fallback: 'Old English Text MT', Georgia, serif;
   --font-initial: 'UnifrakturMaguntia', var(--font-initial-fallback);
   --palette-keep-backdrop: #050505;
-  /* The torches on the frame (owner, 2026-10-19; Torches.svelte): iron cups
+  /* The torches on the frame (2026-10-19; Torches.svelte): iron cups
      and brackets in the frame's own greys, oak handles, a charred rim where
      the fire sits, and the light a burning one throws on the stone — a hot
      yellow at the flame, falling off through orange to a faint red reach the
@@ -1095,13 +1085,13 @@
   --palette-keep-torch-light: rgb(255 146 56 / 0.46);
   --palette-keep-torch-light-far: rgb(240 104 36 / 0.14);
   --palette-keep-torch-shadow: rgb(0 0 0 / 0.6);
-  /* A sword's blade (owner, 2026-10-19: "we should have swords"): its lit
+  /* A sword's blade (2026-10-19): its lit
      edge, its steel and its shade, the three rows the hilt and the point draw
      it in. */
   --palette-keep-steel-edge: #dde3e8;
   --palette-keep-steel: #8a959e;
   --palette-keep-steel-shade: #6f7a83;
-  /* THE CHAINED TOME (owner, 2026-10-20: T3, the corbel; Tome.svelte, whose
+  /* THE CHAINED TOME (2026-10-20: T3, the corbel; Tome.svelte, whose
      canvas reads these by name): vellum leaves written in the day parchment's
      own ink (--palette-light-text), with a rubric and an initial in lapis on
      a square of that rubric; oxblood boards; an oak desk on a corbel of the
@@ -1141,7 +1131,7 @@
   --palette-keep-iron-1: #8d8d8d;
   --palette-keep-iron-4: #1c1c1c;
   --palette-keep-umbra: #070402;
-  /* The roll of the trackers (owner, 2026-10-20: "The Rotulus"): its green
+  /* The roll of the trackers (2026-10-20: "The Rotulus"): its green
      wax, the seal that picks the calendar's own layer and the ink its line
      is written in on the parchment. */
   --palette-keep-verdigris: #4f9a6e;
@@ -1150,18 +1140,15 @@
   --palette-keep-lamp: #ffa851;
   --palette-keep-lamp-glaze: #cdb08a;
   --palette-keep-sheen: #fff6e6;
-  /* THE BACKSPLASH IS A CASTLE WALL (owner, 2026-10-19: "stone, castle wall …
-     that rugged medieval look … readable, very readable"; then, of ten mocks,
-     "lets go with 8 … less pixelated and more sharp"). A dry-stone wall from
+  /* THE BACKSPLASH IS A CASTLE WALL (2026-10-19). A dry-stone wall from
      Unsplash (ATTRIBUTION.md), made seamless and kept sharp — the stones'
      edges drawn out, nothing pixelated — at 1.5x its display size for a
      retina screen, and toned twice: dark stone for the dark modes, pale
      limestone for light, each held to a narrow band of brightness so every
      text colour keeps its contrast on any stone of it. Drawn 1440px wide a
      tile, so the repeat is as wide as a wide sheet.
-     THE WALL REPEATS DOWN THE PAGE WITHOUT A LINE (owner, 2026-11-02: "I
-     don't like this hard background cutoff where you can see the image just
-     copy/pasted with a hard edge"). Each tile's last row differed from its
+     THE WALL REPEATS DOWN THE PAGE WITHOUT A LINE (2026-11-02). Each tile's last
+     row differed from its
      first by 29.4 a pixel at night (16.4 by day) against 2.3 (1.1) between
      neighbouring rows, so every 960px drew a hard course line. Each tile is
      now the photograph over its own vertical mirror, 2160x2880, drawn
@@ -1173,26 +1160,23 @@
   /* The colour under the night wall, its own mean, for the moment before the
      picture arrives. */
   --palette-keep-wall-night: #1e1e1d;
-  /* The frame is castle stone in pixels (owner, 2026-10-19: "more
-     castle-like, more realistic", after the old-school RPG sites' stone
-     borders): dressed blocks of several lengths with lit and shadowed edges,
+  /* The frame is castle stone in pixels (2026-10-19): dressed blocks of several
+   lengths with lit and shadowed edges,
      mortar between them, a keystone at each corner and the frame's shadow on
      the wall. An 8-pixel band in a 64-pixel nine-slice, so each side repeats a
      run of different stones; drawn at whole multiples — four CSS pixels a
      pixel here, the wall's own grain, two on a phone — so every pixel stays
      square, the run repeated round the edge rather than stretched. */
   --keep-frame-image: url('./assets/images/frame/castle.svg');
-  /* The frame's greenery (owner, 2026-10-19: "a bit of grassy vines to the
-     border"): ivy over the two top corners, grass and a creeping vine at the
+  /* The frame's greenery (2026-10-19): ivy over the two top corners, grass and a
+   creeping vine at the
      two feet, pixel art in the frame's own units, the end side the start
      side's mirror image. */
   --keep-ivy-start: url('./assets/images/frame/ivy-start.svg');
   --keep-ivy-end: url('./assets/images/frame/ivy-end.svg');
   --keep-grass-start: url('./assets/images/frame/grass-start.svg');
   --keep-grass-end: url('./assets/images/frame/grass-end.svg');
-  /* THE KEEP'S PROPS (owner, 2026-10-19: "the plain lines should be tree
-     branches, or vines, we should have swords and skulls or castle wall
-     fixtures"). Pixel art in the frame's palette, one SVG unit an art pixel
+  /* THE KEEP'S PROPS (2026-10-19). Pixel art in the frame's palette, one SVG unit an art pixel
      (src/assets/images/props/), drawn at --keep-prop CSS pixels a pixel so
      every pixel stays square. A section head's line is a vine and the rule
      between rows a branch; a model's share is the blade of a sword and the
@@ -1203,8 +1187,7 @@
   --keep-prop: 2px;
   --keep-vine: url('./assets/images/props/vine.svg');
   /* Four branches, each its own drawing, so no two rules running down the
-     page are the same bough (owner, 2026-10-19: "make the branches more
-     unique. they all seem to be the same sprite"). */
+     page are the same bough (2026-10-19). */
   --keep-branch-1: url('./assets/images/props/branch-1.svg');
   --keep-branch-2: url('./assets/images/props/branch-2.svg');
   --keep-branch-3: url('./assets/images/props/branch-3.svg');
@@ -1271,8 +1254,7 @@
   --keep-title-size: clamp(1.25rem, 2.6vw, 2.125rem);
   /* The floor fits "NARANJO" inside a 320px phone's framed sheet. The intro
      holds the name to its own column on top of this (the Keep layer). The
-     ceiling is 7.5rem since the owner set J as the dot of the j and asked
-     for the name to be "not GIGANTIC" (2026-10-20): 120px on a desk, where
+     ceiling is 7.5rem to accommodate J above a smaller name (2026-10-20): 120px on a desk, where
      it had been 237px, 291px and 165px through 2026-10-19. */
   --keep-name-ceiling: clamp(2.5rem, 24vw, 7.5rem);
   --keep-name-size: var(--keep-name-ceiling);
@@ -1288,10 +1270,10 @@
   text-rendering: optimizeLegibility;
 }
 
-/* THE NIGHT (owner, 2026-10-19: "always set it to night by default"). Every
+/* THE NIGHT (2026-10-19). Every
  * visit is the night — the dark stone, the night sky, the torches lit —
  * whatever the reader's device prefers. The day is kept whole beneath it (the
- * owner removed the control that turned the page to day and kept its logic):
+ * implementation removed the day control and kept its logic):
  * data-sky="day" on the root uncovers the day palette the :root block above
  * declares, and App.svelte's phase is the one place that would write it. The
  * :not() weighs (0,2,0) against :root's (0,1,0), so this holds wherever it
@@ -1343,12 +1325,12 @@ body,
   margin: 0;
 }
 
-/* THE NATIVE OVERSCROLL IS BACK (owner ruling, 2026-09-04, issue 294). The
+/* THE NATIVE OVERSCROLL IS BACK (2026-09-04, issue 294). The
    document used to declare `overscroll-behavior-y: none` on html and body
    (issue 187) so the page's own pull-to-refresh could own the drag past the
    top; with that gesture gone there is nothing left for the suppression to
-   protect, and the rubber-band it suppressed is exactly the app-like feel
-   the owner asked for on a phone. The root paints the sheet's colour (the
+   protect, and the rubber-band it suppressed is exactly the mobile appearance. The root
+   paints the sheet's colour (the
    :root block above), so the overscroll region a bounce reveals is the
    sheet, never a bare browser grey. Nothing is declared here on purpose: the
    platform default is the behaviour, and a rule restating `auto` would be a
@@ -1464,8 +1446,8 @@ textarea {
   }
 }
 
-/* The column's own width (owner directive, issue 168). The chrome row that
-   shared it from issue 287 is gone (owner direction, 2026-10-16), so the
+/* The column's own width (issue 168). The chrome row that
+   shared it from issue 287 is gone (2026-10-16), so the
    column is the one box this rule sizes.
 
    Three declarations, and the outer two are the reason a dragged width
@@ -1561,8 +1543,8 @@ html[data-column-resizing] {
   }
 }
 
-/* THE SCROLL PADDING IS GONE WITH THE FIXED CONTROL (owner directive,
-   2026-09-03, issue 287). It reserved the top of the viewport so a fragment
+/* THE SCROLL PADDING IS GONE WITH THE FIXED CONTROL (2026-09-03, issue 287). It
+ * reserved the top of the viewport so a fragment
    link or a focus move could not park its target under the reading-mode
    control that used to be pinned there. The ledger's chrome row is in the
    document and scrolls away with everything else, so there is no longer any
@@ -1578,7 +1560,7 @@ html[data-column-resizing] {
    own (no z-index sits on this rule), so the rails still sit over everything
    from the one layer scale above.
 
-   The gap is the ledger's own section rhythm (owner directive, 2026-09-03,
+   The gap is the ledger's own section rhythm (2026-09-03,
    issue 287): the sheet's parts sit forty pixels apart, which is what makes a
    two-pixel rule read as the start of a section rather than as a line in the
    middle of one. */
@@ -1598,7 +1580,7 @@ main {
   position: relative;
 }
 
-/* THE MASTHEAD (owner directive, 2026-09-03, issue 287). The name is set as
+/* THE MASTHEAD (2026-09-03, issue 287). The name is set as
    large as the column allows, lowercase, tight, with a rule drawn under it. */
 .page-intro {
   display: grid;
@@ -1623,7 +1605,7 @@ main {
   scroll-margin-block-start: 1rem;
 }
 
-/* THE SECTION HEAD (owner directive, 2026-09-03, issue 287): a two-pixel rule
+/* THE SECTION HEAD (2026-09-03, issue 287): a two-pixel rule
    over a hairline, with the number and the name set as one mono label between
    them. The number is decoration in the visual channel and absent from the
    semantic one — see PageSection.svelte for why. */
@@ -1650,7 +1632,7 @@ main {
    slash, and the slash is generated rather than typed into the component: it
    is punctuation the sheet draws, not a character the manifest supplies. The
    nav link shared this rule while it printed a number of its own (issue 313);
-   the owner's ruling of 2026-09-12 put the WORDS back in the nav, so the
+   the change on 2026-09-12 put the WORDS back in the nav, so the
    number, its span and this selector's second arm left with them. */
 .section-number::after {
   content: ' /';
@@ -1725,9 +1707,9 @@ main {
   min-inline-size: 0;
 }
 
-/* ONE column, at every width (owner directive, issue 134). The stack used to
-   tile as many cards side by side as the viewport fit; the owner wants the
-   trackers stacked on top of each other in a single container, so the track
+/* ONE column, at every width (issue 134). The stack used to
+   tile as many cards side by side as the viewport fit; the trackers stack on top of
+   each other in a single container, so the track
    list is one track and a viewport wider than the column becomes margin
    rather than a second column of cards.
 
@@ -1748,14 +1730,14 @@ main {
   inline-size: 100%;
 }
 
-/* THE NAME, SET AS A MASTHEAD (owner directive, 2026-09-03, issue 287):
+/* THE NAME, SET AS A MASTHEAD (2026-09-03, issue 287):
    lowercase, Archivo at its heaviest, tracked in hard and set on a leading of
    less than one so the two lines a phone wraps it to read as one block.
 
-   THE CLAMP IS THE PHONE REQUIREMENT, not a taste. The owner's drawing sets
+   THE CLAMP IS THE PHONE REQUIREMENT, not a taste. The design sets
    this at 180px, which is 180px of unbreakable word on a 320px screen — so the
    ceiling IS the drawing's figure and the middle term is a viewport width, and
-   the name wraps to the two lines the owner saw and accepted rather than
+   the name wraps to the two visible lines rather than
    pushing the document sideways. The floor is what keeps it a masthead at the
    narrowest width the page supports.
 
@@ -1764,7 +1746,7 @@ main {
    is written. */
 h1 {
   margin: 0;
-  /* TWO LINES AT EVERY WIDTH (owner directive, 2026-09-04, issue 294): the
+  /* TWO LINES AT EVERY WIDTH (2026-09-04, issue 294): the
      name breaks after its first word on a phone because it must, and the owner
      liked that better than the one-line desktop setting. The box is as wide as
      its longest word, so the break lands at the space everywhere and the DOM
@@ -1781,8 +1763,8 @@ h1 {
   text-wrap: balance;
 }
 
-/* The rule under the name. It is an SVG line rather than a border because the
-   owner asked for it to be DRAWN — see the motion block at the end of this
+/* The rule under the name. It is an SVG line rather than a border because it must be
+ * DRAWN — see the motion block at the end of this
    file, which is the only place the drawing exists, so a reader who asked for
    less motion gets the finished rule on the first frame and no animation at
    all. */
@@ -1797,10 +1779,9 @@ h1 {
    the stage as .gallery-nav, 2026-08-29). Defined once, here, so a control
    meant to read as its sibling cannot drift apart across component
    stylesheets. It outlived the pair it was written for: the refresh button
-   left at issue 179, and the reading-mode trigger with the footer (owner,
-   2026-10-19).
+   left at issue 179, and the reading-mode trigger with the footer (2026-10-19).
 
-   They are ICONS, not buttons (owner directive, issue 127): no disc, no
+   They are ICONS, not buttons (issue 127): no disc, no
    border, no fill. Each used to wear a bordered circle on a raised surface,
    which made two small controls the loudest objects on an otherwise quiet
    page. What survives the chrome removal is the part that is not decoration:
@@ -1866,7 +1847,7 @@ h1 {
    branch by reading mode for the same reason that sibling does not -- it is
    read against the scrim, which is the same near-black in every mode. */
 :root {
-  /* THE GALLERY IS A MOSAIC (owner, 2026-11-02, issue 399): the height of one
+  /* THE GALLERY IS A MOSAIC (2026-11-02, issue 399): the height of one
      row of its grid at the reading width and on a phone, and the gap between
      its tiles. A tile spans whole rows, so these three size every tile — and
      a row never grows taller than the cell it heads is wide (MediaGallery's
@@ -1911,7 +1892,7 @@ h1 {
 }
 
 /* ===========================================================================
- * THE LEDGER (owner directive, 2026-09-03, issue 287)
+ * THE LEDGER (2026-09-03, issue 287)
  *
  * Every rule below draws one part of the ruled sheet, and not one of them
  * states a colour, a family or a motion of its own: each reads a --ledger-*,
@@ -1972,7 +1953,7 @@ h1 {
   font: inherit;
 }
 
-/* THE MARK TILE (owner ruling, 2026-09-12, issue 326): the organisation's own
+/* THE MARK TILE (2026-09-12, issue 326): the organisation's own
    mark, vendored as one square tile on the sheet's paper, inside the same
    hairline the ledger rules everything else with. Issue 313 set two letters
    here instead; the hairline is what survived that decision, because it is
@@ -1994,8 +1975,8 @@ h1 {
 }
 
 /* Pointing at a row brightens its ink rather than painting a ground under it
-   (owner, 2026-10-19: "hovering looks quite ugly" — the raised tint was a
-   second background on the wall): the quiet cells come up to the row's own
+   (the raised tint created a second background on the wall): the quiet cells come
+   up to the row's own
    ink and the chevron's ring with them. */
 .ledger-row:hover .ledger-span,
 .ledger-row:hover .ledger-place {
@@ -2098,7 +2079,7 @@ h1 {
   background: var(--ledger-ink);
 }
 
-/* THE DRAWER'S LINK (issue 243, kept by the owner's ruling of 2026-09-12,
+/* THE DRAWER'S LINK (issue 243, kept by the change on 2026-09-12,
    issue 326). What changed is its TEXT, not its existence: it prints the host
    it goes to rather than the organisation's name a second time. Mono and muted
    because it reads as an address, at the site's touch floor because it is a
@@ -2145,7 +2126,7 @@ h1 {
   /* The scroller's own bar, in the sheet's inks. Where scrollbars take space
      (a mouse on macOS, most of Windows) the strip's bar is part of the strip,
      and left to the engine it arrived as a dark system track under a light
-     row — owner recording, 2026-09-04, Firefox with the device's motion
+     row — 2026-09-04, Firefox with the device's motion
      reduced, which is exactly the state in which this bar is the whole
      affordance. Thin, and in the page's own two tokens, so it reads as the
      strip's rule rather than a foreign control. Engines without the property
@@ -2223,7 +2204,7 @@ h1 {
   color: var(--ledger-ink);
 }
 
-/* --- The phone (owner's first requirement) ------------------------------- */
+/* --- The phone (primary target) ------------------------------- */
 
 @media (max-width: 45rem) {
   /* A stream entry gives its subject a second line on a phone (issue 399).
@@ -2292,13 +2273,13 @@ h1 {
 }
 
 /* ===========================================================================
- * THE KEEP — the medieval frame (owner direction, 2026-10-16).
+ * THE KEEP — the medieval frame (2026-10-16).
  *
- * The owner's reference is the Old School RuneScape site: a dark backdrop, a
+ * The reference is the Old School RuneScape site: a dark backdrop, a
  * framed column, castle stone and a centred name — hueless and without gold
  * since 2026-10-17. The page keeps the ledger's ORDER and its content exactly;
  * this layer changes what the sheet is made of. It is one section on purpose, so the whole look can be
- * reviewed as one change — and, if the owner keeps it, folded into the rules
+ * reviewed as one change — and folded into the rules
  * above it — rather than threaded through forty rules nobody can see at once.
  *
  * Every colour below is a token read. The frame is a drawn SVG file, so it
@@ -2329,8 +2310,7 @@ h1 {
    the night sky and below main's content without one, by z-index in the
    root's context: the sky at -3; this layer and the frame's greenery at -2,
    the greenery after it in the document; and the torches at -1, so their
-   light falls on the wall, the frame and the greenery alike (owner,
-   2026-10-19: "against all the surfaces that it is hitting"). Isolating
+   light falls on the wall, the frame and the greenery alike (2026-10-19). Isolating
    main, or giving it a z-index, cost WebKit without a GPU a repaint of main's
    whole layer whenever the ticker moved — on the CI runner's iPhone profile at
    1440px, 1156ms a frame with the trackers on screen, against 25ms with the
@@ -2363,8 +2343,7 @@ main::before {
     var(--keep-sheet);
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
   background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
-  /* The wall at its tile size, smoothly scaled (owner, 2026-10-19: "less
-     pixelated and more sharp"). */
+  /* The wall at its tile size, smoothly scaled (2026-10-19). */
   background-size: auto, auto, auto, auto, var(--keep-wall-tile);
   pointer-events: none;
 }
@@ -2419,10 +2398,8 @@ main::after {
    reads the same size — is held to the column it is actually in as well. An
    engine without the unit keeps the viewport size.
 
-   STACKED, AND CENTRED WITH J AS ONE GROUP (owner, 2026-10-19: "work my
-   name also towards the left side stacked and put J on the white space
-   flying", then, of the name at the column's very start, "way too much to the
-   left and it just looks awkward"). The name keeps a room at its end the size
+   STACKED, AND CENTRED WITH J AS ONE GROUP (2026-10-19). The name keeps a room at
+   its end the size
    of J's flight (App.svelte flies him in it, just past the name's own edge),
    and the name with that room is centred on the sheet — so the pair is
    balanced, the name sits left of the middle, and J is beside it. The room is
@@ -2432,14 +2409,11 @@ main::after {
    pair spans 79% of the column at 1440px. The intro keeps a margin under the
    name, and the section titles start at the column's start (below).
 
-   A LITTLE SMALLER, WITH LESS ROOM ROUND IT (the same evening: "make my name
-   a bit more smaller and the padding around it also smaller"): 23cqi, so the
+   A LITTLE SMALLER, WITH LESS ROOM ROUND IT: 23cqi, so the
    pair spans about two thirds of the column at 1440px, over a thinner margin
    above and under it.
 
-   J AS THE DOT OF THE J, AND NOT GIGANTIC (owner, 2026-10-20, picking "the
-   dot of the j, stacked" of six settings mocked on the real wall, and of its
-   size: "make the title not be GIGANTIC"). The two words stand centred on
+   J AS THE DOT OF THE J, AND NOT GIGANTIC (2026-10-20). The two words stand centred on
    two lines with J hovering over the j's stem, so the name is centred on the
    sheet by itself and no room is kept beside it. It is held to the 7.5rem
    ceiling on a desk, and on a phone to 30cqi, so "naranjo" spans about two
@@ -2540,12 +2514,10 @@ h1 {
 
 /* --- Section titles ------------------------------------------------------- */
 
-/* Plain type, no box (owner, 2026-10-19: "I don't like these button like
-   borders for the sections. Not sleek at all"), set at the column's start
-   edge, with a line running from the title to the column's end — the owner's
-   pick of the three settings tried on the page ("left + line"), and a vine
-   rather than a rule (the same day: "the plain lines should be tree branches,
-   or vines"). The vine is the head's own last box, so it takes whatever the
+/* Plain type, no box (2026-10-19), set at the column's start
+   edge, with a line running from the title to the column's end — the selected
+   setting ("left + line"), and a vine
+   rather than a rule. The vine is the head's own last box, so it takes whatever the
    title leaves and a longer title simply shortens it. */
 .section-head {
   flex-direction: row;
@@ -2563,8 +2535,8 @@ h1 {
 }
 
 /* The rule under each role is a branch, and a role opens from an iron ring:
-   the chevron's disc was the one round button on the sheet (owner,
-   2026-10-19: "castle wall fixtures"). The ring hangs from its staple at the
+   the chevron's disc was the one round button on the sheet (2026-10-19: "castle wall
+   fixtures"). The ring hangs from its staple at the
    top of the chevron's square, so the chevron sits in the ring's hole; the
    open state is the chevron's own swap, down to up (LedgerLog.svelte), so the
    ring stays as it hangs rather than inverting. */
@@ -2580,8 +2552,7 @@ h1 {
 .ledger-row {
   padding-block-end: calc(12 * var(--keep-prop));
 }
-/* EACH ROLE ITS OWN BOUGH (owner, 2026-10-19: "make the branches more
-   unique. they all seem to be the same sprite"). Four drawings take turns
+/* EACH ROLE ITS OWN BOUGH (2026-10-19). Four drawings take turns
    down the roles, and the stretch of each that shows takes turns over three,
    so a run of twelve roles passes before two branches look alike. The
    structural selectors are written with minus, never plus: a plus reads as a
@@ -2602,9 +2573,7 @@ h1 {
   background-position-x: calc(-427 * var(--keep-prop));
 }
 
-/* A ROLE OPENS AS A SCROLL (owner, 2026-10-19: "when you open up the work
-   experience have it open up like a scroll instead of just re-using the
-   plain background"). The parchment and its upper roller are inside the
+/* A ROLE OPENS AS A SCROLL (2026-10-19). The parchment and its upper roller are inside the
    drawer's clip, so they are revealed from the top as the drawer opens; the
    lower roller is the drawer's second row, outside the clip, so it rides the
    clip's growing edge down and the scroll unrolls rather than sliding in.
@@ -2693,9 +2662,8 @@ h1 {
 
 
 /* --- The trackers: one framed board -------------------------------------- *
- * The diagram and the boss strip are one tracker board (owner, 2026-10-16:
- * "The oldschool runescape boss log IS a tracker and should be part of that
- * section"), so the frame goes around the stack rather than around each. The
+ * The diagram and the boss strip are one tracker board (moved to the trackers on
+ * 2026-10-16), so the frame goes around the stack rather than around each. The
  * panel heads there carry no title, so their reserved rows go too. */
 /* The boards sit straight on the sheet: no frame, and no ground of their own
    or their panels' — the sheet is the one colour behind everything on it. The id
@@ -2714,10 +2682,9 @@ h1 {
   display: none;
 }
 
-/* The boss log reads 15% larger than the strip it was drawn as (owner,
-   2026-10-19: "increase the size of this by 15%"), and its bosses are parted
-   by space alone: the skulls that parted them did not suit it (the same day:
-   "the skulls here do not look good"), and a rule is the plain line the sheet
+/* The boss log reads 15% larger than the strip it was drawn as (2026-10-19), and
+   its bosses are parted
+   by space alone: the separators no longer use skulls, and a rule is the plain line the sheet
    has none of. The item's padding is restated whole because the shorthand
    token is computed where it is declared. */
 #trackers .ticker-strip {

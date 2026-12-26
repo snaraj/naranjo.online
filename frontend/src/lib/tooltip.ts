@@ -212,8 +212,8 @@ type TipOrigin = 'pointer' | 'focus' | 'touch';
  * paint a selection ring. It is a report, never a request: this module writes
  * no attribute and knows no class, exactly as `report` already works for
  * visibility. */
-/* What kind of pointer is asking (issue 268, owner defect report: "the hover
- * bleeds"). It travels with the question because the ANSWER differs: a region
+/* What kind of pointer is asking (issue 268, hover bleed). It travels with the
+ * question because the ANSWER differs: a region
  * caller may forgive a finger that lands between its subjects — that
  * forgiveness is the 44px reach a 10px cell cannot otherwise offer — and must
  * not forgive a mouse, which is pixel-exact and whose reader is looking

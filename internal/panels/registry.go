@@ -2,7 +2,7 @@
 // envelope per panel under /api/panels, prepared entirely off the request
 // path so serving is memory-only. Data arrives through Source
 // implementations — embedded snapshots, and background-refreshed live
-// fetches for the panels the owner wants fresh — and every payload passes
+// fetches for the live panels — and every payload passes
 // one strict validation gate before a byte of it can be served.
 package panels
 

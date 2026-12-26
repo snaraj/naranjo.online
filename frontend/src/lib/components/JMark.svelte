@@ -1,11 +1,8 @@
-<!-- J, the owner's dragon, FLYING (owner direction, 2026-10-16: "J's being
-  trapped between two frames does not look good, lets swap him for the flying
-  J again and give him a bit of a back-forth rotation, subtle"). The sheet is
+<!-- J, the owner's dragon, FLYING (2026-10-16). The sheet is
   the owner's own flight study, the one commit 792f49b swapped for the typing
   render, restored byte for byte.
 
-  ONE SEAT NOW (owner direction, 2026-10-16: "do away with [the bar] for now,
-  put J elsewhere"). He bookended the chrome row from two seats (issue 314 at
+  ONE SEAT NOW (2026-10-16). He bookended the chrome row from two seats (issue 314 at
   its end, issue 325 at its start, mirrored to face inwards); the row is gone,
   and he flies beside the name instead (App.svelte), as rendered — the flight
   faces screen-left, which from the name's upper right is toward it. The

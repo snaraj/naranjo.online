@@ -186,7 +186,7 @@ export interface VCSRelease {
 export type VCSCoverage = 'public' | 'complete';
 
 /* One day of PRIVATE contribution, counted and never named (issue #315). It
- * is how the owner's ruling — private work is marked the way its host marks
+ * is how the rule — private work is marked the way its host marks
  * it — is served without serving a private repository: an aggregate is the
  * whole row, and no name, URL, identity or subject of a private repository
  * ever reaches it. */
@@ -201,7 +201,7 @@ export interface VCSActivityData {
   weeks: number[][];
   streak: number;
   /* The commits pushed each day, in the same week columns as `weeks`, and
-   * their total — the "Commits Pushed" figure (owner direction, 2026-10-16).
+   * their total — the "Commits Pushed" figure (2026-10-16).
    * Optional: additive inside the kind, so a payload from a replica that
    * predates them still renders, and the figure reads as the page's dash. */
   commitWeeks?: number[][];
@@ -292,8 +292,8 @@ export interface CodingProjectRow {
    * for one; either way no commit is marked. */
   releasedAt?: string;
   releaseSha?: string;
-  /* True when the owner has PINNED this repository on the host (owner
-   * directive, 2026-09-11). It is curation expressed where the owner already
+  /* True when the owner has PINNED this repository on the host (2026-09-11). It is
+ * curation expressed where the owner already
    * expresses it, carried as a flag rather than acted on by the origin:
    * which rows the page LISTS is the page's decision. Absent means not
    * pinned. */
@@ -411,7 +411,7 @@ const defaultFetcher: PanelFetcher = (url) => globalThis.fetch(url, { cache: 'no
 /* loadPanel performs exactly one same-origin request — no retries, no
  * backoff; the origin already serves prepared bytes and a failure simply
  * renders as unavailable until the next natural page load. It also logs why
- * (owner directive, issue 179): the page carries no manual refresh control
+ * (issue 179): the page carries no manual refresh control
  * any more, so a failure has to say so somewhere instead of silently
  * degrading and waiting for a visitor to notice and press a button that no
  * longer exists. The non-ok branch throws into the same catch precisely so
@@ -434,7 +434,7 @@ export async function loadPanel<Data = unknown>(
 }
 
 /* panelRefreshIntervalMs is how often a mounted panel re-reads its envelope.
- * Thirty seconds is the owner's documented freshness floor. The origin now
+ * Thirty seconds is the documented freshness floor. The origin now
  * wakes fetch-backed panels each minute and the sealed data root every thirty
  * seconds, so a long-open tab sees the first prepared answer after either
  * source advances. Hidden tabs still make no requests, and unchanged visible
@@ -536,7 +536,7 @@ export interface PanelWatcher {
  *     data lands.
  *   - After stop() nothing is delivered, even from a read already in flight,
  *     so an unmounted component can never write to a dead state. */
-/* ONE LOOP PER PANEL PER HOST (owner directive, 2026-09-03, issue 287). Two
+/* ONE LOOP PER PANEL PER HOST (2026-09-03, issue 287). Two
  * blocks can read the same panel — the commits cycler and the token board both
  * read token-usage — and the origin should hear from this page once per tick
  * per panel, not once per block. So watchPanel hands the second reader the
@@ -684,7 +684,7 @@ function startWatch<Data = unknown>(
 
 /* No page-wide fan-out any more. refreshPanels() and the live registry that
  * backed it existed for one caller, the pull-to-refresh gesture (issue 219);
- * with that gesture gone (owner ruling, 2026-09-04, issue 294) a fan-out
+ * with that gesture gone (2026-09-04, issue 294) a fan-out
  * nothing fans out to is the dead code issue 179 removed once already, so it
  * is removed again rather than kept warm. Each watcher's own refresh() —
  * the thirty-second poll and the visibility catch-up — is what refreshes a

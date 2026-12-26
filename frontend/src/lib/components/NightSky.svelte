@@ -1,4 +1,4 @@
-<!-- NightSky is the page's background (owner direction, 2026-10-16): a starry
+<!-- NightSky is the page's background (2026-10-16): a starry
   night that twinkles slowly behind the sheet, and since 2026-10-19 a bright
   day kept for the scene's day (lib/sky.ts; App.svelte hands the phase down).
   It is decorative — hidden from
