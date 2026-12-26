@@ -446,7 +446,9 @@ export async function loadPanel<Data = unknown>(
     }
     return parsePanelEnvelope(await response.json()) as PanelEnvelope<Data>;
   } catch (error) {
-    console.error(`panel "${id}" failed to load`, error);
+    /* The signal's own reason when there is one: WebKit reports an ended read
+       as "Fetch is aborted" and does not say it ran out of time. */
+    console.error(`panel "${id}" failed to load`, controller.signal.reason ?? error);
     return unavailablePanel(id);
   } finally {
     clearTimeout(timer);

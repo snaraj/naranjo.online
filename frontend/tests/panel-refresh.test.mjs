@@ -701,7 +701,9 @@ test('a read that never settles is aborted, logged, and tried again on the next 
   });
   const logged = t.mock.method(console, 'error', () => {});
   t.mock.timers.enable({ apis: ['setTimeout'] });
-  const never = (signal) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+  /* The engines differ in what an ended read rejects with; WebKit's words name no timeout. */
+  const never = (signal) =>
+    new Promise((_, reject) => signal.addEventListener('abort', () => reject(new DOMException('Fetch is aborted', 'AbortError'))));
   let reads = 0;
   let answer;
   globalThis.fetch = async (_, { signal }) => {
