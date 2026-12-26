@@ -30,10 +30,7 @@ import {
   writeStoredColumn
 } from '../src/lib/columnWidth.ts';
 
-/* The reader-controlled page width (owner directive, 2026-08-24: "give me
- * very sleek and seamless ability to drag the feed in or out on its X axis",
- * and — equally weighted — "make sure that all objects stay responsive and
- * that there is no way to break the website in an ugly way").
+/* The reader-controlled page width (2026-08-24).
  *
  * These tests EXECUTE the drag rather than pinning source text around it, the
  * same split the reading-mode menu's state machine established before it left
@@ -172,7 +169,7 @@ describe('the rails exist only where there is room for them', () => {
   it('reads the breakpoint from its own token, because the shipped column is the ceiling', () => {
     const tokens = readTokens(fakeHost());
     assert.equal(railsBreakpointRem(tokens), shipped.railsFrom);
-    /* THE PAGE SHIPS AT ITS CEILING (owner directive, 2026-09-04, issue 292).
+    /* THE PAGE SHIPS AT ITS CEILING (2026-09-04, issue 292).
        The two tokens are held equal here so the ceiling cannot move without
        the default moving with it — and the breakpoint used to be derived from
        the shipped column plus its lanes, which with the default at the ceiling
@@ -360,7 +357,7 @@ describe('the mount survives a token layer that is not readable yet', () => {
   });
 });
 
-/* THE SHEET'S OTHER VIEWPORT QUESTION (owner design decision, 2026-09-11,
+/* THE SHEET'S OTHER VIEWPORT QUESTION (2026-09-11,
  * issue 318): whether the paired section is wide enough for two columns —
  * which is also whether a commit row has a cell for its short identity.
  *

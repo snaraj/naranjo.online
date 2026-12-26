@@ -201,12 +201,12 @@ test('initial source remains local and viewport-responsive', () => {
     );
   }
   /* The masthead's own size is the page's one viewport-responsive type step,
-     and since the ledger redesign (owner directive, 2026-09-03, issue 287) it
+     and since the ledger redesign (2026-09-03, issue 287) it
      is a TOKEN rather than a literal on the h1: --masthead-size is the clamp,
      and the heading reads it. Both halves are pinned, because either alone is
      satisfiable by a page that is not responsive at all — a clamp nothing
      reads, or a heading reading a token that turned into a fixed length. The
-     ceiling is the owner's drawing (180px) and the middle term is a viewport
+     ceiling is the design (180px) and the middle term is a viewport
      width, which is what wraps the name to two lines on a phone instead of
      pushing the document sideways. */
   assert.match(styles, /--masthead-size:\s*clamp\([^;]*vw[^;]*\);/);
@@ -225,8 +225,7 @@ test('initial source remains local and viewport-responsive', () => {
   );
   // The insets only report real values when the document opts into them.
   assert.match(fallback, /viewport-fit=cover/);
-  // THE PAGE IS THE NIGHT (owner, 2026-10-19: "always set it to night by
-  // default", and then no toggle at all). The day is the :root default
+  // THE PAGE IS THE NIGHT (2026-10-19). The day is the :root default
   // palette, and the night is mapped over it by a block that holds unless
   // data-sky="day" is stamped on the root — which nothing does — on every
   // visit, whatever the reader's device prefers.
@@ -241,7 +240,7 @@ test('initial source remains local and viewport-responsive', () => {
     'the night block no longer remaps the sheet onto the dark palette'
   );
   // And the device has no say: a prefers-color-scheme block coming back would
-  // let a light-preferring device skip the night the owner made the default.
+  // let a light-preferring device skip the default night.
   assert.doesNotMatch(
     stylesCode,
     /prefers-color-scheme/,
@@ -330,9 +329,9 @@ function cssRules(css) {
 const stylesCode = styles.replace(/\/\*[\s\S]*?\*\//g, '');
 
 const styleRules = cssRules(styles).map((rule, order) => ({ ...rule, order }));
-// The page's two reading modes (owner, 2026-10-19), named for what they are:
+// The page's two reading modes (2026-10-19), named for what they are:
 // the NIGHT every visit is, and the DAY kept whole behind the data-sky
-// attribute ("keep the logic") for whatever stamps it next.
+// attribute (day palette retained) for whatever stamps it next.
 const readingModes = ['night', 'day'];
 // The palette each mode paints from: the night is the dark palette and the
 // day is the light one, and the palette names in the stylesheet keep those
@@ -348,8 +347,7 @@ const themeTokenPattern = /^--(?:color|panel|grid-cell|palette)-/;
 const declaresThemeToken = (body) =>
   [...body.matchAll(/(--[a-z0-9-]+)\s*:/g)].some(([, name]) => themeTokenPattern.test(name));
 
-// THE TOKEN LAYER HAS EXACTLY TWO FORMS (owner, 2026-10-19: "always set it to
-// night by default"). Plain :root holds the day, and
+// THE TOKEN LAYER HAS EXACTLY TWO FORMS (2026-10-19). Plain :root holds the day, and
 // `:root:not([data-sky='day'])` maps the night over it unless the root is
 // stamped with the day.
 //
@@ -402,7 +400,7 @@ function modeRules(mode) {
       `"${rule.selector}" declares theme tokens through a selector this resolver cannot weigh; ` +
         `the token layer is :root and ${nightSelector}`,
     );
-    // The device no longer has a say (owner, 2026-10-19): a theme token under
+    // The device no longer has a say (2026-10-19): a theme token under
     // prefers-color-scheme is a rendering this resolver cannot place in the
     // night or the day, so it is refused rather than guessed at.
     assert.ok(
@@ -744,9 +742,7 @@ test('nothing claims a hard inline size wider than the narrowest viewport', () =
   assert.match(styles, /\.panel-stack,\s*\n\.panel-stack > \*\s*\{[^}]*min-inline-size:\s*0/);
 });
 
-// Reading modes (issue #22; owner, 2026-10-19: "always set it to night by
-// default", then, of the toggle that turned it to day, "do away with this all
-// together but keep the logic"): the stylesheet is a custom-property token
+// Reading modes (issue #22, 2026-10-19): the stylesheet is a custom-property token
 // layer with two modes. The day is the default :root palette; the night is the
 // one `:root:not([data-sky='day'])` block mapped over it. The page is the
 // night on every visit — nothing stamps the day any more — but the day is
@@ -790,7 +786,7 @@ test('reading modes: a token layer that is always the night, with the day kept b
     assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB|document\.cookie/, `${entry} remembers the sky`);
   }
 
-  // THE DAY IS KEPT WHOLE ("keep the logic"): its tokens are the :root
+  // THE DAY IS KEPT WHOLE (day palette retained): its tokens are the :root
   // defaults and declare their color-scheme, and the contrast guards above
   // still measure every one of them, so the day is a palette that works the
   // moment something stamps it, not a remnant. (Its sky: sky.test.mjs.)
@@ -819,14 +815,14 @@ test('reading modes: a token layer that is always the night, with the day kept b
   // exactly once, as a --palette-* definition; theme blocks and components
   // only reference.
   const uniqueValues = [
-    // The parchment light ramp (owner direction, 2026-10-16: the Keep).
+    // The parchment light ramp (2026-10-16: the Keep).
     '#efe2c2', '#e6d5ac', '#dcc795', '#c4ab7a', '#8a6a3c', '#6b4e2a', '#2b1b0c', // light ramp
     // The true dark. Every one of these is a grey — red, green and blue
     // equal — which is the whole claim the mode makes and the one a repaint
     // toward navy would have to break to get past here.
     '#121212', '#1e1e1e', '#2e2e2e', '#383838', '#6c6c6c', '#a0a0a0', '#e0e0e0',
     '#2a2a2a', // its empty heatmap tile, the one hueless step the green ramp keeps
-    // The green calendar (owner directive, 2026-09-04, issue 292): two
+    // The green calendar (2026-09-04, issue 292): two
     // ramps of four steps plus each palette's own peak, every value its own
     // hex so a repaint of one mode cannot quietly restate the other's.
     '#aadf9f', '#72cc6c', '#37b043', '#158a31', '#00d95a', // light greens + peak
@@ -870,7 +866,7 @@ test('reading modes: a token layer that is always the night, with the day kept b
   for (const [name, value] of Object.entries(paletteLiterals(styles))) {
     if (!name.startsWith('--palette-dark-')) continue;
     // The ONE exception, named: the commits calendar is green in every mode
-    // (owner directive, 2026-09-04, issue 292), the true dark's included. Its
+    // (2026-09-04, issue 292), the true dark's included. Its
     // surfaces, inks, borders and category steps stay hueless; only the
     // ramp's four levels and its peak carry the hue, and the empty tile
     // (level 0) is still a grey the sweep below checks.
@@ -897,7 +893,7 @@ test('reading modes: a token layer that is always the night, with the day kept b
   );
 });
 
-/* NO RED ANYWHERE (owner directive, 2026-09-11).
+/* NO RED ANYWHERE (2026-09-11).
  *
  * The sheet's one chromatic mark — a hovered control, the boss the owner has
  * killed most, a streak that has reached its own record — used to be ONE red
@@ -1121,7 +1117,7 @@ const progressiveFeatures = [
   { name: 'a dynamic viewport unit', used: dynamicViewportHeight, tested: /[dsl]vh/ },
   { name: 'a safe-area inset', used: /env\(\s*safe-area-inset/, tested: /env\(\s*safe-area-inset/ },
   { name: 'a color mix', used: /color-mix\(/, tested: /color-mix\(/ },
-  /* Overflow alignment (owner directive of 2026-09-03, issue 287): `safe`
+  /* Overflow alignment (2026-09-03, issue 287): `safe`
      centres a row while it fits and falls back to its start when it does not,
      which is what keeps the section nav's first link reachable on a phone.
      Engines inside the support window that lack it drop the whole
@@ -1321,8 +1317,8 @@ test('every control the markup declares clears the 44px touch floor (issue #26)'
      measure those, because only a rendered box knows how big padding made it.
 
      SIXTEEN, down from the eighteen the floor was set at, and the two that
-     left are accounted for rather than allowed for: the owner deleted the
-     token panel's display menu on 2026-08-28 ("remove this entire menu"), and
+     left are accounted for rather than allowed for: the token panel lost its
+     display menu on 2026-08-28, and
      UsageFilterMenu.svelte's `.filter-trigger` was the only control in the
      tree whose inline and block minimums this walk measured and whose class no
      longer exists. Its sibling `.usage-view` pills went with it. Re-deriving
@@ -1344,9 +1340,8 @@ const anchorClasses = (source) =>
     .flatMap(([, list]) => list.split(/\s+/))
     .filter((name) => name.length > 0 && !name.includes('{') && !name.includes('}'));
 
-/* No resting underline anywhere, and no link identified by color alone
- * (owner directive, 2026-08-25: the repo card titles "render underlined",
- * and the owner wants every always-on underline off the site).
+/* Links have no underline at rest.
+ * Hover or keyboard focus must still identify them (2026-08-25).
  *
  * Both halves ride here because either alone is the other's defect. Removing
  * the underline and stopping there identifies a link by color for readers who
@@ -1401,21 +1396,19 @@ test('no link wears a resting underline, and every one marks itself on intent', 
   }
 });
 
-/* The page's own top rhythm (owner directive, 2026-08-25: "Samuel Naranjo"
- * sat hard against the top of the viewport, "it almost feels like it's about
- * to escape"). The reserve was derived from the chrome row it cleared — the
+/* The page's own top rhythm (2026-08-25). The reserve was derived from the chrome
+ * row it cleared — the
  * row's own top inset plus the 44px hit box it was — so the name began exactly
  * where the chrome ended.
  *
- * THE ROW IS GONE (owner direction, 2026-10-16: "do away with it for now, put
- * J elsewhere"), and the sky above the sheet keeps exactly that measure: the
- * owner's 2026-08-25 directive still holds, so the name still does not touch
+ * THE ROW IS GONE (2026-10-16), and the sky above the sheet keeps exactly that
+ * measure: the 2026-08-25 constraint still holds, so the name still does not touch
  * the top of the viewport.
  *
  * THE OVERHANG IS RETIRED, BECAUSE ITS SUBJECT IS GONE. From 2026-10-16 this
  * pin also held that J's phone overhang — half of him rising off the sheet's
  * top-end corner into this space — fit inside it. J no longer perches on that
- * corner (owner, 2026-10-19: "put J on the white space flying"): he flies in
+ * corner (2026-10-19): he flies in
  * the room the name keeps at its end, centred on the name's own lines, at
  * every width, a phone's included, so there is no overhang left to fit. The J
  * pin below holds him there — one seat, placed from the name's own box,
@@ -1449,8 +1442,7 @@ test('the page keeps its sky above the sheet (owner 2026-08-25, 2026-10-16)', ()
   );
 });
 
-/* THE CORNER IS GONE, AND SO IS THE CLASS OF DEFECT IT KEPT PRODUCING (owner
- * directive, 2026-09-03, issue 287).
+/* THE CORNER IS GONE, AND SO IS THE CLASS OF DEFECT IT KEPT PRODUCING (2026-09-03, issue 287).
  *
  * Issue 241's measurement stands and is worth keeping written down: on 0.1.54,
  * in Chromium and WebKit alike, <main> ended at exactly the reading-mode
@@ -1459,20 +1451,20 @@ test('the page keeps its sky above the sheet (owner 2026-08-25, 2026-10-16)', ()
  * bylines, a card title — under a 44px control 9 to 11 times per sweep at 320,
  * 360, 390, 412 and 768. Issue 241 answered it by RESERVING the control's lane
  * on #app's inline end, which charged every row of the page 44px for one
- * corner — the ~60px dead strip the owner then reported (issue 264). Issue 264
+ * corner — the ~60px dead strip (issue 264). Issue 264
  * answered THAT by re-aiming the control at the document below the breakpoint,
  * so it left with the page instead of owning a corner of the viewport. And
  * issue 219 answered a third face of the same thing — content showing THROUGH
  * a control that painted nothing — with a translucent plate behind it.
  *
  * The ledger removed the cause all three were treating by making the chrome a
- * ROW in the document's flow (issue 287). The row itself is gone now (owner
- * direction, 2026-10-16: "do away with it for now"), and its pins — in flow,
+ * ROW in the document's flow (issue 287). The row itself is gone now (2026-10-16),
+ * and its pins — in flow,
  * one rule under it, its reserve — went with their subject. So did the
  * reading-mode control the row handed to the page's footer, which left with
- * the footer itself (owner, 2026-10-19), and so did the sky's toggle that sat
- * beside the name for an afternoon ("do away with this all together but keep
- * the logic"): the page's own chrome carries no control at all. What the pins
+ * the footer itself (2026-10-19), and so did the sky's toggle that sat
+ * beside the name for an afternoon: the page's own chrome carries no control at
+ * all. What the pins
  * were FOR stays: none of the three retired mechanisms is back, the page shell
  * draws no control of its own, and the shared icon-control shape — the
  * lightbox close wears it — neither floats nor drops under the 44px touch
@@ -1496,7 +1488,7 @@ test('no control owns a corner of the page, and the name keeps its own block (is
     'the page reserves a rail-sized lane on #app again, by some other spelling'
   );
 
-  /* THE NAME IS TWO LINES AT EVERY WIDTH (owner directive, 2026-09-04, issue
+  /* THE NAME IS TWO LINES AT EVERY WIDTH (2026-09-04, issue
      294): the heading's box is its longest word, so the break lands at the
      space on a monitor exactly as it does on a phone, with the DOM text left
      as the name. Pinned where it is decided; the rendering lane for issue 294
@@ -1545,9 +1537,7 @@ test('no control owns a corner of the page, and the name keeps its own block (is
   );
 });
 
-/* J FLIES OFF THE NAME (owner direction, 2026-10-16: "put J elsewhere"; the
- * flight itself is the direction of the same day, "swap him for the flying J
- * again and give him a bit of a back-forth rotation, subtle"). He bookended
+/* J FLIES OFF THE NAME (2026-10-16). He bookended
  * the chrome row from two seats (issue 314, and issue 325's mirrored one); the
  * row is gone, and he has ONE seat beside the name. Everything that makes that
  * safe is a source fact this pin holds; the rendering lane of the same name
@@ -1624,7 +1614,7 @@ test('J flies off the name from one seat, reserved, silent, still at rest, and f
     'J’s style names something other than exactly the vendored sheet and still, by relative path'
   );
 
-  /* ONE SEAT, AS THE DOT OF THE J (owner, 2026-10-20). The page shell draws
+  /* ONE SEAT, AS THE DOT OF THE J (2026-10-20). The page shell draws
      him once, inside the name's own heading, in a seat at the end of its
      second word, after its dotless j — and no other component draws him, so there is no
      second request and no second dragon. The mirrored seat left with the row
@@ -1714,8 +1704,7 @@ test('J flies off the name from one seat, reserved, silent, still at rest, and f
   assert.equal(boxed['--j-sheet-inline'], 'calc(var(--j-box) * 20)');
   assert.equal(boxed['--j-sheet-block'], 'calc(var(--j-box) * 24)');
 
-  /* THE SEAT, AS THE DOT OF THE J (owner, 2026-10-20, picking "the dot of the
-     j, stacked", and of its size: "make the title not be GIGANTIC"). The name
+  /* THE SEAT, AS THE DOT OF THE J (2026-10-20). The name
      is its two words centred on two lines, its j drawn dotless, and J hovers
      where the dot would be. Each fact the seat rests on is pinned where it is
      decided:
@@ -1881,8 +1870,7 @@ test('J flies off the name from one seat, reserved, silent, still at rest, and f
      proves no rule animates outside that block; this proves the sheet
      arrives THERE, sized to its grid, that the two steps() that walk it are
      DECLARED and are steps rather than a tween (a tween paints two
-     half-frames at once), and that the rock is the gentle one the owner
-     asked for: smooth, alternating, a few degrees, slow. */
+     half-frames at once), and that the rock is gentle: smooth, alternating, a few degrees, slow. */
   const moving = jRule('.j-flight::before', true);
   assert.ok(moving, 'J never flies; the picture declares no motion where motion is welcome');
   const flying = declared(moving);
@@ -1958,7 +1946,7 @@ test('the stylesheet no longer dresses the J it retired (owner direction, 2026-1
      typing rules match no element any more, and a dead rule that still names
      a picture is a picture the build still emits and the next reader has to
      disprove — so they are gone, tokens and keyframes with them, rather than
-     kept warm for a render the owner swapped away. */
+     kept warm for a previous render. */
   assert.doesNotMatch(stylesCode, /j-typing/, 'styles.css still names the typing render');
   assert.doesNotMatch(stylesCode, /\.j-mark\b/, 'styles.css still styles the retired .j-mark');
   /* The sheet states only his SEAT's measures, on the name he is the dot of
@@ -2081,7 +2069,7 @@ test('motion exists only where the reader has not asked for less of it (issue #2
 
 test('a reading-mode swap can only repaint, never re-lay-out (issue #26)', () => {
   /* Zero CLS on the sky switch, made structural. The day is kept behind one
-     attribute on <html> (owner, 2026-10-19: "keep the logic"), and whatever
+     attribute on <html> (retained day palette, 2026-10-19), and whatever
      stamps it next swaps that attribute on a page the visitor is already
      reading, so everything a [data-sky] rule declares takes effect
      INSTANTLY there — a padding, a
@@ -2126,7 +2114,7 @@ test('a reading-mode swap can only repaint, never re-lay-out (issue #26)', () =>
  * the roles are compared as SETS: adding a role to one mode is fine, adding
  * it to only one mode is a red build, and the message names both sides.
  *
- * The two sides are the page's two modes (owner, 2026-10-19). The day's roles
+ * The two sides are the page's two modes (2026-10-19). The day's roles
  * are the ones its unconditional :root declares; the night's are the ones its
  * `:root:not([data-sky='day'])` block remaps. The day's :root also holds every
  * palette literal and every layout dial, which are the same in both modes by
@@ -2168,15 +2156,13 @@ test('every reading mode declares the identical token set', () => {
 });
 
 /* ===========================================================================
- * THE SHEET DRAWS NO PLAIN LINE (owner, 2026-10-19: "the plain lines should
- * be tree branches, or vines, we should have swords and skulls or castle wall
- * fixtures").
+ * THE SHEET DRAWS NO PLAIN LINE (2026-10-19).
  *
  * Every rule that used to part one thing from the next on the sheet is a prop
  * now — a vine after a section's title, a branch under a role, a twig under a
  * repository and a commit — or nothing at all: the boss log's bosses, and the
- * band the strip ran in, are parted by space alone (the same day: "the skulls
- * here do not look good"). The ledger's own rules still declare the hairlines
+ * band the strip ran in, are parted by space alone (without skulls). The ledger's
+ * own rules still declare the hairlines
  * underneath — the keep layer is written over them — so "no rule draws a
  * line" is a question of the CASCADE, and it is answered as one: for each
  * surface, every declaration that would draw a line (a border on any side, a
@@ -2260,7 +2246,7 @@ test('the sheet draws no plain line: every separator is the keep’s own prop (o
   // words that replaced them are pinned in tests/sections.test.mjs. The
   // strip's lead went the same day, so the strip is its band and its items.
   // The repositories' entries and the log's became the stream's one entry,
-  // owner 2026-11-02, issue 399, parted by the same twig.)
+  // 2026-11-02, issue 399, parted by the same twig.)
   const surfaces = {
     '.section-head::after': 'vine',
     '.ledger-entry': 'branch',
@@ -2300,7 +2286,7 @@ test('the sheet draws no plain line: every separator is the keep’s own prop (o
     const always = pictures.filter((entry) => !conditional(entry.rule));
     const winners = always.filter((entry) => !always.some((other) => other !== entry && beats(other, entry)));
     /* A row picked by its place in the list — a role's own bough, a list
-       row's own twig (2026-10-19: "make the branches more unique") — wins on
+       row's own twig (2026-10-19, varied branch shapes) — wins on
        that row, so its picture is held to the same answer as the surface's. */
     const placed = found
       .filter((entry) => entry.state && /^:nth-(?:child|of-type)\([^()]*\)$/.test(compoundsOf(entry.part).at(-1).slice(target.length)))
@@ -2332,8 +2318,7 @@ test('the sheet draws no plain line: every separator is the keep’s own prop (o
         `${winner.rule.file}: "${winner.part}" paints ${target} with ${winner.value}, not its ${prop}`
       );
     }
-    /* EACH ROW ITS OWN (owner, 2026-10-19: "make the branches more unique.
-       they all seem to be the same sprite"). Where the prop is a family of
+    /* EACH ROW ITS OWN (2026-10-19). Where the prop is a family of
        drawings, the surface's rows take turns with every one of them: a
        member no row is given is a sprite the rows lost, and a surface that
        names only one is every row the same bough again. */
@@ -2358,7 +2343,7 @@ test('the sheet draws no plain line: every separator is the keep’s own prop (o
   assert.ok(hairline, 'the reader finds no line under .ledger-entry to clear; this pin proves nothing');
 });
 
-/* THE RING NEVER TURNS (owner, 2026-10-19). A role's opener hangs in an iron
+/* THE RING NEVER TURNS (2026-10-19). A role's opener hangs in an iron
  * ring, the knocker of a castle door, and the open state is the chevron's own
  * glyph — down to open, up to close — so nothing rotates: a ring turned over
  * hangs from nothing. No rule may transform, animate or transition a
@@ -2388,8 +2373,7 @@ test('the ring never turns: a role opens by its chevron’s swap, never by a rot
   );
 });
 
-/* A ROLE OPENS AS A SCROLL (owner, 2026-10-19: "have it open up like a scroll
- * instead of just re-using the plain background"). The parchment and its upper
+/* A ROLE OPENS AS A SCROLL (2026-10-19). The parchment and its upper
  * roller sit inside the drawer's clip, so they are revealed from the top as
  * the drawer opens; the lower roller is the drawer's own last child, outside
  * the clip, so it rides the clip's growing edge down and the scroll unrolls —
@@ -2508,7 +2492,7 @@ test('no word on a role’s scroll sits on the parchment’s darkened edge', () 
 });
 
 /* ===========================================================================
- * Filled width beats the reading measure (owner directive 2026-08-26,
+ * Filled width beats the reading measure (2026-08-26,
  * issue 212 — the THIRD report of the same shape)
  *
  * The live Professional Experience section broke every bullet at 672px inside
@@ -2536,7 +2520,7 @@ test('no word on a role’s scroll sits on the parchment’s darkened edge', () 
  * take the row from the commit message, which is the thing a reader is
  * actually scanning for. */
 /* THE EXCEPTION LIST IS EMPTY, and the pin got STRICTER rather than weaker by
- * emptying (owner directive, 2026-09-03, issue 287). Its one entry was
+ * emptying (2026-09-03, issue 287). Its one entry was
  * `.activity-entry-source`, a track cap inside the activity tracker's entry
  * row; the ledger lays every row of every section on a grid, where a track's
  * width is the track's own definition and no element caps itself. So there is
@@ -2659,7 +2643,7 @@ test('no surface caps its prose short of the container it sits in (issue 212)', 
   /* The token itself. `none` is the whole ruling in one value.
 
      NOTHING READS IT ANY MORE, and that is a deliberate consequence of the
-     ledger redesign (owner directive, 2026-09-03, issue 287) rather than a
+     ledger redesign (2026-09-03, issue 287) rather than a
      surface quietly dropping the channel. The two readers were EntryLog's
      `.entry-points` and `.entry-summary`; the entry log is gone, and the
      surfaces that replaced it — the ledger's drawer points and the table's

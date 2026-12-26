@@ -926,7 +926,7 @@ class LifetimeBaselineTest(unittest.TestCase):
         return {"schema": export_usage_series.BASELINES_SCHEMA, "baselines": baselines}
 
     def test_the_shipped_table_is_loadable_and_carries_the_sanctioned_baseline(self):
-        # The committed table IS the owner ruling of 2026-09-01: the vendor
+        # The committed table records the baseline on 2026-09-01: the vendor
         # surface's exact lifetime reading (46,336,700,095, exported
         # 2026-09-01T07:56:32Z, at which instant the vendor's own bucket for
         # 2026-09-01 was still zero — so the reading covers exactly the days
@@ -1442,7 +1442,7 @@ class MainTest(unittest.TestCase):
             self.assertNotIn(scratch, json.dumps(document))
 
     def test_an_identifier_shaped_non_model_is_recorded_locally_and_never_published(self):
-        # The DECIDED trust boundary (owner ruling 2026-10-13, issue #371,
+        # The DECIDED trust boundary (2026-10-13, issue #371,
         # review F1), pinned through one real export run. The model field is
         # written by the tool, and the data layer keeps ANY value in
         # identifier shape, so every model ever used is recorded, new

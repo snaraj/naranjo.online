@@ -1,5 +1,4 @@
-/* THE NIGHT SKY (owner direction, 2026-10-16: "a starry night … not super
- * scary, fast, flashy … subtle"). The sky is decorative and it moves, so the
+/* THE NIGHT SKY (2026-10-16). The sky is decorative and it moves, so the
  * two promises it has to keep are the page's own motion floor — a reader who
  * asked for reduced motion gets a still sky — and that a background never
  * costs the reader anything: it is fixed, takes no room, never takes a
@@ -254,10 +253,7 @@ test('the nebula is pixels of the preset’s own ramp', () => {
   assert.ok(pixels.some((value, index) => index % 4 === 3 && value === 0), 'and some of the sky is clear');
 });
 
-/* PIXEL STARS (owner, 2026-10-19, of the N9 title-card mock: "I really like
- * the animation and style of N9 title card, in particular for how the stars
- * have bigger sizes, bigger trinkles. They look much more realistic yet
- * playful"). Over the fine field the night sprinkles the card's own stars:
+/* PIXEL STARS (2026-10-19). Over the fine field the night sprinkles the card's own stars:
  * crisp squares, some of them flaring as a pixel cross that reaches one
  * square, then two, then none — the card's keyframes, stepped — each on its
  * own period and phase, drawn on whole screen pixels, still under reduced
@@ -341,11 +337,10 @@ test('the drift glides right to left and never runs out', () => {
   }
 });
 
-/* TWO SKIES (owner, 2026-10-19: "always set it to night by default, but add a
- * toggle to turn it into daytime"): the night the page already wore, and a
+/* TWO SKIES (2026-10-19): the night the page already wore, and a
  * blue day that holds still (no stars, so no loop at all). The dawn left with
- * the clock that used to choose it. The toggle has gone since ("do away with
- * this all together but keep the logic"), and the day with it from the page —
+ * the clock that used to choose it. The toggle has gone since (day palette
+ * retained), and the day with it from the page —
  * but not from the code: it is kept whole, one constant away, so it is held
  * here exactly as before. */
 test('the night is the night it was, and the day is a still blue sky', () => {
@@ -366,9 +361,7 @@ test('the night is the night it was, and the day is a still blue sky', () => {
   }
 });
 
-/* THE PAGE IS THE NIGHT, ALWAYS (owner, 2026-10-19: "always set it to night
- * by default", then, of the control that turned it to day, "do away with this
- * all together but keep the logic"). No clock is read, no device is asked, no
+/* THE PAGE IS THE NIGHT, ALWAYS (2026-10-19). No clock is read, no device is asked, no
  * control exists and nothing is remembered: the phase is one constant, the
  * night. It still flows everywhere the day would need it — to the sky, to the
  * torches, and onto the root, where the stylesheet's night block keys on it,

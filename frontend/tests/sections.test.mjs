@@ -1,6 +1,6 @@
 /* The stacked page's sections and the feed primitive they are built from
- * (owner directive, issue 134), reorganized by the block architecture (owner
- * directive, issue 165): the page is ONE manifest of sections and blocks in
+ * (issue 134), reorganized by the block architecture (issue 165): the page is ONE
+ * manifest of sections and blocks in
  * src/page.ts, each block a generic component bound to an information source
  * through a small adapter.
  *
@@ -44,8 +44,8 @@ import {
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
-/* THE ROLE LEDGER'S PROPS ARE A FUNCTION OF ONE RESOLVER (owner ruling,
-   2026-09-12, issue 326). Each role's mark is a vendored tile, and turning its
+/* THE ROLE LEDGER'S PROPS ARE A FUNCTION OF ONE RESOLVER (2026-09-12, issue 326). Each
+ * role's mark is a vendored tile, and turning its
    FILE NAME into the content-hashed URL the build emitted is the bundler's
    job — done in lib/blocks/workHistory.ts, which is therefore not importable
    by plain Node. Handing the adapter a resolver is what keeps it a pure
@@ -80,7 +80,7 @@ const withoutHtmlComments = (source) => {
   return stripped;
 };
 
-/* The ledger's own components (owner directive of 2026-09-03, issue 287):
+/* The ledger's own components (2026-09-03, issue 287):
    EntryLog drew the work history AND the projects feed as cards, and both
    surfaces became ruled rows — a log whose rows open, and a table. Every pin
    that described the card's markup is re-pointed at whichever of the two
@@ -113,12 +113,12 @@ const workSource = await read('../src/lib/work.ts');
 
 const [workBinding, mediaBinding, projectsBinding, galleryModule] = await Promise.all([
   read('../src/lib/blocks/workHistory.ts'),
-  /* Renamed with its section (owner directive of 2026-09-03, issue 287): the
+  /* Renamed with its section (2026-09-03, issue 287): the
      gallery is the sheet's own last section rather than half of Projects, so
      the block that mounts it is named for the media it carries. */
   read('../src/lib/blocks/mediaGallery.ts'),
-  /* Renamed with ITS section too (owner design decision, 2026-09-11, issue
-     318); one stream of entries since the owner's direction of 2026-11-02
+  /* Renamed with ITS section too (2026-09-11, issue
+     318); one stream of entries since the change on 2026-11-02
      (issue #399). */
   read('../src/lib/blocks/projectsCommits.ts'),
   /* The data module is executed above; its SOURCE is read too, because the
@@ -129,16 +129,16 @@ const [workBinding, mediaBinding, projectsBinding, galleryModule] = await Promis
 ]);
 
 /* The generic components this architecture renders the page through: every
-   content component the manifest mounts (owner directive of 2026-09-03, issue
+   content component the manifest mounts (2026-09-03, issue
    287, where it used to be the entry log and the gallery). The calendar and
    the board left the sweep with the components themselves when the Chronicle
-   took over drawing them (owner direction, 2026-10-16); the Chronicle is in
+   took over drawing them (2026-10-16); the Chronicle is in
    it, so the surfaces they drew are still swept. */
 const [chronicle, ticker, tome] = await Promise.all([
   read('../src/lib/components/Chronicle.svelte'),
   read('../src/lib/components/Ticker.svelte'),
   /* The accounts' leaves, which the Chronicle hands to the chained tome
-     (owner, 2026-10-20); their swords are drawn there. */
+     (2026-10-20); their swords are drawn there. */
   read('../src/lib/components/Tome.svelte'),
 ]);
 
@@ -155,7 +155,7 @@ const contentComponents = {
 };
 
 /* The page's own chrome joins the sweep in place of the header row and the
-   section nav (owner direction, 2026-10-16: both gone "for now"): App.svelte
+   section nav (2026-10-16): App.svelte
    is where the name and J's seat are drawn, so it is held to the same
    no-colour, token-font, no-network rules they were. */
 const introduced = {
@@ -185,8 +185,8 @@ const styleBlock = (source) => /<style[^>]*>([\s\S]*?)<\/style>/.exec(source)?.[
  * the manifest is written in, so the assertions bind to the real page rather
  * than to a copy of it.
  *
- * The mark is REQUIRED in the pattern, not optional (owner design decision,
- * 2026-09-11, issue 313): a section that shipped without one would fall out of
+ * The mark is REQUIRED in the pattern, not optional (2026-09-11, issue 313): a section
+ * that shipped without one would fall out of
  * this list entirely and take its own pins with it, which is the quiet failure
  * an optional capture invites. */
 const manifestSections = [...manifest.matchAll(
@@ -203,8 +203,8 @@ const manifestSections = [...manifest.matchAll(
 // The manifest, the nav, and the sections it points at
 // ---------------------------------------------------------------------------
 
-/* FOUR SECTIONS, updated deliberately for the owner's design decision of
- * 2026-09-11 (issue 318, option B on the design canvas): Projects and Commits
+/* FOUR SECTIONS, updated deliberately for the change on 2026-09-11 (issue 318,
+ * option B on the design canvas): Projects and Commits
  * become ONE section of two columns, and the contribution calendar goes back
  * into the trackers stack between the board and the ticker. The ledger had
  * five since issue 287.
@@ -214,10 +214,10 @@ const manifestSections = [...manifest.matchAll(
  * does not stop resolving just because it stopped being a section: the commit
  * COLUMN carries it, which is pinned below.
  *
- * THE PAIRED SECTION IS "ONGOING WORK" (owner direction, 2026-10-16: "replace
- * to 'Ongoing Work'"). Its LABEL moved and its ID did not: `projects` is the
+ * THE PAIRED SECTION IS "ONGOING WORK" (2026-10-16). Its LABEL moved and its ID did
+ * not: `projects` is the
  * fragment the nav jumps to and an address a reader may have shared, so the id
- * below is unchanged while the words above it are the owner's new ones. */
+ * below is unchanged while the words above it are the updated ones. */
 test('the manifest names the owner’s four sections, in the order the page stacks them', () => {
   assert.deepEqual(
     manifestSections.map((entry) => entry.label),
@@ -243,7 +243,7 @@ test('the manifest names the owner’s four sections, in the order the page stac
     ['flow', 'flow', 'stack', 'flow'],
     'the one panel stack is the section whose blocks share one column'
   );
-  /* EVERY SECTION CARRIES ITS MARK (owner design decision, 2026-09-11, issue
+  /* EVERY SECTION CARRIES ITS MARK (2026-09-11, issue
      313), here in the manifest beside the label it stands for — so the nav
      link and the section head read one entry and cannot draw two different
      marks for one section. The combined section keeps `folder`: it is the
@@ -280,8 +280,7 @@ test('the manifest names the owner’s four sections, in the order the page stac
   assert.equal(block.note, 'N');
 });
 
-/* The removal itself, pinned where it was DECIDED (owner directive,
- * 2026-08-28: "ensure that the 'about me' section is removed"). The manifest
+/* The removal itself, pinned where it was DECIDED (2026-08-28). The manifest
  * is the page's one statement of what it is, so a section coming back is a
  * line here — and the nav, which derives from this same array, cannot
  * re-acquire a link this array does not carry. The two files below left with
@@ -308,17 +307,15 @@ test('the empty About Me section is gone, and nothing renders in its place', asy
 });
 
 /* THE OLD ADDRESS KEEPS RESOLVING (issue 287's rule: never break a URL).
- * `#commits` named a section of its own until the owner's design decision of
- * 2026-09-11 (issue 318) paired it with Projects, and a reader who bookmarked
+ * `#commits` named a section of its own until the change on 2026-09-11 (issue 318)
+ * paired it with Projects, and a reader who bookmarked
  * or shared that fragment must still land on the commits. So the STREAM wears
  * the id (one stream since issue #399): the adapter names it once, hands it
  * through as data, and the component renders it on the stream's own root.
  *
  * It is not a section, and that is the other half of the claim: the manifest
- * names four, none of them this one. (It used to be stated as "the nav never
- * links it"; the nav is gone with the chrome row — owner direction,
- * 2026-10-16: "do away with it for now" — and the address is still exactly
- * one place.) */
+ * names four, none of them this one. The navigation was retired with the
+ * chrome row on 2026-10-16. */
 test('the retired commits address still lands on the commits, and is not a section of its own', () => {
   assert.equal(commitColumnId, 'commits');
   // The adapter hands it through; no component spells it.
@@ -337,8 +334,8 @@ test('the retired commits address still lands on the commits, and is not a secti
 
 /* EVERY SECTION THE MANIFEST NAMES RENDERS AT ITS OWN ID, NUMBERED BY ITS
  * POSITION. This was "every nav link lands on the section the manifest
- * renders", and its nav half is retired with the nav (owner direction,
- * 2026-10-16: the bar is gone for now): the four links, their words, their
+ * renders", and its nav half is retired with the nav (2026-10-16: the bar is gone for
+ * now): the four links, their words, their
  * hrefs and their tap handling have no element left to describe. What it
  * proved about the SECTIONS has a subject still and stays — every id is still
  * an address a reader may have shared (the deep-link lane in
@@ -356,7 +353,7 @@ test('every section the manifest names renders at its own id, numbered by its po
   assert.equal(sectionOrdinal(99), '100', 'the rule pads to two digits, it does not truncate to two');
   assert.match(pageSectionSource, /<section class="page-section" id=\{section\.id\}/);
   /* The ordinal the ledger's section head prints is derived from the
-     manifest's own position (owner directive of 2026-09-03, issue 287), so a
+     manifest's own position (2026-09-03, issue 287), so a
      section moved in src/page.ts renumbers itself and two sections can never
      claim the same number. */
   assert.match(
@@ -378,8 +375,7 @@ test('every section the manifest names renders at its own id, numbered by its po
 // half of issue 171: the browser remembers a scroll offset per history entry
 // independent of the URL, so a refresh restored the reader's old position even
 // with no fragment left to reapply. That half is the PAGE's behaviour, not the
-// nav's, so it moved to the page when the nav left (owner direction,
-// 2026-10-16) — set once, at the page's own mount.
+// nav's, so it moved to the page when the nav left (2026-10-16) — set once, at the page's own mount.
 test('scroll restoration is turned off once, so a refresh cannot silently reposition the reader (issue 171)', () => {
   assert.match(app, /history\.scrollRestoration = 'manual'/);
   for (const [name, source] of Object.entries(componentSources)) {
@@ -389,12 +385,10 @@ test('scroll restoration is turned off once, so a refresh cannot silently reposi
 });
 
 test('the page opens on the name, then the sections, in one column (owner direction, 2026-10-16)', () => {
-  /* "remove the stock image from this only leave it with my name, also find a
-     better way to work the navigation bar away from the top of the screen and
-     just do away with it for now, put J elsewhere" (owner direction,
-     2026-10-16). The chrome row — the home link, the section nav, the place,
+  /* The heading stands alone since 2026-10-16. The chrome row — the home link, the
+   section nav, the place,
      the reading mode and J at both ends — and the picture band under it are
-     gone, so the sheet's first child is the name. The row is gone "for now":
+     gone, so the sheet's first child is the name. The row is gone:
      bringing a nav back is a conscious edit of this pin, which is the point of
      pinning a decision where it is made. J flies inside the heading, as the
      dot of its j since 2026-10-20 — aria-hidden, so the heading still opens
@@ -406,7 +400,7 @@ test('the page opens on the name, then the sections, in one column (owner direct
     'the sheet no longer opens on the name'
   );
   assert.doesNotMatch(app, /<PageHeader\b|<SectionNav\b|<TextureBand\b/, 'the chrome row or the picture band is back above the name');
-  // The rule the owner asked to be DRAWN under the name is still part of the
+  // The rule previously DRAWN under the name is still part of the
   // name's own block rather than a border somewhere else.
   assert.match(app, /<svg class="masthead-rule"/);
   // The trackers are one section of the page rather than the whole of it, and
@@ -430,8 +424,8 @@ test('the page opens on the name, then the sections, in one column (owner direct
     /<section class="page-section" id=\{section\.id\} aria-labelledby=\{`\$\{section\.id\}-title`\}>/,
     'a section is no longer a landmark named by its own heading'
   );
-  /* The ledger's numbered head wraps that heading (owner directive of
-     2026-09-03, issue 287) and the number is drawn BESIDE it, hidden from
+  /* The ledger's numbered head wraps that heading (2026-09-03, issue 287) and the number
+ * is drawn BESIDE it, hidden from
      assistive technology: the heading's accessible name is what a screen
      reader navigates the page by, and "01 Professional Experience" is a worse
      name than the label for exactly the reader who cannot see that the sheet
@@ -455,7 +449,7 @@ test('the page opens on the name, then the sections, in one column (owner direct
 // The feed card primitive
 // ---------------------------------------------------------------------------
 
-/* The owner asked for cards that CAN carry a title, a date and a border later
+/* Cards CAN carry a title, a date and a border later
  * while carrying none of them today. That is a statement about data, not about
  * markup, so both branches of every region are executed here: a component that
  * renders an empty header band for content with no title has failed the
@@ -473,7 +467,7 @@ test('a feed card draws exactly the regions its content fills', () => {
     footer: false,
   });
 
-  // The future the owner described: the same card gains a title and a date.
+  // An example extension: the same card gains a title and a date.
   const titled = feedCardRegions({ title: 'A picture', date: '2026-08-23', media: true });
   assert.equal(titled.header, true);
   assert.equal(titled.meta, true);
@@ -520,8 +514,7 @@ test('the card renders every region behind its own decision', () => {
 });
 
 test('a linked card title is an anchor, and the heading around it still names itself', () => {
-  /* THE OWNER'S CONSTRAINT FIRST (issue 243): "Do not change the styling...
-     instead turn them into links." So the title's TEXT is unchanged — the
+  /* PRESERVE THE HEADING STYLE (issue 243). So the title's TEXT is unchanged — the
      anchor renders `{title}` and nothing else — and the branch is conditional,
      which is what keeps every unlinked card in the repository exactly as it
      was. */
@@ -559,8 +552,8 @@ test('every variant the card admits is a variant it styles', () => {
   const [base, ...others] = feedCardVariants;
   assert.equal(base, 'framed', 'the base variant is the one the plain rule paints');
   assert.match(cardStyles, /\.feed-card\s*\{/, 'the base card rule is missing');
-  /* A variant may share its rule with a sibling (owner directive of
-     2026-09-03, issue 287: the four ledger looks remap the same three tokens
+  /* A variant may share its rule with a sibling (2026-09-03, issue 287: the four ledger
+ * looks remap the same three tokens
      to nothing and differ only in the one or two they add), so the selector is
      admitted followed by a comma as well as by a brace. What is pinned is
      unchanged: every variant the type admits reaches a rule, and a variant
@@ -664,7 +657,7 @@ test('the card token defaults are global, and resolve through the reading modes'
   // one family rather than restating it.
   assert.match(styles, /--font-mono:\s*'JetBrains Mono',/);
   assert.match(styles, /font-family:\s*var\(--font-mono\)/);
-  /* THE PAGE HAS TWO FAMILIES NOW (owner directive of 2026-09-03, issue 287):
+  /* THE PAGE HAS TWO FAMILIES NOW (2026-09-03, issue 287):
      the ledger sets anything MEASURED — a figure, a date, a hash, a label — in
      the mono face, and anything a person READS in Archivo. Six faces, not
      four: the mono family's two styles by two character ranges, plus Archivo's
@@ -679,14 +672,13 @@ test('the card token defaults are global, and resolve through the reading modes'
      a face that shipped without it would silently synthesize the width. */
   const faces = styles.match(/@font-face \{[^}]*\}/gs) ?? [];
   /* Cinzel, the Keep's display face of 2026-10-16, left with the gold
-     (owner, 2026-10-17: "not happy with … the font used"); the display role
-     is Instrument Serif since the owner's pick of 2026-10-19 (over Fraunces),
+     (2026-10-17); the display role
+     is Instrument Serif since 2026-10-19 (over Fraunces),
      two more faces by the same two ranges. It is the one family drawn in a
      single weight, so its faces declare exactly that weight rather than a
      span; the span pin below holds every other face.
 
-     The chained tome (owner, 2026-10-20: T3, "what I like the most here is
-     the font … this fixture looks great") is set in Cormorant Garamond, by
+     The chained tome (2026-10-20) is set in Cormorant Garamond, by
      the same two ranges, and its initials in UnifrakturMaguntia, whose one
      latin file is all a capital ever needs. Cormorant's variable file draws
      300 to 700 and claims exactly that; the blackletter is one cut at 400. */
@@ -862,8 +854,7 @@ test('main paints no layer of its own for the ticker to repaint', () => {
  * word: the sky lowest; then the sheet's wall and frame; then the frame's
  * greenery, at the wall's level and after it in the document, or above it;
  * then the torches, so their light falls on the wall, the frame and the
- * leaves alike (owner, 2026-10-19: "light particle diffusion against all the
- * surfaces that it is hitting"). */
+ * leaves alike (2026-10-19). */
 test('the sky, the wall, the greenery and the torches stack in that order, under the words', async () => {
   const [nightSky, torchSource] = await Promise.all([
     read('../src/lib/components/NightSky.svelte'),
@@ -885,9 +876,8 @@ test('the sky, the wall, the greenery and the torches stack in that order, under
   assert.ok(torches < 0, 'the torches and their light paint over the words');
 });
 
-/* The sheet is a castle wall in every reading mode (owner, 2026-10-19:
- * "stone, castle wall … manipulated in a way where it looks a little bit
- * blurry and pixelated"), and a wall is opaque: nothing behind the sheet shows
+/* The sheet is a castle wall in every reading mode (2026-10-19), and a wall is
+ * opaque: nothing behind the sheet shows
  * through it, so the sheet filters nothing behind it — a blur behind an opaque
  * sheet shows nothing and still cost every frame the sky or J painted, which
  * WebKit without a GPU redid each time. Every mode that sets the sheet's ground
@@ -898,7 +888,7 @@ test('the sheet is an opaque wall in every reading mode and filters nothing behi
   assert.ok(sheet.length > 0, 'the sheet layer is not where this pin expects it');
   assert.doesNotMatch(sheet, /filter/, 'the sheet filters what is behind it again');
   assert.match(sheet, /background-size: auto, auto, auto, auto, var\(--keep-wall-tile\);/, 'the wall is not drawn at its tile size');
-  // Sharp, not pixelated (owner, 2026-10-19: "less pixelated and more sharp").
+  // Sharp, not pixelated (2026-10-19).
   assert.doesNotMatch(sheet, /image-rendering: pixelated;/, 'the wall is drawn in square pixels again');
   /* The wall's own ceiling, as every asset class carries one: exactly the
      two tiles, WebP, each within 192 KiB (193,088 and 100,012 bytes as
@@ -925,15 +915,13 @@ test('the sheet is an opaque wall in every reading mode and filters nothing behi
   assert.doesNotMatch(styles, /--keep-sheet-blur|--palette-keep-glass/, 'the glass came back');
 });
 
-/* The frame's greenery (owner, 2026-10-19: "a bit of grassy vines to the
- * border") is scenery like the torches: out of the flow, under every word,
+/* The frame's greenery (2026-10-19) is scenery like the torches: out of the flow,
+ * under every word,
  * taking no pointer, drawn at the frame's own grain. And the section titles
- * are plain type at the column's start (the same day: "I don't like these
- * button like borders for the sections. Not sleek at all"): no box, no
+ * are plain type at the column's start (without button borders): no box, no
  * border, no picture behind them, in the page's own ink — with a line from
- * the title to the column's end, the owner's pick of the three settings tried
- * on the page ("left + line"). The line is a VINE since the same day ("the
- * plain lines should be tree branches, or vines"): the vine's own drawing,
+ * the title to the column's end, the selected setting ("left + line"). The line is
+ * a VINE since the same day (branch dividers): the vine's own drawing,
  * repeated along the line at the props' grain, so every one of its pixels is
  * square at the size it is drawn. */
 test('the frame wears its greenery as scenery, and each title is plain type at the column’s start with a line to its end', async () => {
@@ -990,9 +978,7 @@ test('the frame wears its greenery as scenery, and each title is plain type at t
   assert.doesNotMatch(line, /--ledger-rule|--color-|border|box-shadow|gradient/, 'the line is a plain rule again rather than the vine');
 });
 
-/* THE KEEP'S PROPS (owner, 2026-10-19: "the plain lines should be tree
- * branches, or vines, we should have swords and skulls or castle wall
- * fixtures"). Each is a small vendored drawing in src/assets/images/props/,
+/* THE KEEP'S PROPS (2026-10-19). Each is a small vendored drawing in src/assets/images/props/,
  * named by ONE token in the stylesheet, or imported by the one component that
  * draws it into an SVG of its own. Four promises, each pinned where it is
  * decided:
@@ -1056,8 +1042,8 @@ test('the keep’s props are vendored drawings at their own grain, and the track
   // AT THEIR OWN GRAIN. The grain is a whole number of CSS pixels, and each
   // prop that tiles is its drawing's own width and height times it — the
   // stone's grain the torchlight falls through (2026-10-19) included. The
-  // branches and the twigs are families (2026-10-19: "make the branches more
-  // unique"), many drawings sharing one tile, so every member is its family's
+  // branches and the twigs are families (2026-10-19, varied branch shapes), many
+  // drawings sharing one tile, so every member is its family's
   // one size: a member drawn at another would be stretched to the tile.
   const grain = /--keep-prop: (\d+)px;/.exec(sheet);
   assert.ok(grain, 'the props’ grain is not a whole number of pixels, so their pixels are not square');
@@ -1111,10 +1097,10 @@ test('the keep’s props are vendored drawings at their own grain, and the track
      picked set (issue #399: the mosaic has no sets), and its drawing with it;
      a model's share still draws the sword in three parts. No chosen thing on
      the sheet is underlined now — the stream's filters are brand ink alone
-     (owner, 2026-11-02: "don't underline it"). */
+     (2026-11-02). */
   assert.ok(!sheet.includes('--keep-sword-underline') && !sheet.includes("sword.svg'"), 'the underline sword outlived the set it lay under');
 
-  // THE TRACKERS' ROLL (owner, 2026-10-20: "The Rotulus") hangs between the
+  // THE TRACKERS' ROLL (2026-10-20: "The Rotulus") hangs between the
   // role scroll's own rollers stood upright: the upright roll and its two
   // knobs are the horizontal drawings turned a quarter, pixel for pixel, and
   // each roller is drawn as the role's are, at the drawings' own size times
@@ -1172,8 +1158,7 @@ test('the keep’s props are vendored drawings at their own grain, and the track
   // ONE SET OF INKS. A day is a square inked on the roll, a quiet one in the
   // parchment's own ink, faint, and a busier one in the calendar's greens,
   // the darkest last; the key's five steps are the same five inks, level for
-  // level; and the busiest day wears nothing of its own (owner, 2026-10-20:
-  // "we don't need to highlight the highest day like that").
+  // level; and the busiest day wears nothing of its own (2026-10-20).
   const inkOf = (body, paint, strength) => [
     new RegExp(`${paint}: ([^;]+);`).exec(body)?.[1] ?? null,
     new RegExp(`${strength}: ([^;]+);`).exec(body)?.[1] ?? null,
@@ -1275,7 +1260,7 @@ test('the keep’s props are vendored drawings at their own grain, and the track
   assert.doesNotMatch(fill, /--keep-sword-blade\)[^,;]* (?:repeat|space|round)\b/, 'the blade is a picture repeated along it again');
 });
 
-/* Every content component instead of two (owner directive of 2026-09-03,
+/* Every content component instead of two (2026-09-03,
  * issue 287) — the structural closure got WIDER with the redesign, not
  * narrower: every surface the ledger introduced renders through the same card
  * primitive the entry log and the gallery did, so a look is still a variant
@@ -1332,7 +1317,7 @@ test('every content component renders through the card primitive', async () => {
 // Professional Experience
 //
 // The section shipped two lorem-ipsum entries under a "placeholder entries"
-// note until the owner supplied the real history (2026-08-25). Both the copy
+// note until actual roles replaced them (2026-08-25). Both the copy
 // and its disclaimer are gone, so these pins changed direction rather than
 // value: what used to be proven was that the filler ANNOUNCED itself, and what
 // is proven now is that no filler and no disclaimer survive anywhere in the
@@ -1344,8 +1329,8 @@ test('every content component renders through the card primitive', async () => {
 test('the experience section carries four complete real entries, newest first', () => {
   assert.equal(workEntries.length, 4, 'the owner supplied exactly four roles');
   for (const entry of workEntries) {
-    /* `short` and `years` joined the row for the ledger (owner directive of
-       2026-09-03, issue 287): a row gives a name one column and a span
+    /* `short` and `years` joined the row for the ledger (2026-09-03, issue 287): a row
+ * gives a name one column and a span
        another, where a card gave both to one sentence. Neither is a new FACT —
        each is a shorter rendering of the long form beside it — and both are
        required rather than optional so a later entry cannot ship without one
@@ -1353,15 +1338,14 @@ test('the experience section carries four complete real entries, newest first', 
     for (const field of ['company', 'short', 'years', 'markFile', 'role', 'dates', 'location', 'site']) {
       assert.ok(entry[field].trim().length > 0, `an experience entry has an empty ${field}`);
     }
-    /* A span reads in full (owner, 2026-10-17: "having the time - cut off like
-       this makes no sense, it should say 2023 - present"): whole years, and a
+    /* A span reads in full (2026-10-17): whole years, and a
        role still held says so in a word rather than with a dangling dash. */
     assert.match(entry.years, /^\d{4}(?: – (?:\d{4}|present))?$/, `${entry.short} reads "${entry.years}"`);
     /* The employer's own home on the web (issue 243), and it is checked rather
        than merely present: an absolute https origin, no credentials, no query,
        no path pretending to be one. A relative or http value would render an
        anchor the reader could press and the site could not honour — and since
-       the owner's ruling of 2026-09-12 (issue 326) it would also be the text
+       the change on 2026-09-12 (issue 326) it would also be the text
        the drawer PRINTS, so a malformed value is now visible as well as
        unfollowable. */
     const site = new URL(entry.site);
@@ -1369,8 +1353,8 @@ test('the experience section carries four complete real entries, newest first', 
     assert.equal(site.username, '', `${entry.company}'s link carries credentials`);
     assert.equal(site.search, '', `${entry.company}'s link carries a query string`);
     assert.ok(site.hostname.includes('.'), `${entry.company} links to ${site.hostname}`);
-    /* THE MARK IS A FILE NAME, and it is checked as one (owner ruling,
-       2026-09-12, issue 326). A bare name, no directory and no traversal: the
+    /* THE MARK IS A FILE NAME, and it is checked as one (2026-09-12, issue 326). A bare
+ * name, no directory and no traversal: the
        binding layer looks the value up in a map keyed by exactly one
        directory, so a path here resolves to nothing and renders a tile with no
        picture. The inventory test below is the other half — this one says the
@@ -1438,7 +1422,7 @@ test('the experience section carries four complete real entries, newest first', 
     'the experience block still declares a section note'
   );
 
-  /* THE ADAPTER, read back FACT BY FACT (owner directive of 2026-09-03, issue
+  /* THE ADAPTER, read back FACT BY FACT (2026-09-03, issue
      287). The card composed one byline out of the role, the span and the
      place, and the pin read that line back apart so a composition that
      silently dropped one of the three failed rather than merely looking
@@ -1461,9 +1445,7 @@ test('the experience section carries four complete real entries, newest first', 
       entry.points,
     ])
   );
-  /* THE EMPLOYER IS NAMED ONCE (owner ruling, 2026-09-12, issue 326): "inside
-     Professional Experience there is no need to list the company name 3 times
-     in a row, only once is enough." The three were the tile's initials, the
+  /* THE EMPLOYER IS NAMED ONCE (2026-09-12, issue 326). The three were the tile's initials, the
      heading, and the long name again in the drawer's link (issue 243, which
      had put it there because an anchor inside a button is invalid content no
      keyboard can reach).
@@ -1476,7 +1458,7 @@ test('the experience section carries four complete real entries, newest first', 
      The comparison is exact and case-sensitive on purpose. A host is lower
      case and is not the name as written: "fathom5.com" contains the letters of
      "Fathom5" and is nobody's second mention of it, while a cell that IS the
-     name is the repetition the owner counted. */
+     name is the repetition in the header. */
   for (const [index, row] of roleLedger.rows.entries()) {
     const entry = workEntries[index];
     const printed = [row.span, row.name, row.role, row.place, ...row.points, row.link.text];
@@ -1486,8 +1468,8 @@ test('the experience section carries four complete real entries, newest first', 
       [entry.short],
       `"${entry.company}" is printed ${named.length} times in its own row; the owner asked for one`
     );
-    /* WHERE IT GOES, DERIVED from the address it goes to (owner decision,
-       2026-09-12): the authority, no scheme, no path, no port, no `www.`. A
+    /* WHERE IT GOES, DERIVED from the address it goes to (2026-09-12): the authority, no
+ * scheme, no path, no port, no `www.`. A
        fourth spelled string would be a fourth thing to keep in step with the
        other three. */
     assert.equal(row.link.text, siteHost(entry.site));
@@ -1495,8 +1477,8 @@ test('the experience section carries four complete real entries, newest first', 
     assert.doesNotMatch(row.link.text, /^www\./, `the drawer prints "${row.link.text}" with the www label still on it`);
     assert.equal(row.link.href, entry.site);
     /* The accessible name may still carry the employer: a screen reader meets
-       this link out of the row's context, and assistive technology is not the
-       visible repetition the owner counted. It still says a new tab is coming,
+       this link out of the row's context, and assistive technology is not the visible
+       repetition. It still says a new tab is coming,
        which is this page's convention for every outbound anchor. */
     assert.equal(row.link.label, `${entry.company} website, opens in a new tab`);
   }
@@ -1556,7 +1538,7 @@ test('the experience section carries four complete real entries, newest first', 
      a div that happens to listen for clicks. */
   assert.match(ledgerLog, /<button\s+class="ledger-row"\s+type="button"\s+aria-expanded=\{open\}/);
   // Collapsed by default: the section opens as a summary and expands on
-  // request, which is what the owner asked for.
+  // request.
   assert.match(ledgerLog, /let opened = \$state\(new Set<string>\(\)\)/);
   // An empty roster says so rather than rendering nothing at all.
   assert.equal(roleLedger.emptyNote.trim().length > 0, true);
@@ -1582,9 +1564,8 @@ test('the role marks are exactly the four vendored tiles the entries name, each 
     'the vendored marks directory holds a file the work entries and the manifest do not both name'
   );
 
-  /* THE SQUARE IS READ OUT OF THE BYTES, not asserted about them. The owner
-     asked for uniform squares — "LinkedIn style … they all have to be uniform
-     so square may be the best way" — and a tile that was not square would be
+  /* THE SQUARE IS READ OUT OF THE BYTES, not asserted about them. The tiles must be
+   uniformly square. A tile that was not square would be
      drawn into a square box and distort the mark it exists to show. The
      component's width and height attributes are checked against the SAME
      measurement, so the two numbers that reserve the box cannot drift from the
@@ -1710,7 +1691,7 @@ test('the mark is named as a file, resolved by the bundler, and drawn by a compo
     'the row track stopped reading the tile\u2019s own token; the column can drift from the tile'
   );
   /* And the token is the SITE'S control target rather than a fifth length
-     (owner decision, 2026-09-12): the tile is something a reader is meant to
+     (2026-09-12): the tile is something a reader is meant to
      resolve, and this sheet already has one size for that. A literal here
      would be a number nothing else moves with. */
   assert.match(
@@ -1720,13 +1701,13 @@ test('the mark is named as a file, resolved by the bundler, and drawn by a compo
   );
 });
 
-/* THE SAME DOCTRINE, ONE SHAPE FEWER (owner directive of 2026-09-03, issue
+/* THE SAME DOCTRINE, ONE SHAPE FEWER (2026-09-03, issue
  * 287). The card carried two body regions — a paragraph and a points list —
  * and drew each only when it held something, because a card that reserved an
  * empty <p> for content it did not have was the defect.
  *
  * The repositories' half of that claim left with the repositories column
- * (owner, 2026-11-02, issue #399), and the stream that replaced it has one
+ * (2026-11-02, issue #399), and the stream that replaced it has one
  * optional region: an entry's version, drawn only on the commit a release was
  * cut from — never an empty chip held open on the others. */
 test('a row draws only the body it has, and every shipped row has one', () => {
@@ -1781,7 +1762,7 @@ test('a payload name outside the repository grammar refuses the whole payload', 
   }
 });
 
-/* THE FRESHNESS LINE IS GONE FROM THIS SECTION (owner ruling, 2026-09-12, on
+/* THE FRESHNESS LINE IS GONE FROM THIS SECTION (2026-09-12, on
  * the live page: "DATA THROUGH SEP 12, 2026 · LAST CAPTURE JUST NOW" goes).
  * The envelope shapes that each used to produce a line, proved to produce
  * none through the stream's adapter, and the builder that composed them
@@ -1816,10 +1797,10 @@ test('the repositories panel composes no freshness line, in any envelope state (
   }
 });
 
-/* THE STALE LINE LEFT THE HEAD ALTOGETHER (owner directive, 2026-09-12, issue
+/* THE STALE LINE LEFT THE HEAD ALTOGETHER (2026-09-12, issue
  * 323). It moved there at issue 287 — the head is the one row every panel
- * already reserves, so a line arriving late cost no layout shift — and the
- * owner removed it after reading the result on the live page: "DATA THROUGH
+ * already reserves, so a line arriving late cost no layout shift — and the line was
+ * removed: "DATA THROUGH
  * SEP 11, 2026 · LAST CAPTURE 11H AGO" set over the figures it qualified.
  *
  * The row itself STAYS RESERVED, and that is the half this test now carries.
@@ -1836,8 +1817,8 @@ test('the panel head reserves its row and draws no freshness line', async () => 
   assert.ok(!shell.includes('note'), 'the shell takes a note prop again');
   assert.ok(!shell.includes('panel-note'), 'the shell draws a freshness line again');
   assert.ok(!shell.includes('data-panel-note'), 'the shell still marks a freshness line');
-  /* The stream hands the shell status and provenance and nothing else (owner
-     ruling, 2026-09-12), so the reserved head row is what keeps its geometry
+  /* The stream hands the shell status and provenance and nothing else (2026-09-12), so
+ * the reserved head row is what keeps its geometry
      with nothing in it. */
   assert.match(stream, /<PanelShell \{status\} \{generatedAt\}>/);
   assert.doesNotMatch(stream, /note=/, 'the stream hands the shell a note again');
@@ -1852,7 +1833,7 @@ test('the panel head reserves its row and draws no freshness line', async () => 
   assert.match(shell, /data-panel-generated-at=\{generatedAt\}/);
   // The static work history has no envelope and no channel for a line at all.
   assert.equal(roleLedger.staleNote, undefined, 'the static work history grew a stale note');
-  /* THE ROW IS THE RESERVE WITHOUT A TITLE (owner directive, 2026-09-04,
+  /* THE ROW IS THE RESERVE WITHOUT A TITLE (2026-09-04,
      issue 292): Ongoing Work renders no panel label, so the head's height can
      no longer come from its h2. Pinned where it is decided — the row wears the
      title's face and size and declares one line of it as its minimum, the
@@ -1883,10 +1864,9 @@ test('the panel head reserves its row and draws no freshness line', async () => 
 });
 
 test('formatIsoDate renders every stated date honestly', () => {
-  // A pure test of the function (issue 167): the owner removed the
-  // visitor-facing caption that used to render a capture date with it, and
-  // formatIsoDate is the same general date renderer the work/art feed cards
-  // use (feed.ts), so it deserves direct coverage independent of any caller.
+  // Test the function directly (issue 167). The caption that used to show
+  // a capture date is gone. Work and art feed cards still use formatIsoDate
+  // (feed.ts), so the formatter needs coverage independent of each caller.
   // (The capture date it rendered left with the captured rows, issue #399.)
   assert.equal(formatIsoDate('2026-08-23'), '23 August 2026');
   assert.equal(formatIsoDate('2026-01-01'), '1 January 2026');
@@ -1896,8 +1876,8 @@ test('formatIsoDate renders every stated date honestly', () => {
 });
 
 test('Ongoing Work renders no capture-date or no-fetch caption (issue 167)', () => {
-  // The owner: "why would a user care to know that this fetches nothing?
-  // remove this." Both halves are gone — a regression back to either is what
+  // No visitor-facing notice for an empty fetch. Both halves are gone — a
+  // regression back to either is what
   // this pins against, not merely an absence of a check that used to require
   // them. In this architecture the caption has exactly two channels back onto
   // the page, and both are checked: the EXECUTED props the adapter hands the
@@ -1960,7 +1940,7 @@ function motionIn(style) {
 }
 
 test('the stream’s filters are three marks in brand ink, never underlined, that shine only where motion is welcome (owner 2026-11-02, issue #399)', () => {
-  /* THREE ICON-ONLY FEEDS, the adapter's (owner, 2026-11-03, issue #401):
+  /* THREE ICON-ONLY FEEDS, the adapter's (2026-11-03, issue #401):
      the latest commits, merges and releases, each a real toggle button named
      by its word and each with an empty note of its own that says only what
      is absent. The stream opens on the first. */
@@ -2003,7 +1983,7 @@ test('the stream’s filters are three marks in brand ink, never underlined, tha
   );
   assert.match(stream, /<svg class="stream-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">/);
   assert.equal((stream.match(/class="stream-filter"/g) ?? []).length, 1, 'a second filter shape is written beside the loop');
-  /* NO UNDERLINE, NO FILL, NO RULE (owner: "don't underline it"). Every rule
+  /* NO UNDERLINE, NO FILL, NO RULE. Every rule
      that names the filter is read, so a pressed, hovered or lit state cannot
      bring one back by a selector of its own; the chosen filter is the brand's
      ink and nothing else. */
@@ -2168,10 +2148,10 @@ test('the gallery receives resolved URLs through the adapter, and never builds i
 });
 
 test('exactly the reviewed sixteen WebP files (plus the sources manifest) are vendored — issue 176’s narrow, dated requirement-11 exception', async () => {
-  // Requirement 11 says heavy media never enters git; issue 176 is the
-  // owner's own dated exception for this temporary placeholder set alone
-  // (stated in gallery.ts, MediaGallery.svelte and SOURCES.md, where the
-  // owner will read it). The pin is an exact allowlist: precisely the
+  // Requirement 11 says heavy media never enters git; issue 176 is the dated exception
+  // for this temporary placeholder set alone
+  // (stated in gallery.ts, MediaGallery.svelte and SOURCES.md). The pin is an exact
+  // allowlist: precisely the
   // reviewed set may exist here, nothing unreviewed can be added silently,
   // and every file respects the size ceiling that keeps a "narrow,
   // justified exception" narrow.
@@ -2196,8 +2176,7 @@ test('J’s flight sheet and its still are exactly the two vendored files, under
   /* The second dated requirement-11 exception, and a narrower one than the
      gallery's: the owner's own flight study of his own dragon — the sheet
      restored byte for byte from before commit 792f49b swapped it for the
-     typing render (owner direction, 2026-10-16: "swap him for the flying J
-     again"), and the still a reader who asked for less motion sees instead —
+     typing render (2026-10-16), and the still a reader who asked for less motion sees instead —
      carried as hashed bundle assets because the alternative, a 3D runtime, a
      model and an iframe from the media origin, is a new publish path and a
      new content type for a mark beside the name.
@@ -2255,8 +2234,8 @@ test('J’s flight sheet and its still are exactly the two vendored files, under
     const bits = bytes.readUInt32LE(21);
     return [(bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1];
   };
-  /* The sheet is sized from his box since he left the bar (owner direction,
-     2026-10-16): the picture is the box, so the box is the cell. */
+  /* The sheet is sized from his box since he left the bar (2026-10-16): the picture is
+ * the box, so the box is the cell. */
   const columns = /--j-sheet-inline: calc\(var\(--j-box\) \* (\d+)\);/.exec(markStyle);
   const rows = /--j-sheet-block: calc\(var\(--j-box\) \* (\d+)\);/.exec(markStyle);
   assert.ok(columns && rows, 'J’s component no longer states the sheet’s grid as the two tokens this pin reads');
@@ -2458,8 +2437,8 @@ test('the runtime binding renders its fallback until a non-null replacement arri
 });
 
 // ---------------------------------------------------------------------------
-// Projects, the art half: the gallery EXPERIENCE (owner directives
-// 2026-08-25, issue 202) — a centred frame, a close mark that is not stamped
+// Projects, the art half: the gallery EXPERIENCE (2026-08-25, issue 202) — a centred
+// frame, a close mark that is not stamped
 // on the artwork, and metadata that is absent when it is absent.
 // ---------------------------------------------------------------------------
 
@@ -2508,10 +2487,9 @@ test('a metadata link is real outbound navigation, isolated and named (issue 202
 // The media binding
 // ---------------------------------------------------------------------------
 
-/* THE GALLERY IS ITS OWN SECTION NOW (owner directive of 2026-09-03, issue
- * 287), so the block declares no heading at all — and that is the same ruling
- * the owner already made for the coding projects on 2026-08-31 ("remove coding
- * projects and just make it a clean Projects"), applied for the same reason:
+/* THE GALLERY IS ITS OWN SECTION NOW (2026-09-03, issue
+ * 287), so the block declares no heading at all — and that is the rule used for the
+ * coding projects on 2026-08-31, applied for the same reason:
  * a block heading reading "Media" one line under the section's own "Gallery"
  * title says the word twice.
  *
@@ -2532,7 +2510,7 @@ test('the media block declares no heading, intro or note of its own', () => {
 });
 
 test('the coding-projects block declares no heading of its own (owner ruling, 2026-08-31)', () => {
-  /* "Remove coding projects and just make it a clean Projects": the cards sit
+  /* Projects has one heading: the cards sit
      directly under the section's own title, so the binding must not present a
      subheading — the conditional in PageSection.svelte (pinned above) renders
      the block bare when no heading is declared. The fixture envelopes' `title:
@@ -2541,27 +2519,22 @@ test('the coding-projects block declares no heading of its own (owner ruling, 20
   assert.doesNotMatch(projectsBinding, /heading:/);
 });
 
-/* THE GALLERY IS A ROW OF TILES (owner directive, 2026-09-03, issue 287). The
+/* THE GALLERY IS A ROW OF TILES (2026-09-03, issue 287). The
  * single visible frame of issues 176/202/219/243/265 is superseded by a grid of
  * reserved square tiles, with the native dialog as the stage. These pins keep
  * what those rulings were FOR — one full-size item at a time, bytes only on
  * demand, nothing autoplaying, reserved boxes, 44px controls, sets as data,
  * tokens for every dimension — and pin the behaviour rather than the markup
  * wherever the source lets them. The control tile beside the row is gone
- * (owner, 2026-10-17: "gallery should not have a right most box with
- * information and dead content, instead the images should span across the
- * space, so we should show 5 images not 4 … make the design intuitive enough
- * to where you don't need to explain what to do").
+ * (2026-10-17).
  *
- * A FILM IS NO LONGER PLAYED IN ITS TILE (issue 384). The user, on an iPhone,
- * 2026-10-22: "the videos are not responsive to the touch, I should be able to
- * click the video to expand it just as the pictures in the gallery". That
- * supersedes issue 233's inline film and the play control's "the sensitive
- * area should only be the button and not the entire video", so a film's tile
+ * A FILM IS NO LONGER PLAYED IN ITS TILE (issue 384). On iPhone a tap anywhere on
+ * the tile opens the film in the dialog as of 2026-10-22. That
+ * supersedes issue 233's inline film and the separate play target, so a film's tile
  * is the same button a still's is and the stage pages the whole set.
  *
- * THE ROW BECAME A MOSAIC (owner, 2026-11-02, issue #399, mock 06: "let's
- * combine videos and drawings"): every item in one grid in manifest order, a
+ * THE ROW BECAME A MOSAIC (2026-11-02, issue #399, layout 06): every item in one
+ * grid in manifest order, a
  * page of five at a time with the shared pager, the set switch gone. */
 const galleryStyle = styleBlock(mediaGallery);
 
@@ -2822,8 +2795,7 @@ test('the close mark is small, off the artwork and a 44px target; the scrim and 
   assert.match(galleryStyle, /max-inline-size: var\(--gallery-lightbox-max-inline\);[\s\S]*max-block-size: var\(--gallery-image-max-block\);/);
 });
 
-/* THE PICTURE BANDS ARE GONE (owner direction, 2026-10-16: "remove the stock
- * image from this only leave it with my name"). This was "the texture band is
+/* THE PICTURE BANDS ARE GONE (2026-10-16). This was "the texture band is
  * handed the whole set and mounts only the picture showing and the one it
  * left" (issue 287): a mount rule for a component the page no longer draws,
  * retired with it. What replaces it is the removal itself, pinned where it was

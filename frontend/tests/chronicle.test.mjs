@@ -1,6 +1,5 @@
-/* THE CHRONICLE IS ONE TIMELINE (owner direction, 2026-10-16: "mix those two
- * things, the heat map of the commits and the token usage, as well as the
- * graphs"). The token board and the contribution calendar are drawn as one
+/* THE CHRONICLE IS ONE TIMELINE (2026-10-16). The token board and the contribution
+ * calendar are drawn as one
  * diagram, and the one claim that makes that honest is that every series the
  * diagram draws lies on the same days — so one cursor can read all of them.
  * The adapter derives nothing of its own: it lays the calendar's sets and the
@@ -113,9 +112,8 @@ test('every series lies on the calendar’s own days, so one cursor reads them a
   );
 });
 
-/* WHAT IS PICKED IS WHAT IS PLOTTED (owner, 2026-10-16: "it makes no sense
- * that the graph doesn't change to show contributions when I pick
- * contributions"). Every layer carries its own day-by-day series and its own
+/* WHAT IS PICKED IS WHAT IS PLOTTED (2026-10-16). Every layer carries its own
+ * day-by-day series and its own
  * words for each day; the contributions layer is drawn in the calendar's own
  * green. */
 test('each layer plots its own series, in its own ink, and words each day', () => {
@@ -132,8 +130,7 @@ test('each layer plots its own series, in its own ink, and words each day', () =
   const props = chronicleProps([activity, envelope, null], new Date('2026-08-06T12:00:00Z'));
   assert.ok(props);
   const [tokens, contributions] = props.layers;
-  // The tokens open the roll and the contributions come last (owner,
-  // 2026-10-21: "the order should be codex, then claude then contributions").
+  // The tokens open the roll and the contributions come last (2026-10-21).
   assert.equal(tokens.key, first.key, 'the diagram does not open on the first source');
   assert.equal(props.layers.at(-1)?.key, contributionsKey, 'the contributions are not the last seal');
   assert.equal(contributions.tone, gridTone);
@@ -161,8 +158,7 @@ test('each layer plots its own series, in its own ink, and words each day', () =
   assert.equal(tokens.readings[unmeasured], noReading);
 });
 
-/* THE FIGURES FOLLOW THE PICKED SEAL (owner, 2026-10-21, asked what the
- * figures should read: "follow the picked seal"). A source's seal reads that
+/* THE FIGURES FOLLOW THE PICKED SEAL (2026-10-21). A source's seal reads that
  * source's tokens over its whole life, followed day by day as the reader
  * scrubs, and its latest measured day, named. */
 test('a source’s seal reads its lifetime, scrubbed by its own line, and its latest measured day', () => {
@@ -204,8 +200,8 @@ test('the contributions’ seal reads its two figures, the dash for what nobody 
   const props = chronicleProps([null, envelope], now);
   assert.ok(props);
   assert.equal(props.layers.some((layer) => layer.key === contributionsKey), false);
-  // With it, and with no projects and no commit counts, the seal reads the
-  // owner's two figures (2026-10-16), each the dash.
+  // With it, and with no projects and no commit counts, the seal reads the two figures
+  // (2026-10-16), each the dash.
   const contributing = chronicleProps([quietActivity, envelope, null], now);
   assert.ok(contributing);
   const figures = figuresOf(contributing, contributionsKey);
@@ -214,8 +210,7 @@ test('the contributions’ seal reads its two figures, the dash for what nobody 
   assert.equal(figures.find((headline) => headline.key === 'commits').figure, noReading);
 });
 
-/* THE GRAPH IS THE WHOLE CALENDAR (owner, 2026-10-16: "make the graph
- * represent the entire heatmap not just a subsection"). The window runs to
+/* THE GRAPH IS THE WHOLE CALENDAR (2026-10-16). The window runs to
  * today, and the figures' captions speak for that same window: what the token
  * line added across it, and the commits counted in it. */
 test('the window ends today and the captions speak for the whole of it', () => {
@@ -324,7 +319,7 @@ test('commits pushed reads the daily commit counts, which must add up', () => {
   assert.equal(commits.daily.values[at('2026-08-04')], 0, 'a measured quiet day is a zero, not a gap');
 });
 
-/* THE ACCOUNTS ARE ALIGNED (owner, 2026-10-16: "they must be aligned"): every
+/* THE ACCOUNTS ARE ALIGNED (2026-10-16): every
  * source's account carries the same terms in the same order wherever the
  * payload reports them for both. */
 test('every account carries the same rows in the same order', () => {
@@ -355,8 +350,8 @@ test('every account carries the same rows in the same order', () => {
     ['cache read', 'cache write', 'today', 'sessions', 'streak', 'longest session'],
     'the account no longer reads its cache, its window and its records in that order'
   );
-  /* The tome's leaf (owner, 2026-10-20: "remove 'itemised' insted just put
-     cache write and cache read"): the input and output totals and the row
+  /* The tome's leaf (separate cache reads and writes, 2026-10-20): the input and
+   output totals and the row
      saying how much of the lifetime they itemised are retired, and the
      longest streak rides the streak's own row. */
   for (const term of ['input', 'output', 'itemised', 'longest streak']) {
@@ -391,7 +386,7 @@ test('a source with no daily line keeps its account, after the ones with lines',
  * two panels still in flight, the diagram holds the year of weeks they will
  * fill and every source the vocabulary names holds its account's room, so the
  * board does not grow under the reader when they land; a panel that ANSWERED
- * with nothing holds nothing (owner ruling, 2026-08-24). */
+ * with nothing holds nothing (2026-08-24). */
 test('payloads still in flight hold the room they will fill, and an empty answer holds none', () => {
   const projects = {
     schema: 'panel/v1',
@@ -433,7 +428,7 @@ test('payloads still in flight hold the room they will fill, and an empty answer
 });
 
 /* AN ACCOUNT OPENS ON ITS LIFETIME, IN ALL, and itemises only its cache
- * (owner, 2026-10-20). Two cache rows beside a lifetime claim no split of it,
+ * (2026-10-20). Two cache rows beside a lifetime claim no split of it,
  * so neither account implies a split of a lifetime it does not cover; a
  * source that reported no lifetime says so with the figure for no reading
  * rather than with a zero. */

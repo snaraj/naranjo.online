@@ -1,5 +1,4 @@
-/* THE TOKEN SETS TAKE THE VOCABULARY'S ORDER (owner, 2026-10-21, issue 385:
- * "the order should be codex, then claude then contributions"), replacing the
+/* THE TOKEN SETS TAKE THE VOCABULARY'S ORDER (2026-10-21, issue 385), replacing the
  * busiest-series lead of 2026-09-04 (issue 294). The component draws sets[0]
  * until a reader presses a segment, so the ORDER the adapter returns is the
  * default view — pinned here as an order, with the expectation read from the
@@ -55,7 +54,7 @@ test("the token sets take the vocabulary's order whatever the payload's order or
     [first, second, 'unnamed-b', 'unnamed-a', 'contributions']
   );
   // A source with no daily series is offered no segment, however many windows
-  // it reports (owner ruling, 2026-08-24); a series with no days is the same.
+  // it reports (2026-08-24); a series with no days is the same.
   assert.deepEqual(keys([{ label: first, windows: [] }, reporting(second, [1])]), [second, 'contributions']);
   assert.deepEqual(keys([reporting(first, []), reporting(second, [1])]), [second, 'contributions']);
   // One reporting source leads by default, and no usage envelope at all
@@ -83,14 +82,14 @@ test("the vocabulary's first source is the first segment the component draws, na
   assert.equal(props.title, undefined, 'the commit block hands the shell a title again');
 });
 
-/* THE LOG IS ONE LIST OF TWO KINDS OF ROW (owner directive, 2026-09-11, issue
+/* THE LOG IS ONE LIST OF TWO KINDS OF ROW (2026-09-11, issue
  * #315): a public commit, and a day of private contribution the account made
  * without publishing it. A separate private section would read as a footnote
  * to the record rather than as part of it, so the two interleave by instant —
  * and a private row says only what the host's own wording says, with no name,
  * no identity and no destination. */
 test('private days interleave with the public commits, counted and never named', () => {
-  /* The rows are Ongoing Work's stream now (owner, 2026-11-02, issue #399),
+  /* The rows are Ongoing Work's stream now (2026-11-02, issue #399),
      built by the same walk they always were — so the adapter this drives moved
      and the claim did not. The projects envelope is null: the release map it
      feeds is irrelevant to the ordering claim and says so by being absent. */

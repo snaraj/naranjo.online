@@ -75,7 +75,7 @@ func bossFetchRegistry(t *testing.T, endpoint string, config FetchConfig) (*Regi
 	return registry, registry.byID["boss-log"]
 }
 
-// TestRefreshPanelServesFreshData walks the owner's core ask: the panel
+// TestRefreshPanelServesFreshData walks the core requirement: the panel
 // cold-starts on its snapshot as stale, one successful refresh serves the
 // freshly fetched, strictly validated mapping as ok — nulls preserved for
 // unranked bosses — and the index row follows the transition.
@@ -813,7 +813,7 @@ func (d *routingDoer) total() int {
 
 // activityFixtureSnapshot is the cold-start fallback the activity scenarios
 // begin from: a minimal, valid, contribution payload with no commits, which is
-// exactly the state the owner reported as the defect — a panel that shows no
+// exactly the faulty state — a panel that shows no
 // recent commits at all.
 const activityFixtureSnapshot = `{"generatedAt":"2026-08-01T00:00:00Z","data":{"totalContributions":1,` +
 	`"weeks":[[0,0,0,0,0,0,1]],"streak":1,"endDate":"2026-08-01","recentCommits":[]}}`
@@ -1070,7 +1070,7 @@ func decodeActivity(t *testing.T, registry *Registry) (Envelope, VCSActivityData
 	return envelope, payload
 }
 
-// TestActivityRefreshServesLiveCommits is the owner's reported defect, stated
+// TestActivityRefreshServesLiveCommits is the reported defect, stated
 // as a scenario: a panel that cold-starts reporting no recent commits at all,
 // refreshed once, must serve real commits merged newest-first across every
 // configured repository — with each row's repo label taken from CONFIGURATION,

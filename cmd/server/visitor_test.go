@@ -166,7 +166,7 @@ func decodeVisitorJSON(t *testing.T, body []byte, v any) {
 
 // TestVisitorReadsThePanels is the dashboard reader's story over real
 // transport: the index names every panel, each panel answers with the stable
-// versioned envelope inside the owner's byte budgets, a later visit
+// versioned envelope inside the byte budgets, a later visit
 // revalidates everything down to cheap 304s, and a mistyped id stays an
 // opaque 404 — with the security-header and CSP baseline asserted by the
 // harness on every single navigation.
@@ -228,8 +228,8 @@ func TestVisitorReadsThePanels(t *testing.T) {
 			}
 			// The literal is deliberate, per this file's own rule above:
 			// importing the constant would make the assertion agree with
-			// whatever internal/panels happens to say. The owner raised the
-			// budget from 32 KiB to 128 KiB on 2026-08-24 and this side was
+			// whatever internal/panels happens to say. The budget increased from 32 KiB to 128
+			// KiB on 2026-08-24 and this side was
 			// edited consciously to match, which is exactly the conscious
 			// edit the independence is for.
 			if size := len(response.Body); size > 131072 {
@@ -349,10 +349,10 @@ func TestVisitorChecksTheBossLog(t *testing.T) {
 			t.Fatalf("boss-log kind = %q, want boss-log/v1", envelope.Kind)
 		}
 		// The heading the page puts on the collection. The panel's id and kind
-		// are its stable public identity and deliberately did NOT follow the
-		// owner's renames, so this is the one place a title is visible.
+		// are its stable public identity and deliberately did NOT follow the display name
+		// changes, so this is the one place a title is visible.
 		//
-		// It is the collection's own name now (owner directive, 2026-09-03,
+		// It is the collection's own name now (2026-09-03,
 		// issue 287): the ledger's ticker leads with the envelope's title, so
 		// the served string is what a reader actually reads rather than a card
 		// heading, and "Stats" described the retired two-grid panel rather than
@@ -740,8 +740,8 @@ func TestVisitorReadsTheProjectFeed(t *testing.T) {
 		// Structure and markers, never copy: the panel id the block subscribes
 		// to, the field the stream reads a release's commit from and the class
 		// it draws that release in (the repositories' own figures, repo-figure,
-		// left with their column when Ongoing Work became one stream, owner
-		// direction 2026-11-02, issue #399, as the ledger table's table-count
+		// left with their column when Ongoing Work became one stream, 2026-11-02, issue
+		// #399, as the ledger table's table-count
 		// and the card feed's entry-count went before them), and the
 		// provenance mark a captured row carries.
 		for _, marker := range []string{"coding-projects", "releaseSha", "stream-release", "recorded"} {
@@ -1095,7 +1095,7 @@ func TestHostileVisitorStaysBlind(t *testing.T) {
 }
 
 // TestVisitorWithAnOldReadingModeCookie is what is left of the reading-modes
-// story (issue #22) now the control is gone (owner, 2026-10-19: the control
+// story (issue #22) now the control is gone (2026-10-19: the control
 // went with the footer, and every visit is the night). A visitor who chose a
 // mode before carries its cookie for up to a year, and the origin used to
 // stamp the document from it — with

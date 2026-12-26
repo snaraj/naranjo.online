@@ -1,6 +1,4 @@
-/* THE TORCHES (owner, 2026-10-19: "add torches to the sides of the border and
- * light them up with nice fire animations (that you build from scratch) at
- * nighttime, during the day they can be extinguished").
+/* THE TORCHES (2026-10-19).
  *
  * The fire is arithmetic, so its shape is pinned here as arithmetic: it is the
  * same flame for the same seed, it stays inside its field, it narrows to a
@@ -141,9 +139,8 @@ test('the palette runs from nothing through red and orange to a pale core', () =
   }
 });
 
-/* THE LIGHT IS READ FROM THE FIRE (owner, 2026-10-19: "the light and fire
- * should behave and look like a fire reflection on a real surface. we should
- * see slightly dimming"). A field with heat laid in by hand says what the light
+/* THE LIGHT IS READ FROM THE FIRE (2026-10-19). A field with heat laid in by hand
+ * says what the light
  * must answer: none from a cold torch, more from a hotter flame, and a lean the
  * way the heat leans. */
 const field = (columns, value) => {
@@ -223,9 +220,7 @@ test('the light on the wall breathes: it eases and dims a little, never strobes,
   assert.ok(Math.abs(eased.sway - (-1 + fireEase * 2)) < 1e-9, `the lean jumped (${eased.sway})`);
 });
 
-/* EVERY TORCH IS ITS OWN FIRE (owner, 2026-10-19: "the lights do not all have
- * the same gif feel … in the real world the lights would all move, behave and
- * shine lights in different ways"). The steady temper is the fire every
+/* EVERY TORCH IS ITS OWN FIRE (2026-10-19). The steady temper is the fire every
  * constant above describes, so every pin above still holds the fire it was
  * measured on; a torch's temper is drawn once from its number, the number
  * Torches.svelte gives it (pinned at the foot of this file). */
@@ -423,9 +418,8 @@ test('a restless torch feels the air: its wind wanders, never leans past full, a
   }
 });
 
-/* THE AIR AROUND IT (owner, 2026-10-19: "make the lights seem a bit more real
- * by adding light particle diffusion against all the surfaces that it is
- * hitting"). The motes are arithmetic like the fire, so their promises are run
+/* THE AIR AROUND IT (2026-10-19). The motes are arithmetic like the fire, so their
+ * promises are run
  * here: the dust is always there, sparks rise from the flame's tip and burn
  * out, nothing leaves the field, and the dust is lit by the fire alone. */
 test('the air around a flame: sparks rise from its tip and burn out, and dust drifts in the field, lit by the fire', () => {

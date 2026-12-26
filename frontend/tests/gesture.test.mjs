@@ -1,10 +1,8 @@
 /* THE MOTION BATTERY, LAYER 1 (issue 243; the layer scheme is this file's own
  * and is stated here so a future motion feature knows where its tests go).
  *
- * Owner directive, 2026-08-28: "ensure that our motion test for the UX of
- * mobile users is THOROUGH... a foundation that is not brittle, NOT SLOW TO
- * RUN UNDER ANY CHANCE, but gives us confidence features work on both mobile
- * and desktop." Three layers answer that, and each owns a different question:
+ * Mobile motion needs independent coverage at each layer (2026-08-28). Three layers
+ * answer that, and each owns a different question:
  *
  *   LAYER 1 — THIS FILE. Synthetic pointer sequences against the real
  *   bindings, with every clock injected: no DOM, no engine, no timer, no
@@ -401,7 +399,7 @@ test('a pending drag frame can never land after the settle', () => {
 });
 
 test('a flood of pointer moves costs one delivery per frame, and it is the newest', () => {
-  /* The owner's "swiping is NOT very smooth on the phone" (2026-08-28),
+  /* Mobile swipe smoothness (2026-08-28),
      measured where it can be measured deterministically. A phone reports far
      more moves than it draws frames, and each one used to write a custom
      property — a style invalidation for the stage's whole subtree, two to
@@ -624,9 +622,7 @@ function scrubHarness() {
 
 test('a hovering pointer reads on arrival, on every move, and stops when it leaves', () => {
   /* A mouse has no ambiguity to resolve — it is over the surface or it is not
-     — so it reads immediately, which is the behaviour the owner asked for
-     ("as I run the mouse through this... I expected to see more
-     information"). */
+     — so it reads immediately. */
   const scrub = scrubHarness();
   scrub.hover('pointerenter', 120, 10);
   scrub.hover('pointermove', 140, 10);

@@ -1,7 +1,7 @@
 package panels
 
 // calendar_commits_test pins the "Commits Pushed" half of the credentialed
-// calendar (owner direction, 2026-10-16): the commits pushed each day, in the
+// calendar (2026-10-16): the commits pushed each day, in the
 // calendar's own week columns, read in the calendar's own request over four
 // sub-windows that split its window at seams derived from the same clock
 // reading. Every case is built over the calendar fixture the rest of the

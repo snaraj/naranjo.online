@@ -1446,7 +1446,7 @@ func paddedSnapshot(t *testing.T, target int) string {
 }
 
 // TestDataRootRefusesAnOverBudgetEnvelope proves the serve budget is still a
-// live gate after the owner raised it from 32 KiB to 128 KiB on 2026-08-24,
+// live gate after the increase from 32 KiB to 128 KiB on 2026-08-24,
 // and proves it at the only place it can now bite.
 //
 // The raise made the naive version of this test VACUOUS, and that is worth
@@ -1488,9 +1488,7 @@ func TestDataRootRefusesAnOverBudgetEnvelope(t *testing.T) {
 // TestTheMaximalDocumentFitsTheRaisedBudget is the measurement that
 // JUSTIFIES the raise, kept as a test so it cannot rot into a claim.
 //
-// The owner's direction (2026-08-24) was "expand the response gate if thats
-// the case, we can't be blocked over a gate we added before we even started
-// developing the real websites", against the finding that full-depth
+// The limit increased on 2026-08-24 because full-depth
 // token-usage history would be refused at serve time by the old 32 KiB
 // budget. This asserts both halves of that: the maximal admissible document
 // does NOT fit 32 KiB — so the old gate really would have refused the

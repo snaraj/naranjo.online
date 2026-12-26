@@ -95,7 +95,7 @@ const [
   read('../src/lib/blocks/bossTicker.ts'),
 ]);
 
-/* Ongoing Work's stream (owner, 2026-11-02, issue #399): the component that
+/* Ongoing Work's stream (2026-11-02, issue #399): the component that
  * draws the commits, and on them the releases, as one list. */
 const stream = await read('../src/lib/components/Stream.svelte');
 
@@ -114,21 +114,21 @@ const bossLogHelperSource = await read('../src/lib/bossLog.ts');
 const commitsAdapter = await read('../src/lib/commits.ts');
 
 // Like the experience suite, these are structural regex pins over source:
-// they hold the shapes the owner specified — chrome values, grid density,
+// they hold the required shapes — chrome values, grid density,
 // fail-soft rendering — while leaving copy and styling free to evolve.
 test('the manifest mounts exactly the three tracker blocks, in the stacked order', () => {
   /* The fences retired with the table-of-contents App (issue 165): the
      manifest IS the mount list, one ordered entry per block, and the page
      renders it verbatim.
 
-     The section holds THREE blocks again (owner design decision, 2026-09-11,
+     The section holds THREE blocks again (2026-09-11,
      issue 318): the calendar left for its own COMMITS section at issue 287 and
      has come back between the board and the ticker, because a year of daily
      counts a reader cycles between three sources is exactly what the two
      around it are — a tracker. The owner named the order: the token cards,
      then the calendar, then the game ticker.
 
-     And TWO blocks now (owner direction, 2026-10-16): the token cards and
+     And TWO blocks now (2026-10-16): the token cards and
      the calendar are drawn as ONE diagram on one timeline — the chronicle —
      and the game ticker stays a scrolling strip under it. */
   assert.match(
@@ -150,9 +150,9 @@ test('the manifest mounts exactly the three tracker blocks, in the stacked order
   );
   // The page renders the manifest rather than spelling its own copy of it. The
   // ordinal it passes is the manifest's own position, so a section moved there
-  // renumbers itself (owner directive, 2026-09-03, issue 287) — through the
+  // renumbers itself (2026-09-03, issue 287) — through the
   // shared rule in lib/blocks.ts, because the nav prints the same number now
-  // (owner design decision, 2026-09-11, issue 313) and two copies of a
+  // (2026-09-11, issue 313) and two copies of a
   // numbering rule is how one sheet ends up numbered two ways.
   assert.match(app, /import \{ page \} from '\.\/page\.ts'/);
   assert.match(
@@ -161,7 +161,7 @@ test('the manifest mounts exactly the three tracker blocks, in the stacked order
   );
 });
 
-// The side rail is GONE (owner directive): the OSRS panel was a collapsible
+// The side rail is GONE: the OSRS panel was a collapsible
 // fixed rail on the inline end, and the reading-mode control was fixed chrome
 // whose offset included that rail's gutter — so the control slid sideways
 // every time the rail opened. Both are now ordinary blocks in one centered
@@ -187,18 +187,17 @@ test('the panels are one centered column, not a rail', () => {
   assert.match(pageSection, /\{#if section\.layout === 'stack'\}(?:\s*<!--[\s\S]*?-->)?\s*<div class="panel-stack" data-block-count=\{section\.blocks\.length\}>/);
   assert.match(styles, /\.panel-stack\s*\{[^}]*display:\s*grid/);
   assert.match(styles, /\.panel-stack\s*\{[^}]*gap:\s*var\(--page-stack-gap\)/);
-  /* The header shared this rule from issue 287 (owner directive, 2026-09-03)
-     until the chrome row was removed (owner direction, 2026-10-16: "do away
-     with it for now"); the column is the one box it sizes again. */
+  /* The header shared this rule from issue 287 (2026-09-03)
+     until the chrome row was removed (2026-10-16); the column is the one box it sizes again. */
   assert.match(
     styles,
     /#app > main \{[^}]*inline-size:\s*min\(var\(--page-column-width\), 100%\)/
   );
 });
 
-// The page is ONE CENTRED COLUMN and everything stacks down it (owner
-// directive, issue 134), which reverses the tiling half of issue 127 and
-// keeps none of it: the owner asked for everything stacked on top of each
+// The page is ONE CENTRED COLUMN and everything stacks down it (issue 134), which
+// reverses the tiling half of issue 127 and
+// keeps none of it: everything stacks on top of each
 // other in a container WIDER than the ribbon that arrangement replaced.
 //
 // The width is pinned by value here and not merely by shape, because "wider"
@@ -207,7 +206,7 @@ test('the panels are one centered column, not a rail', () => {
 // the floor it has to clear is asserted.
 test('the page is one centred column, wider than the ribbon it replaced', () => {
   // The shipped width moved behind a name when the reader gained a handle on
-  // it (owner directive, 2026-08-24): --page-column-width is the knob a drag
+  // it (2026-08-24): --page-column-width is the knob a drag
   // writes as an inline style, so the width the page SHIPS at needs a token of
   // its own that an override cannot reach — which is also the width a
   // double-click returns to. Both halves are pinned, because a base token that
@@ -224,7 +223,7 @@ test('the page is one centred column, wider than the ribbon it replaced', () => 
   );
   // 30rem was the pre-127 ribbon, and the trackers are still designed at that
   // width — a column that did not clear it would be the ribbon under a new
-  // name rather than the wider container the owner asked for.
+  // name rather than the wider container.
   assert.ok(
     Number(column[1]) > 30,
     `the page column is ${column[1]}rem; the design it replaces was 30rem and the owner asked for a wider one`
@@ -248,7 +247,7 @@ test('the page is one centred column, wider than the ribbon it replaced', () => 
     'the stack must be one column whose track can shrink to the column it is given'
   );
   // Neither tiling form may come back: both put trackers side by side, which
-  // is the arrangement the owner rejected.
+  // is the old arrangement.
   assert.doesNotMatch(
     styles,
     /grid-template-columns:\s*repeat\(\s*auto-fi[lt]/,
@@ -269,7 +268,7 @@ test('panel shell surfaces status and provenance over themable tokens', () => {
   assert.match(shell, /var\(--panel-border,\s*rgb\(23,\s*23,\s*23\)\)/);
 });
 
-// The freshness BADGE is gone (owner directive, issue 127) and the freshness
+// The freshness BADGE is gone (issue 127) and the freshness
 // MODEL is not. They are separate things and this pins the separation: the
 // card no longer interrupts itself to announce its own age, while status and
 // provenance still arrive on the envelope and still ride the shell, so the
@@ -310,8 +309,8 @@ test('no card announces its own age, and none keeps a control', () => {
   assert.equal(failed.emptyNote, bossLogUnavailableNote);
   assert.equal(failed.status, 'unavailable');
   assert.match(ticker, /\{#if items\.length === 0\}\s*<p class="ticker-note">\{emptyNote\}<\/p>/);
-  /* The log's own honest empty line moved with the log (owner design decision,
-     2026-09-11, issue 318): the rows are Ongoing Work's stream now (issue
+  /* The log's own honest empty line moved with the log (2026-09-11, issue 318): the rows
+ * are Ongoing Work's stream now (issue
      #399), so the note that stands in for them is rendered there, from the
      same adapter word: the shown feed's own note (issue #401), or the
      stream's when a feed carries none. */
@@ -325,7 +324,7 @@ test('no card announces its own age, and none keeps a control', () => {
   // the control under any name so long as it reached a watcher's refresh(),
   // so the call itself is pinned rather than one identifier.
   // A card needs no watcher handle at all: refreshPanels() used to be
-  // module-level. It is gone now too (owner directive, issue 179), along with
+  // module-level. It is gone now too (issue 179), along with
   // the page-header control that was its only caller — so this loop still
   // guards a panel growing ANY refresher of its own, whether by reaching a
   // watcher directly or by reaching for a page-level helper that no longer
@@ -357,15 +356,10 @@ test('no card announces its own age, and none keeps a control', () => {
   }
 });
 
-// The manual "refresh all trackers" control is gone entirely (owner
-// directive, issue 179): "the site is expected to be responsive on its own;
-// a data-retrieval failure logs an error … it is not an expected state a
-// visitor manages with a manual refresh control." It used to sit beside the
-// reading mode in the header's corner (issue 127); the reading mode has since
-// left with the footer (owner, 2026-10-19), the sky's toggle that followed it
-// went the same day ("do away with this all together"), so the page's chrome
-// carries no control at all, and nothing the refresh left behind survives as
-// reachable code.
+// Each panel refreshes automatically and logs retrieval errors (issue 179).
+// The manual refresh control used to sit beside the reading mode control
+// in the header (issue 127). The reading mode, footer and sky toggle were
+// removed on 2026-10-19. No refresh control or handler remains in the header.
 test('the refresh control is gone, and nothing it owned survives as dead code', async () => {
   assert.equal(
     existsSync(new URL('../src/lib/components/RefreshAll.svelte', import.meta.url)),
@@ -373,9 +367,8 @@ test('the refresh control is gone, and nothing it owned survives as dead code', 
     'the refresh component must not come back'
   );
   /* What issue 179 decided is that the page's own chrome carries no refresh
-     ACTION. That chrome was the header row until the owner removed it (owner
-     direction, 2026-10-16: "do away with it for now"), then the footer, which
-     the owner removed too (2026-10-19), and with it every control the
+     ACTION. That chrome was the header row until its removal (2026-10-16), then the
+     footer, also removed (2026-10-19), and with it every control the
      chrome had — so the page shell declares no button of its own at all. */
   assert.equal(
     (app.match(/<button/g) ?? []).length,
@@ -387,8 +380,8 @@ test('the refresh control is gone, and nothing it owned survives as dead code', 
   // both directions. It was deleted at issue 179 because the only thing
   // invoking it was the button that had just been removed, and a fan-out
   // nothing fans out to is dead code; issue 219 brought it back with a
-  // caller (the pull-to-refresh gesture), and issue 294 removed that gesture
-  // by owner ruling — and the fan-out with it, which is the branch below
+  // caller (the pull-to-refresh gesture), and issue 294 removed that gesture — and the
+  // fan-out with it, which is the branch below
   // that now holds. The rule is "this must not exist WITHOUT a caller", which
   // is the property issue 179 actually wanted and is strictly harder to
   // satisfy by accident: a fan-out re-exported with nothing calling it goes
@@ -439,7 +432,7 @@ test('the refresh control is gone, and nothing it owned survives as dead code', 
 // name that one exception rather than lifted; every OTHER float is still
 // exactly as forbidden as it was.
 test('no page chrome floats over the document', () => {
-  /* THE EXCEPTION IS GONE (owner directive, 2026-09-03, issue 287). Issue 168
+  /* THE EXCEPTION IS GONE (2026-09-03, issue 287). Issue 168
      put one piece of chrome back over the document — the reading-mode control,
      pinned to the viewport corner — and this pin was narrowed to carve its
      rule out before sweeping. The ledger's chrome is a row IN the flow, so
@@ -470,12 +463,12 @@ test('no page chrome floats over the document', () => {
       `${name} floats over the page again; fixed chrome is what made the controls drift`
     );
   }
-  /* ONE narrow, named exception, stated here where the owner will read it.
+  /* ONE narrow, named exception.
 
      The page header used to be the other one (issue 168) and is not any more:
-     the ledger made it a row in the document's own flow (owner directive,
-     2026-09-03, issue 287), and the row itself is gone now (owner direction,
-     2026-10-16) — the page shell that replaced it is swept by the loop above
+     the ledger made it a row in the document's own flow (2026-09-03, issue 287), and
+     the row itself is gone now (2026-10-16) — the page shell that replaced it is swept
+     by the loop above
      like everything else and needs no carve-out. That is the stricter
      direction — the exception list shrank rather than grew.
 
@@ -491,7 +484,7 @@ test('no page chrome floats over the document', () => {
   assert.match(styles, /\.icon-button\s*\{[^}]*block-size:\s*2\.75rem/);
 });
 
-/* THE GRID BECAME A STRIP (owner directive, 2026-09-03, issue 287): the boss
+/* THE GRID BECAME A STRIP (2026-09-03, issue 287): the boss
  * tallies scroll past in one ruled band instead of tiling a three-column
  * table. Every pin the grid carried is ported item for item rather than
  * dropped, because none of them was about the grid — they were about the
@@ -542,10 +535,8 @@ test('the ticker renders the tallies through the tested renderers, formatting no
   assert.equal(item('Zulrah').figure, tally(1192), 'tallies must go through the tested renderer');
   assert.equal(item('Zulrah').label, cellLabel({ name: 'Zulrah', kc: 1192, rank: 111737 }));
   assert.deepEqual(item('Zulrah').detail, bossDetail({ name: 'Zulrah', kc: 1192, rank: 111737 }));
-  /* IN THE HISCORES' ORDER (owner, 2026-10-19: "do not arrange the bosses by
-     alphabetical order but instead by the order in which they appear in the
-     runelite plugin viewer" — RuneLite's Hiscore panel, which lists them as
-     the hiscores do). The origin keeps the upstream order, so the strip keeps
+  /* IN THE HISCORES' ORDER (RuneLite's Hiscore panel order, 2026-10-19). The origin
+   keeps the upstream order, so the strip keeps
      the payload's: no count and no name moves a boss. The fixture's order is
      neither alphabetical nor by count, so either sort coming back fails here,
      and the reversed payload proves the order is the payload's own rather
@@ -611,7 +602,7 @@ test('the ticker renders the tallies through the tested renderers, formatting no
   // The fill variant existed only to claim the retired rail's height; a card
   // in the stack grows to its content, so it must not come back.
   assert.doesNotMatch(shell, /panel-shell-fill/, 'the rail-filling variant must stay retired');
-  // The detail is the ONE primitive (owner directive, 2026-08-24); this
+  // The detail is the ONE primitive (2026-08-24); this
   // component delegates rather than growing its own again.
   assert.doesNotMatch(
     ticker,
@@ -633,8 +624,8 @@ test('the ticker renders the tallies through the tested renderers, formatting no
 /* THE ATTRIBUTION LIVES IN ATTRIBUTION.md (AGENTS.md, "Attribution for
  * third-party assets"): the icons are Jagex intellectual property used as fan
  * content, and the exact notice is held there word for word by the sourcing
- * test below. The page stopped printing it under the strip (owner directive,
- * 2026-09-04, issue 292), so no rendered copy exists to drift — the component
+ * test below. The page stopped printing it under the strip (2026-09-04, issue 292), so
+ * no rendered copy exists to drift — the component
  * names no vendor and carries no notice at all. */
 test('the strip prints no attribution line and names no vendor', () => {
   assert.equal(bossTickerFixture().notice, undefined, 'the strip grew a notice prop again');
@@ -642,8 +633,8 @@ test('the strip prints no attribution line and names no vendor', () => {
   assert.ok(!ticker.includes('Jagex'), 'the component names a vendor; names live in data, never here');
 });
 
-// The owner reviewed the vendored boss art and locked it exactly as rendered
-// (issue 127: "gorgeous… LOCK THOSE IN"). The layout around it changed in the
+// The vendored boss art is pinned exactly as rendered
+// (issue 127). The layout around it changed in the
 // same pass, which is precisely when a rendering detail gets adjusted by
 // accident, so every part of how an item is SOURCED and DRAWN is pinned here
 // in one place: the file the slug selects, the declared box, the loading
@@ -662,8 +653,8 @@ test('the boss icons are locked exactly as they render', () => {
     'the painted icon box is square and never distorts the art inside it'
   );
   assert.match(styles, /--ticker-icon: 22px;/);
-  /* FIFTEEN PERCENT LARGER ON THE TRACKERS (owner, 2026-10-19: "increase the
-     size of this by 15%"): the boss log's strip restates the icon, the item's
+  /* FIFTEEN PERCENT LARGER ON THE TRACKERS (2026-10-19): the boss log's strip
+   restates the icon, the item's
      padding on both axes and the figure, each the base measure times 1.15 to
      the nearest step its unit allows, and the painted icon stays square. The
      shorthand padding token is restated whole because a custom property that
@@ -744,8 +735,8 @@ test('the stat unit set is identical on both sides', { skip: reducedContextNote 
 
 test('the icon set covers exactly the rows the origin serves', { skip: reducedContextNote }, async () => {
   const snapshot = await read('../../internal/panels/snapshots/boss-log.json').then(JSON.parse);
-  /* ONE directory now (owner directive, 2026-09-03, issue 287: the owner cut
-     the skills grid). The twenty-five skill icons went with the surface that
+  /* ONE directory now (2026-09-03, issue 287: the skills grid was removed). The
+ * twenty-five skill icons went with the surface that
      rendered them, because this pin's own rule is what decides that — "third-
      party art must never outlive the data that justifies it" cuts both ways,
      and art nothing renders is art nothing justifies. The boss half is
@@ -852,7 +843,7 @@ test('the project roster is derived from the account listing, never enumerated i
       fetchConfig.codingProjects.repositories.query.includes('pullRequests'),
     'config names no repository query, so every row’s version and closed-pull tally would be a permanent dash'
   );
-  // The pinned set rides the SAME document (owner directive, 2026-09-11): a
+  // The pinned set rides the SAME document (2026-09-11): a
   // second round trip for six names would be a request per refresh for a fact
   // that changes a few times a year.
   assert.ok(
@@ -869,7 +860,7 @@ test('the project roster is derived from the account listing, never enumerated i
 });
 
 /* The frontend's own captured rows, and the parity pin that held them to this
- * snapshot, left with the repositories column (owner, 2026-11-02, issue #399):
+ * snapshot, left with the repositories column (2026-11-02, issue #399):
  * the stream reads the panel for releases only, and a panel it cannot read
  * marks none. The snapshot itself still serves cold, and still says so. */
 test('the repositories snapshot says it is a capture', {
@@ -904,7 +895,7 @@ test('the stream’s feed cap is the origin’s served cap', {
   assert.equal(streamFeedRows, fetchConfig.vcsActivity.commits.max, 'the stream’s feed cap disagrees with the origin’s');
 });
 
-// The owner renamed the version-control card to the service it reports from
+// The version-control card was renamed to the service it reports from
 // (issue 127). That name could not land in either source tree: internal/panels
 // is pinned against vendor names in Go source, and the frontend is pinned
 // against naming this panel's origin (activity.test.mjs). Both pins hold
@@ -919,7 +910,7 @@ test('the panel heading is data the origin serves, not a string in either tree',
     'GitHub',
     'the owner-chosen heading must live in config data, where a vendor name is allowed to be'
   );
-  // The commits block renders NO panel label (owner directive, 2026-09-04,
+  // The commits block renders NO panel label (2026-09-04,
   // issue 294): the calendar opens on a token series, so the host's name over
   // it would be false, and the segments name every source. The envelope still
   // carries the owner-chosen title — the API serves it and the rendering lane
@@ -943,13 +934,12 @@ test('the panel heading is data the origin serves, not a string in either tree',
   assert.equal(contributionCalendarProps([null, null]).title, undefined);
   /* The boss panel's heading is the same arrangement: the envelope's own
      title is the panel head over the strip, and the strip's lead prints no
-     copy of it (owner directive, 2026-09-04, issue 292 — the lead's name and
+     copy of it (2026-09-04, issue 292 — the lead's name and
      totals line were cut as noise). The component is swept for the word and
      the config is what carries it. */
   assert.equal(fetchConfig.titles?.['boss-log'], 'Old School RuneScape');
-  /* …and the strip no longer prints it (owner direction, 2026-10-16: "The
-     oldschool runescape boss log IS a tracker and should be part of that
-     section"). The title is still served and still the adapter's; the strip
+  /* …and the strip no longer prints it (2026-10-16). The title is still served and
+   still the adapter's; the strip
      is named by its own label instead of a heading over it. */
   assert.match(ticker, /<PanelShell \{status\} \{generatedAt\}>/);
   assert.doesNotMatch(ticker, /<PanelShell \{title\}/, 'the strip grew its heading back');
@@ -1022,8 +1012,8 @@ test('every mounted panel stays current instead of painting once', () => {
     assert.match(source, /panelBlock\(/, `${name} no longer binds through the panel host`);
   }
   /* Two blocks read SEVERAL panels each and ride the same host to do it
-     (owner directive, 2026-09-03, issue 287; the sheet's paired section, owner
-     design decision 2026-09-11, issue 318): panelsBlock is one subscription
+     (2026-09-03, issue 287; the sheet's paired section, 2026-09-11, issue 318):
+     panelsBlock is one subscription
      per id through the identical watchPanel, never a second retrieval path. */
   for (const [name, source] of Object.entries({
     projectsBinding: bindingSourceCache.projects,
@@ -1035,9 +1025,9 @@ test('every mounted panel stays current instead of painting once', () => {
 });
 
 test('the calendar is drawn once, inside the chronicle, and an unmeasured day is never a quiet one', () => {
-  /* ONE calendar on the page (owner directive, 2026-09-03, issue 287 — one
+  /* ONE calendar on the page (2026-09-03, issue 287 — one
      grid instance the reader cycled), carried to the Chronicle, which draws
-     the year's cells under its lines (owner direction, 2026-10-16) and
+     the year's cells under its lines (2026-10-16) and
      repaints them by layer rather than mounting one per set. The retired
      grid's own internals (its scroller, its listbox, its per-cell detail)
      retired with it. */
@@ -1053,8 +1043,7 @@ test('the calendar is drawn once, inside the chronicle, and an unmeasured day is
   // is marked as such in the DOM, so it can never be read as a quiet day.
   assert.match(chronicle, /data-measured=\{cell\.measured \? 'true' : 'false'\}/);
   assert.match(gridSource, /export function measuredCell\(/);
-  // The busiest day is simply the deepest green (owner, 2026-10-20: "we
-  // don't need to highlight the highest day like that"): its value is the
+  // The busiest day is simply the deepest green (2026-10-20): its value is the
   // peak, whose level is the top one at any peak, so it is inked darkest
   // without a rule of its own, and it wears no ring. It is still marked in
   // the DOM, so the browser lanes can find it and prove it is the deepest.
@@ -1067,11 +1056,9 @@ test('the calendar is drawn once, inside the chronicle, and an unmeasured day is
   // And no cell carries the browser tooltip (issue 219): it has no touch
   // trigger in any engine, so on a phone it said nothing at all.
   assert.doesNotMatch(chronicle, /\stitle=/, 'a calendar cell carries the browser tooltip again');
-  /* The line IS the calendar read as a line (owner, 2026-10-16): it plots the
-     picked layer — "it makes no sense that the graph doesn't change to show
-     contributions when I pick contributions" — and its x is the calendar's own
-     week scale over the weeks the calendar shows — "make the graph represent
-     the entire heatmap not just a subsection" — so a day stands over its own
+  /* The line IS the calendar read as a line (2026-10-16): it plots the
+     picked layer and its x is the calendar's own
+     week scale over the weeks the calendar shows so a day stands over its own
      week's column. The browser lanes measure the two boxes agreeing. */
   assert.match(chronicle, /paths\(layer\.series\)/, 'the line plots something other than the picked layer');
   /* No size container inside the diagram: one on each account sent Blink's
@@ -1086,10 +1073,10 @@ test('the calendar is drawn once, inside the chronicle, and an unmeasured day is
   );
 });
 
-/* THE FIGURES OPEN THE ROLL (owner, 2026-10-20, picking "The Rotulus"):
+/* THE FIGURES OPEN THE ROLL (2026-10-20, picking "The Rotulus"):
  * its incipit, first in the roll's top, beside the writing on a desk and over
  * it on a phone. Beside the graph the figures once left the calendar a third
- * of the room (owner, 2026-10-19: "large awkward gap in between here"), so
+ * of the room (2026-10-19), so
  * the incipit's column is held narrow — at most 13rem, the writing taking
  * every other track — and nothing sizes itself as a flex item. */
 test('the chronicle opens its roll with the figures, beside the writing on a desk and over it on a phone (owner 2026-10-20)', () => {
@@ -1123,10 +1110,8 @@ test('the chronicle opens its roll with the figures, beside the writing on a des
   }
 });
 
-/* ONE WINDOW FOR EVERY SERIES, AND NO WAY TO RE-ASK IT (owner directive,
- * 2026-08-28, reversing the 0.1.52 decision after seeing it live: "remove this
- * entire menu. it doesnt look good and it doesn't provide any value" — carried
- * into the ledger unchanged on 2026-09-03).
+/* ONE WINDOW FOR EVERY SERIES, AND NO WAY TO RE-ASK IT (removed on 2026-08-28,
+ * carried into the ledger on 2026-09-03).
  *
  * The tests this replaces pinned a per-source view lens and a per-source
  * trailing range, then their absence inside the token panel. The panel is a
@@ -1140,7 +1125,7 @@ test('the chronicle opens its roll with the figures, beside the writing on a des
  * radiogroup — the same grammar the Ongoing Work stream's filters use (and the
  * gallery's set switch used until the mosaic, 2026-11-02, issue 399), so the
  * page has one way of saying "pick which of these to show". The Chronicle's
- * layer switch (owner direction, 2026-10-16) keeps that grammar.
+ * layer switch (2026-10-16) keeps that grammar.
  *
  * The lens ENGINE is untouched and still proven, executed rather than
  * pattern-matched, in tests/grid.test.mjs and tests/periods.test.mjs. */
@@ -1161,8 +1146,8 @@ test('every calendar shares one window, and no display control survives', () => 
     'a set builds its columns without the shared anchor'
   );
   /* The control is pressed buttons, not a radio group — carried from the
-     retired segmented control to the Chronicle's layer switch (owner
-     direction, 2026-10-16), which picks what the line plots and the calendar
+     retired segmented control to the Chronicle's layer switch (2026-10-16), which picks
+     what the line plots and the calendar
      paints, in the same grammar the stream's filters speak. */
   assert.match(
     chronicle,
@@ -1171,7 +1156,7 @@ test('every calendar shares one window, and no display control survives', () => 
 
   /* THE ABSENCES, one per retired mechanism, swept over every component that
      could grow one back. Any one of them returning alone is a display control
-     growing back through a component the owner asked to have none. */
+     growing back through a component with no controls. */
   for (const [pattern, complaint] of [
     [/UsageFilterMenu/, 'the display menu is back'],
     [/usage-controls/, 'the controls row is back'],
@@ -1187,8 +1172,7 @@ test('every calendar shares one window, and no display control survives', () => 
     [/seriesViews|seriesRanges|defaultSeriesRange/, 'a display vocabulary is offered to the reader again'],
     [/viewColumns/, 'the view aggregation is applied to a graph nobody can re-read'],
     [/role="radiogroup"/, 'a radio group is back inside a panel'],
-    // The owner, 2026-10-16: "make the graph represent the entire heatmap not
-    // just a subsection" — the line covers the calendar's weeks, so a span
+    // Since 2026-10-16 the line covers the calendar's weeks, so a span
     // row and the outline that marked the span have nothing left to choose.
     [/chronicle-ranges|rangeKey|chronicleRangeSpecs/, 'the span row is back over a graph that is the whole calendar'],
     [/chronicle-window/, 'the span outline is back on the calendar'],
@@ -1205,7 +1189,7 @@ test('every calendar shares one window, and no display control survives', () => 
   );
 });
 
-/* A SOURCE WITH NO SERIES IS OFFERED NO SEGMENT (owner ruling 2026-08-24,
+/* A SOURCE WITH NO SERIES IS OFFERED NO SEGMENT (2026-08-24,
  * carried into the ledger on 2026-09-03, issue 287).
  *
  * The ruling drew a line the redesign does not move: a reserve is for a
@@ -1293,8 +1277,8 @@ test('boss identity helpers bridge data names to asset slugs', () => {
   assert.equal(bossInitials('The Whisperer'), 'TW');
   assert.equal(bossInitials('Chambers of Xeric'), 'CX');
   assert.equal(bossInitials(''), '?');
-  /* There is ONE slug rule and ONE icon directory now (owner directive,
-     2026-09-03, issue 287: the skills grid is cut, so the skill icons and the
+  /* There is ONE slug rule and ONE icon directory now (2026-09-03, issue 287: the skills
+ * grid is cut, so the skill icons and the
      second slug helper went with the surface that justified them). The rule
      the pair existed to protect — an icon file is named by exactly the data
      name it serves — is unchanged and is what the directory pin above
@@ -1337,7 +1321,7 @@ test('a tile label carries the whole row, including its nulls', () => {
 });
 
 // The panel used to open with a subtitle naming the account. The RSN is
-// personal information and the owner does not want it displayed (issue 127),
+// personal information and it stays hidden (issue 127),
 // so it is gone from the rendering entirely — from the visible line AND from
 // the accessible names, which are a display like any other. The payload still
 // carries the account, because what the origin serves is a data question and
@@ -1356,7 +1340,7 @@ test('the boss panel displays no account name anywhere', () => {
      cost a screen reader the ability to say what the strip is. The name is
      adapter data, and the strip IS a focus stop now, deliberately: under
      reduced motion it is a scroller, and a scrollable box is keyboard-
-     reachable only when it is focusable (owner directive, 2026-09-03, issue
+     reachable only when it is focusable (2026-09-03, issue
      287 — the inverse of the ruling that removed the grid's tabindex, for the
      inverse reason: the grid had stopped scrolling, this scrolls). */
   /* The strip's accessible name is the COMPOSED label the adapter built, and

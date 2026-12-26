@@ -462,7 +462,7 @@ test('the document states how many panels have not answered yet', async () => {
   }
 });
 
-/* ONE LOOP PER PANEL PER HOST (owner directive, 2026-09-03, issue 287): the
+/* ONE LOOP PER PANEL PER HOST (2026-09-03, issue 287): the
  * commits cycler and the token board both read token-usage, and the origin
  * should hear from this page once per tick for that panel, not once per
  * block. The second reader joins the first reader's loop, hears the last

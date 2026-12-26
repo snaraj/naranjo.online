@@ -27,11 +27,11 @@
 // express. Freezing it would move that decision into code, which is the
 // opposite of what the fail-closed doctrine asks for.
 //
-// WHAT THE OWNER CHANGED ON 2026-08-27, AND WHAT THIS FILE PINS NOW. The third
+// WHAT CHANGED ON 2026-08-27, AND WHAT THIS FILE PINS NOW. The third
 // precondition — an egress allowance for the fetch.json hosts — was the one
 // this repository withheld: the chart's NetworkPolicy denied every outbound
-// connection, so the shipped default was off and this file pinned it off. The
-// owner directed live panel fetches, so the chart now ships the switch ON
+// connection, so the shipped default was off and this file pinned it off. Live panels
+// require outbound fetches, so the chart now ships the switch ON
 // together with an exact two-rule allowance. That retires the old assertion
 // ("off is what you get by default, by omission, and by mistake") and replaces
 // it with the assertions the new arrangement needs, which are strictly more
@@ -239,7 +239,7 @@ const egressAllowance = `  egress:
 `
 
 // TestRefreshShipsOnTogetherWithItsEgressAllowance is the fail-closed half,
-// restated for the arrangement the owner directed on 2026-08-27. The switch
+// restated for the configuration introduced on 2026-08-27. The switch
 // and the allowance are two halves of ONE decision, so each is asserted
 // against the other: flipping either alone fails here, which is what stops a
 // values edit from producing a deployment that fetches nothing, or a template

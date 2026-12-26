@@ -1,4 +1,4 @@
-/* The Hairline icon family (owner design decision, 2026-09-11, issue 313).
+/* The Hairline icon family (2026-09-11, issue 313).
  *
  * The family is ONE contract in ONE place — lib/icons.ts holds every drawing,
  * lib/components/Icon.svelte is the only file on the site that writes an <svg>
@@ -95,12 +95,11 @@ const literalNames = callSites
  * is the inventory. */
 const dataDrivenNames = {
   /* The four section marks, beside the labels they stand for. The `commit`
-     mark left this list with the section it named (owner design decision,
-     2026-09-11, issue 318), lived on in the commit column's ruled head, and
-     left the page with that head (owner, 2026-10-19: "remove this heading …
-     remove the icons there as well"), so the family no longer carries it. */
+     mark left this list with the section it named (2026-09-11, issue 318), lived on
+     in the commit column's ruled head, and
+     left the page with that head (2026-10-19), so the family no longer carries it. */
   '../src/page.ts': ['work', 'folder', 'chip', 'photo'],
-  /* The stream's three filters (owner, 2026-11-02, issue #399), chosen by the
+  /* The stream's three filters (2026-11-02, issue #399), chosen by the
      adapter. The repositories' figure glyphs that drew the star and the clock
      left with the repository column; `pull` and `tag` stayed, as the filters'
      marks and as an entry's kind and release (below). */
@@ -108,7 +107,7 @@ const dataDrivenNames = {
   /* An entry's kind mark: a commit, or a day of private work. */
   '../src/lib/components/Stream.svelte': ['pull', 'folder'],
   /* The records card's mark, decided by the adapter. The board's own title
-     mark left with the title (owner directive, 2026-09-12, issue 323); `chip`
+     mark left with the title (2026-09-12, issue 323); `chip`
      itself did not leave the page — the Trackers section head draws it, one
      line above, which is where the page names the thing this board counts. */
   '../src/lib/token-usage.ts': ['sessions'],
@@ -308,7 +307,7 @@ test('an unknown name draws nothing rather than something', () => {
 
 /* ===========================================================================
  * The text-to-marks map: every word a mark replaced still reaches a reader
- * who cannot see the mark (owner ruling, issue 313).
+ * who cannot see the mark (issue 313).
  * ======================================================================== */
 
 /* Where an opening tag ends, read character by character rather than by a
@@ -393,7 +392,7 @@ const speech = (inner) => {
 };
 
 test('no control is a drawing with nothing to say', () => {
-  /* WHAT COUNTS AS A DRAWING WIDENED (owner ruling, 2026-09-12, issue 325).
+  /* WHAT COUNTS AS A DRAWING WIDENED (2026-09-12, issue 325).
      This walk used to look only at controls holding an `<Icon>`, which was the
      only wordless content any control had — and then the home link stopped
      being the "SN." wordmark and became a dragon, a <JMark>
@@ -424,7 +423,7 @@ test('no control is a drawing with nothing to say', () => {
 });
 
 test('a link that is already words grows no trailing mark', () => {
-  /* The owner's round-6 ruling: no trailing "open/external" glyph where the
+  /* Round 6: no trailing "open/external" glyph where the
      text is already a link. It is pinned two ways, because one of them alone
      would be satisfiable by accident.
 
@@ -441,8 +440,7 @@ test('a link that is already words grows no trailing mark', () => {
   /* Second — and this is the half that survives someone adding the glyph back
      for a legitimate surface — no anchor anywhere puts a mark AFTER its words.
      A mark that LEADS a link is the nav's arrangement and is fine: it replaces
-     the words rather than decorating them. A mark that trails them is the
-     ornament the owner cut. */
+     the words rather than decorating them. A mark that trails them is the retired ornament. */
   for (const [file, source] of Object.entries(componentSources)) {
     for (const control of controls(source)) {
       if (control.tag !== 'a' || !control.inner.includes('<Icon')) continue;
@@ -484,9 +482,9 @@ test('the words the marks replaced are still on the page or in its accessibility
      still reach it, and this is the walk that proves it for every surface the
      map names. */
 
-  // The owner removed the footer credits in issue 345, and then the footer
-  // itself — its build version and its reading mode with it (owner,
-  // 2026-10-19). The credits stay gone from the page shell, footer or not.
+  // The footer credits were removed in issue 345, and then the footer
+  // itself — its build version and its reading mode with it (2026-10-19). The credits
+  // stay gone from the page shell, footer or not.
   assert.doesNotMatch(
     markup(componentSources['App.svelte']),
     /\bMIT\b|snaraj|github\.com|footer-meta/,
@@ -494,9 +492,9 @@ test('the words the marks replaced are still on the page or in its accessibility
   );
 
   /* THE SECTION'S WORD IS PRINTED ON ITS HEAD. It was printed twice — by the
-     nav link (owner ruling, 2026-09-12, issue 325: words, not icons) and by
+     nav link (2026-09-12, issue 325: words, not icons) and by
      the heading the link pointed at; the nav is gone with the chrome row
-     (owner direction, 2026-10-16), and the heading is the one that carries it,
+     (2026-10-16), and the heading is the one that carries it,
      in the channel every reader shares. */
   const head = componentSources['lib/components/PageSection.svelte'];
   assert.match(head, /<h2 class="section-title" id=\{`\$\{section\.id\}-title`\}>\{section\.label\}<\/h2>/);
@@ -505,7 +503,7 @@ test('the words the marks replaced are still on the page or in its accessibility
      user navigates a page by. */
   assert.match(head, /<span class="section-number" aria-hidden="true"\s*><Icon name=\{section\.mark\}/);
 
-  /* The gallery's set switch left with the mosaic (owner, 2026-11-02, issue
+  /* The gallery's set switch left with the mosaic (2026-11-02, issue
      #399: drawings and films in one grid), and its words with it. A tile is a
      picture with no word on it, so its own name says what it holds and what
      pressing it does; a film's play mark is decoration beside that name. */
@@ -532,8 +530,7 @@ test('the words the marks replaced are still on the page or in its accessibility
   assert.doesNotMatch(log, /class="ledger-mark"[^>]*alt="[^"]*"/, 'the mark tile carries a literal alt instead of the row\u2019s name');
   assert.match(log, /aria-label=\{`\$\{open \? collapseLabel : expandLabel\} \$\{row\.name\}`\}/);
 
-  /* The strip has no lead (owner, 2026-10-19, of the lead's figure and its
-     blade: "remove this"), so no mark stands in for its name: the collection
+  /* The strip has no lead (2026-10-19), so no mark stands in for its name: the collection
      is named by the panel head above it and by the strip's own label, and the
      strip draws no picture or glyph of its own. */
   const ticker = componentSources['lib/components/Ticker.svelte'];

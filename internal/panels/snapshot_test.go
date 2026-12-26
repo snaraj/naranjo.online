@@ -267,8 +267,8 @@ func TestSnapshotDataSurvivesCanonicalization(t *testing.T) {
 	}
 }
 
-// TestEveryShippedUsageSourceShowsTheSameAccounting is the owner's parity
-// directive (2026-10-16: capture the second tool's usage "in parity with" the
+// TestEveryShippedUsageSourceShowsTheSameAccounting is the parity requirement
+// (2026-10-16: capture the second tool's usage "in parity with" the
 // first's) made a pin. The origin can never ADD a tile or a per-model section
 // by push — overlayCapturedStats and overlayDerivedStats refresh only tiles
 // the snapshot ships, and admitModelStats discards a split for a source whose
