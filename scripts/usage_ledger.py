@@ -762,6 +762,10 @@ def write_lines(path, lines):
 
 
 def resolve(ledger_dir, stream):
+    return resolve_rows(read_stream(ledger_dir, stream))
+
+
+def resolve_rows(rows):
     """The current figure per identity, with the reading that won.
 
     THE RULE, in one place, for every consumer: a verified reading wins
@@ -774,7 +778,7 @@ def resolve(ledger_dir, stream):
     the newest reading is simply the current one.
     """
     current = {}
-    for row in read_stream(ledger_dir, stream):
+    for row in rows:
         name = identity(row)
         standing = current.get(name)
         if standing is None:
@@ -1483,7 +1487,7 @@ def table_row(row, columns):
 
 
 def export_ledger(ledger_dir, out_dir):
-    """Rebuild every derived view from the lines, atomically.
+    """Build each stream's history, current table and CSV from the same rows.
 
     Rebuilt from scratch rather than updated: the lines are the record, so a
     derived view that drifted from them is repaired by deleting it. The
@@ -1508,7 +1512,7 @@ def export_ledger(ledger_dir, out_dir):
             rows = read_stream(ledger_dir, stream)
             create_table(connection, stream, columns)
             insert_rows(connection, stream, columns, rows)
-            current = sorted(resolve(ledger_dir, stream).items())
+            current = sorted(resolve_rows(rows).items())
             create_table(connection, "%s_current" % stream, columns)
             insert_rows(connection, "%s_current" % stream, columns, [row for _, row in current])
             written[stream] = write_csv(

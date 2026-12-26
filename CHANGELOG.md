@@ -7,6 +7,14 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.106] - 2026-12-25
+
+### Fixed
+
+- The nightly ledger export reads each stream once. A reading appended
+  after that read now appears in the next export, so every current value
+  in SQLite and CSV has a matching history row in the same export (#430).
+
 ## [0.1.105] - 2026-12-25
 
 ### Security
