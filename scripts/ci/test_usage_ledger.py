@@ -1114,6 +1114,33 @@ class ExportTest(LedgerTestCase):
                    for (day, _, _, key), entry in current.items()),
         )
 
+    def test_a_mid_export_append_waits_for_the_next_export_in_all_views(self):
+        out = self.ledger / "exports"
+        read = ledger.read_stream
+        reads = []
+
+        def append_after_read(directory, stream, years=None):
+            rows = read(directory, stream, years)
+            if stream == "usage" and stream not in reads:
+                self.append(row(value=123))
+            reads.append(stream)
+            return rows
+
+        self.addCleanup(setattr, ledger, "read_stream", read)
+        ledger.read_stream = append_after_read
+        for expected in ([10, 40], [10, 40, 123]):
+            ledger.export_ledger(self.ledger, out)
+            ledger.read_stream = read
+            with contextlib.closing(sqlite3.connect(out / "ledger.sqlite")) as db:
+                history = db.execute("SELECT value FROM usage WHERE day=?", (YESTERDAY,))
+                current = db.execute("SELECT value FROM usage_current WHERE day=?", (YESTERDAY,))
+                self.assertEqual(sorted(value for value, in history), expected)
+                self.assertEqual(current.fetchall(), [(max(expected),)])
+            with (out / "usage.csv").open(encoding="utf-8", newline="") as handle:
+                values = [int(r["value"]) for r in csv.DictReader(handle) if r["day"] == YESTERDAY]
+            self.assertEqual(values, [max(expected)])
+        self.assertCountEqual(reads, ledger.STREAM_KINDS)
+
     def test_every_stream_gets_a_table_and_a_file(self):
         out = self.ledger / "exports"
         ledger.export_ledger(self.ledger, out)
