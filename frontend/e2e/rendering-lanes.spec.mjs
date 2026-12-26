@@ -3048,14 +3048,9 @@ test('a finger taps a day and the answer stays, without taking the page its scro
   await diagramAtRest(page);
   const box = await chart.boundingBox();
   const last = Number(await chart.getAttribute('aria-valuemax'));
-  /* A TOUCH POINTER IS DESTROYED THE INSTANT IT LIFTS, so an answer cleared on
-     leave would be readable for exactly as long as the finger covered it. The
-     tap lands on the newest day's end of the graph, whichever day that names:
-     the graph's last half pixel, because a day on a phone is about a pixel
-     and a third wide (the line spans the calendar's weeks day by day), so
-     two pixels in names the day before whenever the newest day ends its
-     week — measured on a Saturday, 2026-10-17 UTC. */
-  await page.touchscreen.tap(box.x + box.width - 0.5, box.y + box.height / 2);
+  /* A fractional tap can land on Friday when the chart ends on Saturday.
+     Aim at the last integer x inside the chart. */
+  await page.touchscreen.tap(Math.ceil(box.x + box.width) - 1, box.y + box.height / 2);
   await expect(chart, 'a tap on the graph read no day').toHaveAttribute('data-scrubbing', 'true');
   await expect(chart).toHaveAttribute('aria-valuenow', String(last));
   await expect(figure).toHaveText(String(stagedWeek.at(-1)));
