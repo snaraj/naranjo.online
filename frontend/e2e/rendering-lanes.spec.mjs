@@ -12304,9 +12304,14 @@ test('every device downloads one night wall, and a phone’s is the full one’s
   const first = await drawn();
   const screens = await page.evaluate(() => [window.screen.width, window.screen.height]);
   expect(first, `a ${screens.join('x')} screen draws the wrong wall`).toBe(Math.min(...screens) <= 480 ? 'phone' : 'full');
-  await page.setViewportSize({ width: height, height: width });
-  await page.waitForTimeout(300);
-  expect(await drawn(), 'turning the device swapped its wall').toBe(first);
+  /* The runner's resize restates the SCREEN as the new window. For a narrow
+     window on a wide screen (the firefox-phone lane) that would turn a desktop
+     into a phone, which no resize does, so that one lane is not turned. */
+  if (Math.min(width, height) > 480 || Math.min(...screens) <= 480) {
+    await page.setViewportSize({ width: height, height: width });
+    await page.waitForTimeout(300);
+    expect(await drawn(), 'turning the device swapped its wall').toBe(first);
+  }
   expect([...fetched], 'the device downloaded two walls, or none').toEqual([first]);
 
   const apart = await page.evaluate(async () => {
