@@ -1,4 +1,4 @@
-/* The vocabulary of the page's block architecture (owner directive, issue
+/* The vocabulary of the page's block architecture (issue
  * 165): what a section and a block ARE, and the props each block component
  * renders. Three strictly separated layers meet here, and this module is the
  * contract between them:
@@ -67,12 +67,12 @@ export type BlockBinding =
       readonly adapt: (envelope: PanelEnvelope | null) => BlockProps | null;
     }
   | {
-      /* panels — one block reading SEVERAL live panels (owner directive,
-         2026-09-03, issue 287). The commits section cycles one calendar
+      /* panels — one block reading SEVERAL live panels (2026-09-03, issue 287). The commits
+ * section cycles one calendar
          between the version-control contributions and each token source's
          daily series, which is one picture built from two envelopes; a block
-         that could only bind one panel would have forced either a second
-         section the owner did not ask for or a component that fetched for
+         that could only bind one panel would have forced either an extra section or a
+         component that fetched for
          itself. The envelopes arrive in the order panelIds names them, each
          null until its own first delivery, so an adapter always receives a
          complete array and decides for itself what a partial set renders as —
@@ -117,7 +117,7 @@ export interface PageBlock extends BlockPresentation {
 export interface PageSection {
   readonly id: string;
   readonly label: string;
-  /* The section's own mark (owner design decision, 2026-09-11, issue 313).
+  /* The section's own mark (2026-09-11, issue 313).
    * The nav prints it in place of the section's words and the section head
    * prints it beside them, so it is stated ONCE here with the label it
    * stands for rather than in two components that would drift. Required,
@@ -224,7 +224,7 @@ export function sectionOrdinal(position: number): string {
  * the reader's vocabulary — a figure, a caption, a detail — never a domain's.
  * ======================================================================== */
 
-/* --- The ledger shapes (owner directive, 2026-09-03, issue 287) ---------
+/* --- The ledger shapes (2026-09-03, issue 287) ---------
  *
  * The redesign made the page a ruled sheet: rows that open, a table, a
  * cycling calendar over a commit log, a board of squares, a scrolling strip.
@@ -252,16 +252,16 @@ export type ActivityLink = {
  * The entry's outbound link therefore rides INSIDE the drawer (`link`), where
  * it is a link in its own right rather than a control nested in a control,
  * which is invalid and unreachable by a keyboard alike. Its TEXT is where it
- * goes, never who it is (owner ruling, 2026-09-12, issue 326): the row already
+ * goes, never who it is (2026-09-12, issue 326): the row already
  * prints the organisation's name in the heading, and that link printing it
- * again was the third mention the owner counted. The information layer decides
+ * again was the third mention. The information layer decides
  * what a link says; this contract only says a row may carry one. */
 export type LedgerRow = {
   readonly key: string;
   /* The years, already written the way the source writes them. */
   readonly span: string;
   /* The short name the row leads with, and the URL of the square mark that
-   * leads the name (owner ruling, 2026-09-12, issue 326). A resolved URL
+   * leads the name (2026-09-12, issue 326). A resolved URL
    * rather than a file name: the binding layer owns the bundler's file map, so
    * this component draws a picture it is handed and knows no path of its own.
    * The tile's accessible name is the short name beside it (issue 326), and
@@ -288,7 +288,7 @@ export type LedgerLogProps = {
   readonly collapseLabel: string;
 };
 
-/* --- The stream (owner, 2026-11-02, issue #399) -------------------------
+/* --- The stream (2026-11-02, issue #399) -------------------------
  *
  * Ongoing Work stopped being two columns — the repositories beside the commits
  * — and became ONE dated column of entries, newest first, a page of them at a
@@ -372,16 +372,14 @@ export type CalendarSet = {
   readonly format: (value: number) => string;
 };
 
-/* No `title`: the block renders no panel label (owner directive, 2026-09-04,
+/* No `title`: the block renders no panel label (2026-09-04,
  * issue 294). The envelope's title names one source — the version-control
  * host — and the calendar now opens on a token series, so a label over it
  * would be false; the segments underneath name every source themselves.
  *
- * The LOG that used to ride under these sets left with the owner's 2026-09-11
- * directive (issue 318): the rows are Ongoing Work's stream now (issue #399),
- * and the calendar is a tracker among the trackers. What
- * moved is which block renders them — the sets and the rows are built by the
- * same two functions in lib/commits.ts they always were. */
+ * The log moved out of this block on 2026-09-11 (issue 318). Ongoing Work
+ * renders the rows in its stream (issue #399), while Trackers shows the
+ * calendar. The same two functions in lib/commits.ts build the sets and rows. */
 export type ContributionCalendarProps = {
   readonly status: PanelStatus;
   readonly generatedAt?: string;
@@ -443,8 +441,8 @@ export type LedgerMeter = {
  * a day nobody measured.
  *
  * THE THREE DAY ARRAYS ARE PARALLEL TO `totals`, one entry per day, and they
- * exist because the scrubber prints a day rather than drawing one (owner
- * directive, 2026-09-11, issue 316): the component is handed the words and
+ * exist because the scrubber prints a day rather than drawing one (2026-09-11, issue
+ * 316): the component is handed the words and
  * formats nothing, exactly as it computes nothing. A day nobody measured
  * carries the page's own unknown mark in both figure columns and its DATE in
  * the label, because the absence is still a fact about a real day. */
@@ -466,17 +464,16 @@ export type LedgerSpark = {
  * renders its own note rather than a zero.
  *
  * There is ONE FACE, NOTHING TO PRESS, and ONE PAINT. The press went at issue
- * 316 ("these shouldn't change colour when I click on them"); the alternating
- * ink it used to toggle went at issue 323, on the owner's reading of the live
- * board — "there is no reason for Codex to be black while the rest are not,
- * everything should follow the same pattern". So no card carries a state, a
+ * 316; the alternating
+ * ink it used to toggle went at issue 323, making the paint consistent across all
+ * sources. So no card carries a state, a
  * flag or an attribute that would let it be painted differently from the five
  * beside it. */
 export type LedgerCard = {
   readonly key: string;
   readonly label: string;
-  /* The mark that leads the label, when the canvas gave the card one (owner
-     design decision, 2026-09-11, issue 313: "Sessions — mark leads the
+  /* The mark that leads the label, when the canvas gave the card one (2026-09-11, issue
+ * 313: "Sessions — mark leads the
      label"). Decided by the adapter as data, like everything else on the
      card; the component draws what it is handed and names nothing. */
   readonly mark?: IconName;
@@ -507,7 +504,7 @@ export type LedgerCard = {
   readonly ariaLabel: string;
 };
 
-/* NO TITLE AND NO MARK (owner directive, 2026-09-12, issue 323). The board's
+/* NO TITLE AND NO MARK (2026-09-12, issue 323). The board's
  * head row named it "TOKEN USAGE" under a section head that already says so,
  * which is the same doubled label the Projects table lost at issue 292 — so
  * the board is handed status and provenance and nothing else to draw. */
@@ -518,10 +515,9 @@ export type LedgerBoardProps = {
   readonly emptyNote: string;
 };
 
-/* --- THE CHRONICLE (owner direction, 2026-10-16) ----------------------------
+/* --- THE CHRONICLE (2026-10-16) ----------------------------
  *
- * "Turn the info boxes and the heat map … mix those two things … into a very
- * nice looking diagram." One framed picture of the trackers on ONE timeline:
+ * The graph and calendar share a timeline. One framed picture of the trackers on ONE timeline:
  * the picked layer's daily line across the top, the year's calendar of the
  * same layer under it, every day of the line standing over its own cell's
  * week, and the figures beside them. A reader who points anywhere along it
@@ -553,12 +549,12 @@ export type ChronicleSeries = {
 };
 
 /* One layer of the diagram: what the line plots and the calendar paints when
- * it is picked (owner, 2026-10-16: picking contributions must show
+ * it is picked (2026-10-16: picking contributions must show
  * contributions). `tone` is the ink slot the line is drawn in — 'grid' for
  * the calendar's own green, or a source's slot ('0', '1', …) — a style slot,
  * never a name. `readings` is each day in words ("12 contributions"), parallel
  * to `days`, the page's dash where the day was not measured. `headlines` are
- * the figures its seal reads beside the graph (owner, 2026-10-21: the figures
+ * the figures its seal reads beside the graph (2026-10-21: the figures
  * follow the picked seal); every layer carries the same number of them. */
 export type ChronicleLayer = {
   readonly key: string;
@@ -702,7 +698,7 @@ export type MediaGalleryItem = {
    * shown. */
   readonly fullSrc: string;
   readonly alt: string;
-  /* Optional per-item metadata (owner directive 2026-08-25, issue 202).
+  /* Optional per-item metadata (2026-08-25, issue 202).
    * Every one of the three is independently optional, and ABSENT MEANS
    * NOTHING RENDERS: no empty row, no placeholder dash, no reserved band.
    * The component decides only WHERE each renders, never whether an item
@@ -737,7 +733,7 @@ export type MediaGalleryProps = {
   /* The intrinsic box every frame declares, so arrival moves nothing. */
   readonly width: number;
   readonly height: number;
-  /* How many tiles a page of the mosaic shows (owner, 2026-10-17: five; still
+  /* How many tiles a page of the mosaic shows (2026-10-17: five; still
    * five as a page since the mosaic, 2026-11-02, issue #399). */
   readonly pageSize?: number;
 };

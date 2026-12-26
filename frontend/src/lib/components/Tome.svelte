@@ -1,9 +1,5 @@
-<!-- THE CHAINED TOME (owner, 2026-10-20: T3, "the corbel", of the tome's five
-  settings, and of its leaves: "what I like the most here is the font … this
-  fixture looks great"; "use swords instead of bars"; "remove these side
-  injections"; "the Chain … needs to be more heavy, heafty, and connect to the
-  stand somehow or to the sides of the castle"; "do not have a button that says
-  turn the new leaf").
+<!-- THE CHAINED TOME (T3, 2026-10-20, with sword bars, a heavy chain attached to
+  the stand and no separate page button).
 
   The accounts are the leaves of one illuminated tome lying open on a lectern
   built out from the wall on a stepped stone corbel: every account's totals
@@ -540,8 +536,8 @@
           <span class="tome-folio" aria-hidden="true">{toRoman(index + 1)}</span>
         </section>
       {/each}
-      <!-- THE BOOK SAYS IT HAS MORE LEAVES (owner, 2026-11-02, issue 399:
-        "this is a book, so use that"): the edges of the leaves still to turn
+      <!-- THE BOOK SAYS IT HAS MORE LEAVES (2026-11-02, issue 399): the edges of the
+  leaves still to turn
         stand along the open leaf's outer edge, and those already turned along
         its other edge, a leaf to a line. Out of flow, so a turn that changes
         the count moves nothing else. -->
@@ -578,7 +574,7 @@
 
 <style>
   /* THE TOME, under the diagram, parted from it by a branch as the accounts
-     were (owner, 2026-10-19: "the plain lines should be tree branches"). The
+     were (2026-10-19). The
      book is at most 46rem wide and never so wide that the base it rests on,
      which overhangs it, leaves the trackers' box. */
   .tome {
@@ -742,8 +738,7 @@
   }
 
   /* THE TITLE, with its initial: a blackletter capital in lapis on a square
-     of madder dotted in vellum (owner, 2026-10-20: "this fixture looks
-     great"), and the rest of the name in small capitals. */
+     of madder dotted in vellum (2026-10-20), and the rest of the name in small capitals. */
   .tome-title {
     display: flex;
     align-items: flex-end;
@@ -912,8 +907,8 @@
     visibility: hidden;
   }
 
-  /* A model's share is a sword (owner, 2026-10-19: "we should have
-     swords"): the hilt and the point are always whole, and the blade between
+  /* A model's share is a sword (2026-10-19): the hilt and the point are always whole,
+   and the blade between
      them is the share — a model with every token draws a sword the length of
      its track, one with almost none a hilt and its point. The blade is its
      three rows of steel as bands drawn along it (--keep-sword-blade), so it

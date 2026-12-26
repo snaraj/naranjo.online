@@ -9,27 +9,25 @@
   import type { SkyPhase } from './lib/sky.ts';
   import { page } from './page.ts';
 
-  /* A REFRESH LOADS AT THE TOP (owner report, issue 171). A browser remembers a
+  /* A REFRESH LOADS AT THE TOP (issue 171). A browser remembers a
      scroll offset per history entry, independent of the URL, and restores it on
      a reload — so a reader who refreshed mid-page was put back mid-page rather
      than on the name. Turning that memory off once is what makes a refresh load
      the page as a first visit would. It lived in the section nav, beside the
-     fragment handling it was found with; the nav is gone (owner direction,
-     2026-10-16: "do away with it for now") and the behaviour is the page's, so
+     fragment handling it was found with; the nav is gone (2026-10-16) and the
+     behaviour is the page's, so
      it lives with the page. */
   if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
   }
 
-  /* THE NIGHT (owner, 2026-10-19: "always set it to night by default", then,
-     of the control that turned it to day, "do away with this all together but
-     keep the logic"). The page is the night on every visit. The day stays
+  /* THE NIGHT (2026-10-19). The page is the night on every visit. The day stays
      whole behind this one constant — the stylesheet's day palette keyed on
      data-sky, the day sky, the torches put out — so a control that brings it
      back writes a phase here and touches nothing else. The phase is written on
      the root as data-sky, which is what the stylesheet's night block keys on.
 
-     THE BROWSER'S TOOLBARS WEAR THE SHEET (owner directive, 2026-09-04, issue
+     THE BROWSER'S TOOLBARS WEAR THE SHEET (2026-09-04, issue
      294), so they are told the sheet's colour once the phase is written. The
      read follows the write in the same task, and reading a computed style
      applies the new rules first. */
@@ -90,35 +88,31 @@
   description exists for — and two copies, one static and one hydrated,
   would be the same fact written twice. -->
 
-<!-- No pull-to-refresh surface any more (owner ruling, 2026-09-04, issue
+<!-- No pull-to-refresh surface any more (2026-09-04, issue
   294). The page used to run its own pull gesture over a suppressed native
   overscroll (issue 219), and on a phone that read as rigid, with the
-  indicator bleeding in at the top; the platform's own bounce is the feel the
-  owner asked for, and the panels refresh themselves (issue 179), so the
+  indicator bleeding in at the top; the platform's own bounce is the intended behavior,
+  and the panels refresh themselves (issue 179), so the
   gesture, its indicator and its keyboard control are gone rather than
   re-tuned. -->
-<!-- The sky behind the page (owner direction, 2026-10-16; the night or the day
+<!-- The sky behind the page (2026-10-16; the night or the day
   since 2026-10-19). It is fixed and decorative, so it takes no room and cannot
   move anything above it. -->
 <NightSky {phase} />
 
-<!-- THE SHEET OPENS ON THE NAME (owner direction, 2026-10-16: "remove the stock
-  image from this only leave it with my name, also find a better way to work
-  the navigation bar away from the top of the screen and just do away with it
-  for now, put J elsewhere"). There is no chrome row above the sheet and no
+<!-- THE SHEET OPENS ON THE NAME (2026-10-16). There is no chrome row above the sheet and no
   picture band at either end of it: the name and the sections. No footer
-  either (owner, 2026-10-19): the version mark and the reading-mode control
+  either (2026-10-19): the version mark and the reading-mode control
   went, and the page is the night on every visit.
 
-  What the sections ARE lives in src/page.ts, the manifest (owner directive,
-  issue 165): this file renders that array and is otherwise inert. Adding a
+  What the sections ARE lives in src/page.ts, the manifest (issue 165): this file
+  renders that array and is otherwise inert. Adding a
   block or reordering the page happens there; this file changes when the page's
   CHROME changes, nothing else — and the masthead and J are exactly that. Every section keeps its id, so a shared .../#trackers still lands on
   its section with no nav on the page to have linked it. -->
 <main aria-labelledby="page-title">
   <div class="page-intro">
-    <!-- J IS THE DOT OF THE J (owner, 2026-10-20, picking "the dot of the j,
-      stacked" of six ways to set the name with J in a place of his own). The
+    <!-- J IS THE DOT OF THE J (2026-10-20). The
       name is its two words on two centred lines, and its j is drawn dotless
       so J can hover where the dot would be. The text is still exactly the
       name — the j is a j, and the dotless letter is only drawn over it
@@ -128,7 +122,7 @@
       name is still exactly the name. -->
     <h1 id="page-title"><span class="page-name-line">Samuel</span> <span class="page-name-line">Naran<span class="page-name-j">j</span>o<span class="page-j-seat"><span class="page-j"><JMark /></span></span></span></h1>
     <!-- The rule under the name is drawn rather than declared: a border would
-      simply be there, and the owner asked for it to arrive. Under reduced
+      simply be there, and it should animate into view. Under reduced
       motion it is already drawn on the first frame — the same rule, without
       the arrival — which is why the dash offset is animated by a class the
       motion query owns rather than by an attribute this file sets. -->
@@ -141,7 +135,7 @@
     <PageSection {section} ordinal={sectionOrdinal(position)} />
   {/each}
 
-  <!-- The reader's grip on the column (owner directive, 2026-08-24). It sits
+  <!-- The reader's grip on the column (2026-08-24). It sits
     INSIDE main because main is the column: the two handles are drawn against
     its edges, so the element that resizes is also the box they measure
     themselves against and no width arithmetic is copied anywhere. They are
@@ -150,14 +144,13 @@
     receives them at all. -->
   <ColumnHandles />
 
-  <!-- The torches on the frame's sides (owner, 2026-10-19), burning only at
+  <!-- The torches on the frame's sides (2026-10-19), burning only at
     night. Inside main for the same reason as the handles: main's border is the
     frame they stand on, so they are placed against the box they decorate.
     Scenery, out of flow, clipped to the sheet. -->
   <Torches lit={phase === 'night'} />
 </main>
-<!-- The privacy notice's one link (issue 355; owner, 2026-11-02: "as small
-  and non consequential as possible all the way at the bottom"). It sits under
+<!-- The privacy notice's one link (issue 355, 2026-11-02). It sits under
   the frame, on the sky, in the site's smallest type and its muted ink. -->
 <a class="page-privacy" href="/privacy.html">privacy</a>
 

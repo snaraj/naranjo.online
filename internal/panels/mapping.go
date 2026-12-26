@@ -653,7 +653,7 @@ func mapRepositoryListing(raw []byte, spec *codingProjectsFetchSpec, now time.Ti
 // mapRepositoryQuery maps the CREDENTIALED repository answer (issue #317) onto
 // the same rows through the same gate. It exists because the public listing
 // document carries neither the released version nor the all-time closed
-// pull-request tally the owner's columns ask for, and the alternative — one
+// pull-request tally the columns require, and the alternative — one
 // request per repository per refresh — is the fan-out this package refuses
 // everywhere else.
 //
@@ -716,8 +716,8 @@ func mapRepositoryQuery(raw []byte, spec *codingProjectsFetchSpec, now time.Time
 }
 
 // listingCandidate is one repository as either producer read it, before
-// admission. It exists so the two documents converge on ONE gate: the owner's
-// ruling about which repositories may appear, and every value check behind it,
+// admission. It exists so the two documents converge on ONE gate: the rule about
+// which repositories may appear, and every value check behind it,
 // is decided in one place rather than once per upstream grammar.
 //
 // The OWNER is the reading producer's claim about who the row belongs to. The
@@ -813,7 +813,7 @@ func admitRepositories(entries []listingCandidate, spec *codingProjectsFetchSpec
 // the result keeps the recency order it arrived in.
 //
 // Keeping the pins is what makes the owner's curation reachable rather than
-// nearly reachable (owner directive, 2026-09-11). The page lists the pinned
+// nearly reachable (2026-09-11). The page lists the pinned
 // repositories; a pin that fell off a recency cap because a handful of other
 // repositories happened to be pushed today would be a card that vanished for a
 // reason nobody could see. The cap itself is unchanged, and it is still a

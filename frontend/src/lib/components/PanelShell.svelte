@@ -9,19 +9,19 @@
   The ACTION left twice over. Every card used to carry its own refresh button
   beside the title, which implied that refreshing was a per-card decision when
   it is one gesture — that button moved to a single page-header control
-  instead. That control is gone too now (owner directive, issue 179): the site
+  instead. That control is gone too now (issue 179): the site
   is responsive on its own, and a data-retrieval failure logs an error
   (panels.ts' loadPanel) rather than waiting on a visitor to press something.
   No panel offers a manual refresh of any kind any more.
 
-  The BADGE — "stale, updated 8d ago" beside every heading — left at the
-  owner's direction (issue 127): three cards each announcing their own age is
+  The BADGE — "stale, updated 8d ago" beside every heading — left (issue 127): three
+  cards each announcing their own age is
   chrome competing with the data it describes.
 
   The LINE that replaced it — "data through Sep 11, 2026 · last capture 11h
   ago", the same reading worded as a sentence in the head's end column — left
-  on 2026-09-12 for the same reason the badge did, once the owner read it on
-  the live page. What leaves is the DRAWING, not the model behind it. Status
+  on 2026-09-12 for the same reason the badge did, on the live page. What leaves is the
+  DRAWING, not the model behind it. Status
   and provenance still arrive on every envelope and still ride this element as
   data attributes, and every panel still renders an explicit unavailable state
   in its own body when it has nothing true to show. The attributes are
@@ -39,7 +39,7 @@
     children
   }: {
     /* The panel's own name, or nothing. A block whose section head already
-       names it renders no second label (owner directive, 2026-09-04, issue
+       names it renders no second label (2026-09-04, issue
        292: three stacked headers over Projects read as noise), and the head
        row stays at the title's own height either way — see .panel-head. */
     title?: string;
@@ -79,8 +79,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    /* THE ROW IS THE RESERVE WHETHER OR NOT IT HAS A TITLE (owner directive,
-       2026-09-04, issue 292: the Projects table renders no label of its own).
+    /* THE ROW IS THE RESERVE WHETHER OR NOT IT HAS A TITLE (2026-09-04, issue 292: the
+ * Projects table renders no label of its own).
        Its minimum is one line of the title's own type: the row wears the
        title's face and size, and `1lh` is the line box that face draws at
        that size — exactly the box the h2 occupies when it is here — so a head

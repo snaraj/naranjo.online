@@ -177,8 +177,7 @@ export function entryOffset(offset: number, direction: -1 | 1, span: number): nu
   return offset + direction * span;
 }
 
-/* ONE VISIBLE UPDATE PER FRAME, and this is the whole of the owner's "swiping
- * is NOT very smooth on the phone" (2026-08-28).
+/* ONE VISIBLE UPDATE PER FRAME, for smooth mobile swipes (2026-08-28).
  *
  * A finger reports pointermove far more often than a display can draw one:
  * 120Hz on the phones this site is read on, and every engine coalesces its own
@@ -262,10 +261,9 @@ export function frameCoalescer<Value>(
 }
 
 /* ---------------------------------------------------------------------------
- * READING ALONG A SURFACE (owner directive, 2026-09-11, issue 316)
+ * READING ALONG A SURFACE (2026-09-11, issue 316)
  *
- * "As I run the mouse through this hovering or clicking, I expected to see
- * more information, like you can in Robinhood when looking at a stock price."
+ * Hovering and clicking both reveal details.
  * A scrub is not a drag — nothing moves, nothing is committed, and there is no
  * turn to earn — so it is its own binding rather than a mode of the one above.
  * What it DOES share is this module's whole reason for existing: the pointer

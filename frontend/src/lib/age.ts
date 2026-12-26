@@ -1,5 +1,5 @@
-/* How long ago an instant was, in the two renderings a counter needs (owner
- * directive, issue 268): the COMPACT form a stat cell draws beside its icon
+/* How long ago an instant was, in the two renderings a counter needs (issue 268): the
+ * COMPACT form a stat cell draws beside its icon
  * ("0m", "42m", "3h", "24d", "6mo", "3y") and the PHRASE a reader gets in the
  * detail ("updated 42 minutes ago"). One module, so the two can never say
  * different things about the same instant.
@@ -16,7 +16,7 @@
  * repeats every 60s renders "1m" seventeen seconds late forever, and every
  * card on the page would be late by a different amount.
  *
- * FRAMEWORK-FREE by design (owner directive): plain functions over a string
+ * FRAMEWORK-FREE by design: plain functions over a string
  * and a number, so the whole band table is executed by a node test against a
  * fixed clock rather than asserted around a moving one. `now` is injectable
  * for exactly that reason.

@@ -551,9 +551,9 @@ func (s *FetchSource) cool(role string, now time.Time, delay time.Duration) {
 // failure was the upstream saying the client is asking too often. The
 // cooldown is NARRATED at warn (issue 281, defect 3): it silences a role for
 // the full backoff ceiling, every wake inside it reports only a debug idle
-// line, and the morning the owner measured a two-day-stale card that silence
-// was exactly what made "why is this panel stale" unanswerable from a
-// cluster log. The role name is this package's own constant and the instant
+// line. When a panel went stale for two days, the cluster log lacked the
+// information needed to explain the delay. The role name is this package's
+// own constant and the instant
 // is arithmetic; no URL, credential, or upstream byte is logged.
 func (s *FetchSource) coolOnRateLimit(ctx context.Context, role string, now time.Time, err error) {
 	if !errors.Is(err, errUpstreamRateLimited) {
@@ -872,7 +872,7 @@ func windowInstant(now time.Time, days int) string {
 // document — and assembles the coding-projects payload from whatever the
 // account publishes right now, most recently pushed first (issue 281). A new
 // public repository therefore appears at the next tick with no code change
-// and no release, which is the owner's going-forward-correctness ruling; the
+// and no release, which is the forward-only rule; the
 // old per-repository whitelist could only ever show what its last edit knew.
 //
 // Failure semantics, coarser than the retired per-repository round because

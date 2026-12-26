@@ -87,7 +87,7 @@ export function formatUtilization(pct: number): string {
  * to ONE decimal place — 1284 renders "1,284", 12900 renders "12.9K",
  * 129000000 renders "129.0M". Counts are non-negative by admission below.
  *
- * The decimal place is KEPT rather than trimmed (owner directive, 2026-09-11:
+ * The decimal place is KEPT rather than trimmed (2026-09-11:
  * the approved board prints "129.0M"). The board reads its figures down a
  * column and across a row against each other, and a column that alternates
  * "129M" with "44.9B" is a column whose digits stop lining up — which is a
@@ -95,7 +95,7 @@ export function formatUtilization(pct: number): string {
  * to compare. The calendar keeps the trimmed spelling, because a tooltip is
  * read alone rather than against its neighbours.
  *
- * The arithmetic lives in lib/grid.ts (owner directive, 2026-08-25), and this
+ * The arithmetic lives in lib/grid.ts (2026-08-25), and this
  * is the panel's NAME for it rather than a second implementation. It had one
  * already: the heatmap under this panel's own summary line rendered its cells
  * with exact digits, so the same day's usage read "7.7B tokens over 15 days"
@@ -774,9 +774,7 @@ export interface CategoryShare {
   total: number;
   /* Its share of the window's grand total, in percent, or NULL when the
    * window recorded nothing at all — because a share of nothing is not zero
-   * percent, it is unknown, and the two are different claims (owner
-   * directive, 2026-08-28: "if its either 0 or unknown I rather it be
-   * Unknown").
+   * percent, it is unknown, and the two are different claims (2026-08-28).
    *
    * This used to be 0, and 0 was a lie with a bar drawn under it: an empty
    * model window rendered five rows all reading "0%", each carrying a
@@ -794,7 +792,7 @@ export interface CategoryShare {
  * vouch for", shared by every figure that can be absent so a reader learns one
  * mark rather than three. An em dash, which is the mark lib/projects.ts has
  * always drawn for the same claim — two hyphens read as a truncated figure
- * beside a column of real ones (owner directive, 2026-09-11). */
+ * beside a column of real ones (2026-09-11). */
 export const unknownFigure = '—';
 
 /* formatShare renders a proportion, or the unknown mark when there is none. */
@@ -973,7 +971,7 @@ export const knownSourceKeys: readonly string[] = sourceVocabulary.sources.map((
  * leads it, exactly as modelSlots does, because the two are the same list
  * read for two different questions.
  *
- * The vendor GROUP is no longer read anywhere (owner directive, 2026-09-11):
+ * The vendor GROUP is no longer read anywhere (2026-09-11):
  * a models card is headed by the SOURCE whose split it draws, so the group's
  * written name, its declared row count and the "which group is present" walk
  * that fed them all went with the blocks they headed. The groups are still
@@ -1019,7 +1017,7 @@ export const tokenUsageEmptyNote = 'No usage data available.';
 export const tokenUsageSourceEmptyNote = 'No usage recorded for this source yet.';
 
 /* ---------------------------------------------------------------------------
- * The six-card board (owner directive, 2026-09-11, issues 267 and 311)
+ * The six-card board (2026-09-11, issues 267 and 311)
  *
  * The five turnable squares became six cards on a three-by-two grid: the
  * lifetime total, one card per reported source, the session record, and one
@@ -1067,7 +1065,7 @@ export function windowTerm(period: string): string {
 }
 
 /* The board's own words. There is no turn vocabulary any more: the cards are
- * not controls (owner directive, 2026-09-11, issue 316), so the only copy the
+ * not controls (2026-09-11, issue 316), so the only copy the
  * board itself owns is what it says when it has nothing to say. */
 export const boardEmptyNote = tokenUsageEmptyNote;
 
@@ -1166,7 +1164,7 @@ function dailyLineLabel(subject: string, days: number): string {
   return `${subject} daily tokens, ${days} ${days === 1 ? 'day' : 'days'}`;
 }
 
-/* EVERY DAY OF A LINE, ALREADY WORDED (owner directive, 2026-09-11, issue
+/* EVERY DAY OF A LINE, ALREADY WORDED (2026-09-11, issue
  * 316). The scrubber prints a day; it does not draw one, and the component
  * that draws the line formats nothing — so the three readings a scrubbed day
  * needs are composed here, in the one file that knows how this page words a
@@ -1350,14 +1348,13 @@ function totalCard(sources: readonly TokenUsageSource[]): LedgerCard {
  * four accounting classes and the card that draws one with none are the same
  * function reading different data.
  *
- * EVERY CARD WEARS THE SAME PAINT (owner directive, 2026-09-12, issue 323:
- * "there is no reason for Codex to be black while the rest are not"). The
+ * EVERY CARD WEARS THE SAME PAINT (2026-09-12, issue 323). The
  * alternating ink was the board's rhythm and nothing else — it said nothing
  * about the source wearing it — so a reader was being told a difference that
  * did not exist. It leaves with no replacement, which is the point.
  *
  * ITS STREAK AND ITS LONGEST SESSION ARE NOT HERE either: those are records,
- * and the records card is where the owner put them (same directive), so a
+ * and the records card holds them, so a
  * source card carries its lifetime figure, its accounting and its windows. */
 function sourceCard(source: TokenUsageSource): LedgerCard {
   const name = sourceName(source.label);
@@ -1402,8 +1399,8 @@ function streakRecord(sources: readonly TokenUsageSource[]): TokenUsageStat | un
 /* Card four: the records card. Its figure is the session count of whichever
  * source keeps one.
  *
- * EVERY SOURCE'S STREAK AND LONGEST SESSION ARE HERE NOW (owner directive,
- * 2026-09-12, issue 323). They used to ride as a sub-line on each source's own
+ * EVERY SOURCE'S STREAK AND LONGEST SESSION ARE HERE NOW (2026-09-12, issue 323). They
+ * used to ride as a sub-line on each source's own
  * card, where they were two records printed under a lifetime total a reader is
  * comparing across cards; the owner moved them to the card the other records
  * are already on. One row per reported stat, per source in serve order, each
@@ -1493,8 +1490,7 @@ function classDetail(totals: TokenUsageClassTotals): string {
   return parts.join(' · ');
 }
 
-/* REAL MEMBERS ONLY, BY USAGE, LARGEST FIRST (owner directive, 2026-09-12,
- * issue 323: "sort the entries of the model lists by usage").
+/* REAL MEMBERS ONLY, BY USAGE, LARGEST FIRST (2026-09-12, issue 323).
  *
  * A card is a ranking once its rows are drawn as bars against the largest of
  * them, and a ranking laid out in a fixed vocabulary order made the reader do
@@ -1556,9 +1552,7 @@ function modelReadings(source: TokenUsageSource): ModelReading[] {
 }
 
 /* A CARD DRAWS AT MOST THE FIVE LARGEST, AND ITS BOX DECIDES WHETHER IT SHOWS
- * FOUR OR FIVE (owner ruling, 2026-10-13, issue #369): "just show the top 4-5
- * but make it responsive, that decision is more of a responsiveness/UX
- * decision. it should fit nicely in the box and change as needs change."
+ * FOUR OR FIVE (2026-10-13, issue #369).
  *
  * The vocabulary grew to nine named members on one source, and a card drawing
  * all nine set the height of its whole grid row. Every member stays recorded
@@ -1612,7 +1606,7 @@ function modelCard(source: TokenUsageSource): LedgerCard | undefined {
 }
 
 /* tokenCards composes the board: the total, every source, the session record,
- * then every source's split. Row one of the owner's board is the first three
+ * then every source's split. Row one of the board is the first three
  * and row two the next three, which is the grid's own doing rather than a
  * layout this adapter states. */
 export function tokenCards(sources: readonly TokenUsageSource[]): LedgerCard[] {

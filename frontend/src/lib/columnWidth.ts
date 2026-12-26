@@ -1,14 +1,12 @@
-// columnWidth.ts is the reader-controlled page width (owner directive,
-// 2026-08-24: "give me very sleek and seamless ability to drag the feed in or
-// out on its X axis"), extracted framework-free for the same reason
+// columnWidth.ts is the reader-controlled page width (2026-08-24), extracted
+// framework-free for the same reason
 // disclosure.ts was — so the dependency-free runner can EXECUTE every decision
 // the drag makes instead of pinning source text around it. The Svelte
 // component owns DOM concerns only: which element was grabbed, where the
 // pointer is, when to ask for a frame. Every number lands here.
 //
-// The other half of the directive is the half that needs the tests: "make sure
-// that all objects stay responsive and that there is no way to break the
-// website in an ugly way". Three separate things enforce that, and none of
+// The tests cover the other invariant: the layout must stay responsive across the
+// drag range. Three separate things enforce that, and none of
 // them is the other's excuse:
 //
 //   1. the browser clamps, in styles.css, where min-inline-size and
@@ -59,7 +57,7 @@ export interface ColumnTokens {
   gutter: number;
   rail: number;
   // The viewport width the rails exist from. A stated token rather than a sum
-  // since the shipped column became the ceiling (owner directive, 2026-09-04,
+  // since the shipped column became the ceiling (2026-09-04,
   // issue 292); styles.css records why the old arithmetic would strand a
   // laptop.
   railsFrom: number;
@@ -455,7 +453,7 @@ export function watchRails(
   };
 }
 
-/* THE SHEET'S OTHER VIEWPORT QUESTION (owner design decision, 2026-09-11,
+/* THE SHEET'S OTHER VIEWPORT QUESTION (2026-09-11,
  * issue 318): the width from which the Projects · Commits section lays its two
  * columns side by side instead of stacking them. It lives beside the rails'
  * breakpoint because it is the same kind of fact and has the same trap — a
@@ -464,7 +462,7 @@ export function watchRails(
  *
  * A SCRIPT has to ask it as well, and that is not a duplicate of the
  * stylesheet's job: the commit row's short identity is not merely hidden on a
- * phone, it is not rendered at all (the owner's two-line ruling), so a reader
+ * phone, it is not rendered at all (the two-line layout), so a reader
  * using a screen reader on a phone does not hear a seven-character hash their
  * row has no room for. `display: none` cannot say that — the element would
  * still be in the document — so the DOM itself has to know the width. */

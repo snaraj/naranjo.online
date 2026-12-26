@@ -898,7 +898,7 @@ func mergeSeriesSource(section usageSeriesSource, base TokenUsageSource, capture
 //     is the same closed set the daily breakdown admits;
 //   - every count obeys the one numeric contract, and a null is refused
 //     rather than published as a zero — the rule Derived and Stats already
-//     state, for the reason the owner stated: unknown renders as unknown;
+//     state, for a specific reason: unknown renders as unknown;
 //   - a member whose totals sum to nothing is refused, exactly as an
 //     all-zero breakdown row is: a placeholder draws a named entity at
 //     nought beside entities that were used;
@@ -1296,7 +1296,7 @@ func overlayDerivedStats(stats []TokenUsageStat, derived map[string]*int64) ([]T
 // vocabulary must be refreshed — a document that leaves one at its
 // release-time value would put a frozen lifetime directly beside a runtime
 // series, the exact mixing findings 5 and 7 refused for windows and derived,
-// and the exact defect the owner reported (a lifetime tile 10B behind the
+// and the reported defect (a lifetime tile 10B behind the
 // vendor's own page). A source whose snapshot ships no lifetime-class tile
 // owes no section at all.
 //

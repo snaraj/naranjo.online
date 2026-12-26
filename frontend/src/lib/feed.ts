@@ -2,15 +2,15 @@
  * carry meaning are plain functions a node test executes rather than branches a
  * regex claims to have found.
  *
- * The page is becoming a feed (owner directive, issue 134): one vertical column
+ * The page is becoming a feed (issue 134): one vertical column
  * of cards, each card one piece of content, whatever that content turns out to
  * be — a photograph today, a repository row, a job entry, a track, a post. The
  * card is therefore a SHAPE with regions rather than a layout for one kind of
  * thing: a header that can carry a title, a byline and a date; a media region
  * that runs to the card's own edges; a body; a footer for tags and meta.
  *
- * Today the art cards pass none of the header data — the owner does not want
- * titles yet — and that is exactly why the regions and their absence are
+ * Today the art cards pass none of the header data — titles are hidden here — and that
+ * is exactly why the regions and their absence are
  * modelled here instead of being written into the markup: a component that
  * renders an empty header box for content with no title, or that would need
  * surgery to gain one later, has failed the requirement. Both branches of every
@@ -25,7 +25,7 @@
  *             gets out of its way. The art feed's variant.
  *   compact — the framed card at a tighter rhythm, for dense rows.
  *
- * The last four are the ledger's (owner directive, 2026-09-03, issue 287).
+ * The last four are the ledger's (2026-09-03, issue 287).
  * They are variants rather than a second primitive for exactly the reason
  * this list exists: the redesign changes what a card LOOKS like — no radius,
  * no shadow, a rule instead of a border, the page's own paper instead of a

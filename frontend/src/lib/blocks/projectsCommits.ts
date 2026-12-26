@@ -1,5 +1,5 @@
-/* The Ongoing Work block (issue 165; live since issue 242; one stream since the
- * owner's direction of 2026-11-02, issue #399): the generic Stream bound to TWO
+/* The Ongoing Work block (issue 165; live since issue 242; one stream since 2026-11-02,
+ * issue #399): the generic Stream bound to TWO
  * live panels — the repository metadata and the contributions record — through
  * the composite adapter in lib/commits.ts. The binding layer is the one place
  * the component, the panel ids and the adapter meet; the component knows no

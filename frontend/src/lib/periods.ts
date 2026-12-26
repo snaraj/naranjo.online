@@ -7,7 +7,7 @@
  * full-history activity strip: a closed range vocabulary, the week arithmetic
  * that turned a range into columns, the per-panel coverage window of issue
  * 268, and the truthful sentences describing exactly the slice on screen. The
- * ledger redesign (owner directive, 2026-09-03, issue 287) retired every one
+ * ledger redesign (2026-09-03, issue 287) retired every one
  * of those readers together — UsageTracker, ActivityTracker and StatTracker
  * went, and with them the range control, the lens control and the per-panel
  * window — so the commits block now draws all three of its heatmaps on ONE
