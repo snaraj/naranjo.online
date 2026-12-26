@@ -19,7 +19,7 @@ licence in the repository's `ATTRIBUTION.md`: cropped, made seamless, sharpened
 by local contrast, toned once dark and once pale, and each set over its own
 vertical mirror (2026-11-02) so it repeats down the page with no seam: drawn at
 2160x2880 for a 1440x1920 tile. A phone's night wall,
-`images/keep/wall-night-phone.webp` (143354 bytes), is the first 976 and the last 32
+`images/keep/wall-night-phone.webp` (143,354 bytes), is the first 976 and the last 32
 of those 1440 pixels, for a 1008x1920 tile (issue #428). The frame,
 `images/frame/castle.svg`, is castle stone drawn in pixels for this page, and
 so are the ivy and grass on it (`images/frame/ivy-*.svg`,

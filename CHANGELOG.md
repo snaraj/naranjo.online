@@ -7,6 +7,14 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.106] - 2026-12-25
+
+### Changed
+
+- A phone loads the part of the night wall it can show: 143,354 bytes instead
+  of 193,088, and 17.4 MB of memory once decoded instead of 24.9 MB. The stones
+  are the same size and in the same places (#428).
+
 ## [0.1.105] - 2026-12-25
 
 ### Security
