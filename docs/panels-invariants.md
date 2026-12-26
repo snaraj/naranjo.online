@@ -7,7 +7,7 @@ the measurements and history behind those numbers. It adds no rule.
 
 ## The panels payload budgets
 
-`MaxPanelResponseBytes` is 131072, raised from 32768 by the owner on
+`MaxPanelResponseBytes` is 131072, raised from 32768 on
 2026-08-24. A large full-depth token-usage document served at 113,304 bytes
 when re-measured on 2026-09-11 (105,091 at 0.1.93, once each source carried
 only its own vendor's models; fixture measurements, not proven maxima) against
@@ -51,9 +51,8 @@ capacity check's fixture had put every member on every source. Measured that
 way it would reach 135,028 sealed bytes at eleven digits, over the 131,072
 ceiling.
 
-The owner's ruling was that each tool's data carries only its own vendor's
-models. A source's model keys are now its own vendor group's members plus the
-residual: the group `internal/panels/config/sources.json` binds it to. The
+Each source carries the members of the vendor group assigned in
+`internal/panels/config/sources.json` plus the residual. The
 capture folds any other member to the residual, and the exporter, the origin
 and the page refuse one. The measurement therefore follows the rule: each
 source pays one row per window day for its own group's size plus one.
@@ -221,7 +220,7 @@ because a stylesheet-only sweep is blind to most of its own subject.
 Stage 1 and stage 2 answer different questions and neither replaces the other:
 a source pin binds the next build on every engine including the ones no runner
 has, while a lane proves this build survived a real cascade. Stage 2 was
-owner-approved on 2026-08-23 jointly with the sibling repository.
+approved on 2026-08-23.
 
 ## The ratchet-pair exemplar
 
@@ -241,15 +240,12 @@ measured transfer budget.
 
 On 2026-08-27 the evidence landed — issue #182: a Bound claim on a `local`
 volume, the tree published, the delivery contract proven against the running
-binary, and the transfer budget measured — and the owner directed enablement,
-so the shipped defaults now satisfy that conditional rather than decline it.
-The conditional itself is unchanged, and turning media off remains a values
-override rather than a code change.
+binary, and the transfer budget measured. The defaults meet all four
+requirements. To disable media, override the chart value.
 
 ## Live refresh enablement
 
-Enabling live refresh was the separate owner-reviewed step of standing audit
-item S2. The owner took it on 2026-08-27, shipping
-`panels.refresh.enabled: true` together with the egress allowance, because
-refresh without the allowance is a no-op and the allowance without refresh is
-an opening nothing uses.
+The cluster review on 2026-08-27 covered both Secret provisioning and
+outbound access. The chart pairs `panels.refresh.enabled: true` with the
+egress allowance. Without the allowance, refresh cannot reach its
+sources. Without refresh, the application has no use for the allowance.

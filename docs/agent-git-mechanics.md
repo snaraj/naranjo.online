@@ -6,12 +6,10 @@ the way it is, and what went wrong when it was not. It adds no rule.
 
 ## Why the signature is the acting lane's, not a fixed one
 
-Requirement 3 supersedes the single-signature owner attribution decision of
-2026-08-10. The re-tiering directive of 2026-08-18 — which routes
-simple and Dependabot work to lighter models — made a fixed signature false
-on its face: the lane that wrote the commit is no longer the lane that always
-writes commits. Merged precedent #56 (signed `- Sonnet5`, labeled `sonnet5`,
-owner-merged the same day) is the first PR under the corrected rule.
+Requirement 3 supersedes the single-signature rule of 2026-08-10.
+Different agents can author changes, so the signature must identify the
+agent that wrote each commit. The first PR merged under the corrected
+rule was #56 on 2026-08-18 (signed `- Sonnet5`, labeled `sonnet5`).
 
 ## The multi-key signing trap
 

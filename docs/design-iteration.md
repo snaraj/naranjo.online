@@ -18,22 +18,20 @@ that.
 
 ## Move a block
 
-Edit `frontend/src/page.ts`. Each section is one `section(id, label,
-[blocks…])` call; the blocks render in array order and the section nav
-derives from the same array. Moving a block is moving one name; reordering
-sections reorders the nav with them. `tests/sections.test.mjs` and
-`tests/panels-ui.test.mjs` pin the current order, so update the pinned
-listing in the same change — that is the test asking "did you mean to?", not
-an obstacle.
+Edit the ordered sections in `frontend/src/page.ts`. Move a block by
+changing its position in the section's array. Section numbers follow array
+order. Keep section IDs stable so shared links still work, including
+`#commits` inside Ongoing Work. Update the order checks in
+`frontend/tests/sections.test.mjs` and `frontend/tests/panels-ui.test.mjs`
+with the manifest.
 
 ## Add an information source
 
 1. **Data + adapter** — put the data (or the panel parsing) in a module
    under `frontend/src/lib/`, and beside it a pure adapter that returns one
    of the props shapes in `frontend/src/lib/blocks.ts` (`LedgerLogProps`,
-   `StreamProps`, `ContributionCalendarProps`, `LedgerBoardProps`,
-   `TickerProps`, `MediaGalleryProps`). Pure means node can execute it: the
-   unit suites drive adapters directly.
+   `StreamProps`, `ChronicleProps`, `TickerProps`, `MediaGalleryProps`).
+   Unit tests run the adapters directly in Node.js.
 2. **Binding** — add a module under `frontend/src/lib/blocks/` that calls
    `staticBlock(...)` (build-time data), `panelBlock(...)` (a live panel id
    plus the adapter), `panelsBlock(...)` (SEVERAL panel ids plus an adapter
@@ -57,31 +55,20 @@ values of their own. Change the token, and every consumer moves at once. A
 per-instance tweak is a local token override at the call site, never a
 second rule.
 
-## Rules a later directive superseded
+## Keep the calendar stable when switching layers
 
-A directive that stops being true has to say so where the next reader looks,
-or the code keeps half-implementing it and the next change re-litigates a
-decision the owner already made.
+The Trackers section displays token usage and contributions on the same
+calendar. This replaces the separate windows from issue #268 (issue #287).
+`frontend/src/lib/chronicle.ts` uses the same dates and week
+count for each layer. The window ends today in UTC or on the latest
+reported date if it is later. Days beyond a source's coverage stay on the
+grid as unmeasured days.
 
-**The per-panel coverage window is superseded (owner directive, 2026-09-03,
-issue 287).** Issue 268 gave each panel ONE window sized to what its sources
-had actually captured, so a fortnight of history drew a fortnight of columns
-rather than three columns against fifty weeks of dated emptiness. The ledger
-redesign replaces that rule for the commits block, on the owner's own
-instruction: the block owns three `columns` arrays — the contribution
-calendar and both token series — placed into the SAME 52/53-week window,
-with one grid bound to whichever segment the reader has selected. A window
-sized per set is incompatible with a single grid the reader cycles: the box
-would change width on every segment switch, which breaks the zero-CLS floor,
-and the sets would stop being comparable, which is the whole reason the cycle
-exists. The half of issue 268 that answered the misread is kept intact — the
-window's own dated absent cells, its month axis, and a per-set caption
-stating how many of the window's days that source captured. `grid.ts`'s
-`gridMinColumns` comment already recorded issue 189 superseding data-sizing
-"for any series `calendarColumns` can date"; this extends it to the token
-series now that they share the contributions calendar. `coverageWindow` and
-`coverageColumns` left `frontend/src/lib/periods.ts` with their tests rather
-than sitting dead behind a rule nothing applies.
+Keep the graph and calendar dimensions fixed when the selected layer
+changes. Sizing each layer to its own history would shift the layout and
+place the same date in different columns. The rendering tests compare
+calendar geometry across different lengths of history. A separate test
+checks that a stalled feed leaves the trailing days unmeasured.
 
 ## The dev loop
 

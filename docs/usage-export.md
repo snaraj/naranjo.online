@@ -1,9 +1,8 @@
 # Usage export — sealed runtime data for the token-usage panel
 
-How the token-usage panel gets fresh per-day, per-category figures without a
-release per refresh, and without the workstation, the repository, or the
-cluster learning anything they must not (issue #142). This is the operator
-manual; the design rulings it implements are recorded on the issue.
+This guide explains how to update daily token usage and category totals
+without a site release, which records stay on the workstation, and how to
+verify the published figures (issue #142).
 
 ## The pipeline
 
@@ -564,13 +563,11 @@ unchanged: the merged payload must still fit the panels response budget
 ceiling is not promised to be servable — only to be transported and parsed
 without truncation.
 
-The owner's 2026-08-24 raise set that response budget to the same VALUE as
-this ceiling, and equal values are easy to misread as one ceiling. They are
-not (2026-08-25 round-4 review, finding 7). The two bound different bytes:
-this one bounds the sealed FILE, the response budget bounds the finished
-ENVELOPE — the payload merged onto the embedded snapshot, plus the envelope
-around it — so the served bytes always exceed the transported ones. The Go
-suite's large admissible document measures the gap at +1,247 bytes at 0.1.93
+Since 2026-08-24 the limits on the sealed file and the served response
+have the same numeric value. They apply to different bytes. The response
+includes the payload merged into the embedded snapshot and its envelope,
+so it is larger than the sealed file. At 0.1.93, the large test document
+in the Go suite measured a gap of +1,247 bytes
 (103,844 sealed, 105,091 served;
 `TestTheServedEnvelopeExceedsTheFileItCameFrom` in
 `internal/panels/dataroot_test.go` logs both, and the figure moves with the
@@ -651,14 +648,12 @@ Both rules are applied to the record's RAW IDENTITY below, so the member a
 fresh record is billed to and the member a remembered identity re-projects to
 are one function of one string.
 
-**The data layer keeps every model; the wire shows what the vocabulary names
-(issue #371).** The owner's rule is that the record of what was used and the
-choice of what the page draws are separate: a model no longer drawn is still
-recorded, and a model not named yet is recorded too. So every fold site — the
-record walk, the running-totals declaration, the cache's daily roll-up and
-lifetime classes — keeps the record's model string beside the member it folds
-to, in the same pass, and the history store, the ledger block and the ledger
-rows record usage by that RAW IDENTITY. The fold to a member happens where the
+**Recorded models and display names (issue #371).** Records retain the
+model identity even when the vocabulary has no matching display name.
+Each step keeps both the raw string and its assigned member. These steps
+include the record walk, the running-totals declaration, the cache's daily
+roll-up and lifetime classes. The history store, ledger block and ledger
+rows record usage by raw identity. The fold to a member happens where the
 wire document is built, on every run, from that record; adding a member to
 `models.json` therefore re-attributes every remembered day on the next export
 with nothing in the store rewritten. The raw identity is the string trimmed
@@ -669,7 +664,7 @@ no model, is recorded as the one reserved bucket `~unidentified`, whose
 leading `~` no real identifier can carry. Every reader of the data layer
 re-admits exactly that shape.
 
-**The trust boundary (owner ruling, 2026-10-13).** The model field is written
+**Accepted model identifiers.** The model field is written
 by the tool, and ANY value in that shape is kept, so every model ever used is
 recorded, new families included. The shape blocks paths, whitespace,
 sentences, over-long and non-string values; it does NOT block an
@@ -704,10 +699,9 @@ a placeholder.
 
 ## Days, lifetime figures, and the one-time baselines (issue #276)
 
-**Days are the workstation's LOCAL calendar days.** The owner ruled
-(2026-09-01) that going-forward correctness means matching the vendors' own
-surfaces, and those bucket in local days; the earlier UTC rule put a visible
-±1-day skew on every boundary figure — a 12-day vendor streak read 13 here
+**Day boundaries use the workstation's local time.** This matches the
+vendor reports. Grouping days in UTC previously shifted some boundary
+figures by one day. For example, a 12-day streak appeared as 13 days
 the moment one evening crossed UTC midnight. `local_day` in
 `scripts/capture_usage_series.py` is where the decision is enforced, per
 instant and DST-correct, and the "today" the windows and streaks read
@@ -722,27 +716,25 @@ buckets locally.
 source's activity cache carries the tool's per-model lifetime totals and
 session tally, and every push now reads them into the document's `stats`
 section, so the lifetime, class-total, and session tiles move with every
-push instead of freezing at the release snapshot (the defect the owner
-reported: a lifetime tile 10B behind the vendor's own page). The cache is
-exact as of its own `lastComputedDate` and frozen after it until the tool
+push. A previous snapshot-only lifetime figure lagged the vendor's total
+by 10B tokens. Cache totals are current through `lastComputedDate` and
+remain fixed until the tool
 recomputes, so between recomputations every PARTITIONED served day strictly
 after that day accrues onto the whole and its class figures together
 (issue #288) — the whole stays the sum of its classes, a day the walk could
 not split accrues nothing, and the as-of day never re-accrues. The session
-tally is the cache's own; the transcript walk de-duplicates restarts and
-resumed sessions, which is why a walked tally would read lower, and that
-methodology awaits an owner ruling rather than a guess here.
+tally comes from the cache. A transcript count would be lower because the
+walk deduplicates restarts and resumed sessions.
 
 **A source whose full accounting never reaches this machine gets a
 baseline.** Retention floors mean the local record starts long after the
 vendor's count did, so no local walk can reconstruct such a source's
-lifetime. The owner-sanctioned correction is
-`scripts/usage-export/lifetime-baselines.json` — committed repo DATA (source
-keys, token totals, calendar days; nothing requirement 12 guards) so the
-one-time reading is reviewable — recording the vendor surface's own reading
-and the last day that reading covers. The export then emits `baseline +
-every captured day STRICTLY after the as-of day`; the as-of day itself
-never re-accrues. The shipped entry is exact rather than screenshot-derived:
+lifetime. Record the vendor's reported total and the last day it covers in
+`scripts/usage-export/lifetime-baselines.json`. This reviewed file contains
+a schema identifier and a baseline for each configured source. The export
+adds the baseline to the totals for captured days strictly after `asOf`.
+The day named by `asOf` is already included in the baseline.
+The shipped entry is exact rather than screenshot-derived:
 the vendor's own export (2026-09-01T07:56:32Z) reported the precise
 lifetime figure while its own bucket for 2026-09-01 still read zero, so the
 reading covers exactly the days through 2026-08-31 and the as-of day
@@ -755,16 +747,12 @@ change.
 
 ## The second tool's accounting, in parity with the first (2026-10-16)
 
-The owner's directive: show the second tool's usage with the same information
-as the first's. Until then the second source carried a lifetime, a peak day,
-its streaks and its longest session, and nothing else: no class tiles, no
-session count, no active or tracked days, no per-model split. Two things were
-missing, and both are fixed here: the shipped snapshot listed no such tiles
-for it (and the origin never ADDS a tile by push), and the capture measured
-none of them, because it assumed only a roll-up cache could.
+The second source reports class totals, sessions, active and tracked days
+and a breakdown by model alongside its lifetime, peak day, streaks and
+longest session. The shipped snapshot defines the available tiles. A push
+can update their values but cannot add a tile.
 
-**What the machine actually keeps for that tool.** Every place was read before
-anything was concluded absent. The running-totals journals (one file per
+**Available records.** The running-totals journals (one file per
 thread, 2026-08-09 onward) carry every token reading with all five class
 fields, every model declaration, and a session declaration naming the thread
 that spawned it, if any. The tool's own state databases hold a thread row
@@ -779,7 +767,7 @@ only. Nothing on the machine holds a class split for any day before
 model declaration, whose running total exceeds the usage it reports for its
 own turn, is the accounting the file OPENED with. It sets the high-water mark
 and bills nothing (`opening_balance`; counted as `opened=` on the capture's
-summary line). Measured on the owner's tree: for every one of 194,242
+summary line). In the recorded sample, for every one of 194,242
 advancing readings the advance equals the reading's own turn figure, and so
 does every one of 89 restarts. The exceptions were 98 review threads, created
 from a compacted history between 2026-08-21 and 2026-09-26 (none since). Each
@@ -800,8 +788,8 @@ stored figure, nothing the store remembers is lost, so the corrected figure
 wins and is written back. Once written, the same comparison keeps it on every
 later run. When it falls short, the day's journals have lost records since it
 was stored (the walk now measures less than the store on many days in this
-span), and the stored figure keeps winning, balance and all. On the owner's
-store this corrects 11 days by 1,912,331,046 tokens, which is exactly the
+span), and the stored figure keeps winning, balance and all. In the measured
+store this corrected 11 days by 1,912,331,046 tokens, which is exactly the
 store's former `~unidentified` bucket (the balances were read before any
 model declaration). About 2.02B more sits inside 15 stored days whose
 journals have since lost records. The store cannot tell which of a day's
@@ -818,8 +806,9 @@ owner decision through `<key>.verified.json`.
   parent thread and that billed a token. That is the first tool's own
   definition, which counts sessions a person ran and none of the subagents
   they spawned (its 81 against 1,378 transcript files, 1,300 of them
-  subagents). On the owner's tree, 91 such files, 87 of them billed; 1,803
-  name a parent. A record that declares no session states no count;
+  subagents). The measured sample had 91 top-level files, 87 of which
+  recorded usage, and 1,803 naming a parent. A record that declares no
+  session states no count.
 - `longest-session`, as before;
 - `modelStats`: the per-model joint summed over every day the WALK owns. A
   remembered day kept its class split and its model split separately, never
@@ -833,7 +822,7 @@ owner decision through `<key>.verified.json`.
 tool the class tiles ARE its lifetime: both come from the cache, so their sum
 equals the lifetime tile. For the second tool, the class tiles plus
 `reasoning` sum to the split days only. The lifetime reaches back to the
-vendor's first day. So `Σ class tiles ≤ lifetime`, and on the owner's data
+vendor's first day. So `Σ class tiles ≤ lifetime`, and in the measured sample
 it is 28.6B of 62.9B. The page must never present those tiles as a split of
 the lifetime: where `Σ class tiles < lifetime` it has to say the split covers
 part of it. `Σ members ≤ each class tile` holds for both tools, and the
@@ -936,7 +925,7 @@ extended. It is worth a look; nothing is lost either way.
 
 The panel serves a windowed, sealed, byte-bounded document. The workstation's
 lifelong tracker answers different questions, needs more depth than the wire
-can carry, and runs entirely on the owner's own disk — so the capture emits
+can carry, and runs entirely on local storage — so the capture emits
 what it needs as ONE extra top-level section the export strips before sealing.
 
 **`ledger` never reaches the wire.** `assert_only_dates_and_integers` refuses
@@ -1015,14 +1004,12 @@ One shape, four places: a class the member never spent is ABSENT on the wire, ne
 
 ## The ledger — the append-only record (ledger/v1)
 
-Everything above this line is a WINDOW. The sealed document carries a bounded
-series, the history stores carry one best figure per day and forget how it was
-measured, and the dataset is rebuilt from scratch on every run. None of them
-can answer "what did this machine know, and when did it know it", and none of
-them holds a reading the panel never served. The owner's ruling (2026-09-11)
-is that the tracker is lifelong: a figure this workstation has once measured is
-written down once, kept forever, and never rewritten. The ledger is that
-record, and `scripts/usage_ledger.py` is the only program that writes it.
+The sealed series covers a limited window. The history store keeps one
+figure per day, and each export rebuilds the dataset. To inspect earlier
+readings, including those never displayed on the panel, use the local
+ledger. It records each new observation once and keeps it indefinitely.
+Only `scripts/usage_ledger.py` writes the ledger. Existing entries are
+never rewritten.
 
 **Layout**, under `LEDGER_DIR` (`$HISTORY_DIR/ledger` by default):
 
@@ -1281,8 +1268,8 @@ window has since dropped and the days a vendor surface later disagrees with.
    roll-up beside them, which survives that pruning. Pointing at it extends
    the series over the days the walk has LOST and nothing else: a day the
    walk still covers keeps the walked figure, because the walk de-duplicates
-   replayed records and the roll-up does not — measured on the owner's own
-   tree the roll-up runs roughly twice as high on days both cover, so the
+   replayed records and the roll-up does not — in the measured
+   sample the roll-up runs roughly twice as high on days both cover, so the
    two are never summed and the walk always wins a conflict.
 
    Since issue #276 the cache also supplies the walked source's
@@ -1300,17 +1287,15 @@ window has since dropped and the days a vendor surface later disagrees with.
    `MERGE_CAPTURES` is the same idea for a SECOND tool whose records live on
    this machine: each `KEY=FORMAT=DIRECTORY` triple is walked fresh at the
    top of every run, inside the same kernel sandbox the export runs in, and
-   merged from the private scratch directory. It replaced a file somebody
-   maintained by hand — one that aged silently between edits and, as shipped
-   on the owner's machine, was missing sections the loader requires, so every
-   scheduled export refused for as long as it took a human to look
-   (2026-08-27). A recapture that fails refuses the whole run, for the same
+   merged from the private scratch directory. A manually maintained file
+   previously omitted required sections, causing scheduled exports to
+   fail on 2026-08-27. A recapture that fails refuses the whole run, for the same
    reason `MERGE_SOURCES` is required below.
 
    `HISTORY_DIR` is how depth becomes PERMANENT rather than borrowed
    (issue #234). `ACTIVITY_CACHE` only extends the series as far as the
    tool's own roll-up still reaches, and that roll-up is itself volatile —
-   measured on the owner's machine, one cache recompute discarded a whole
+   one observed cache recomputation discarded a whole
    month of days, and every day both sources have lost is a day the panel
    can never show again. When `HISTORY_DIR` is set, the walked source and
    every `MERGE_CAPTURES` source each keep a durable per-day store at

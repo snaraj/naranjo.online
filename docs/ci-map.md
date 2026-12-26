@@ -20,7 +20,7 @@ behind two trigger decisions. It adds no rule.
 - **`scripts/ci/chart-egress-pin.sh`** — the whole-render outbound-allowance
   census: exactly two egress rules (TCP/443, and cluster DNS over UDP+TCP/53),
   pinned as whole sub-trees and proven refusable against 31 text and 66
-  census mutations. It replaced the total deny the owner retired on
+  census mutations. It replaced the default deny on
   2026-08-27. The bound on WHICH hosts may be reached is not here — it is
   in-process, per `AGENTS.md` "Security invariants beyond the numbered
   requirements".
