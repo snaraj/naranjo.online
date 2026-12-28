@@ -109,10 +109,9 @@ KIND_MODEL_STAT = "model-stat"
 # #371): the model string the tool reported, kept in the capture's bounded
 # identity shape, so a model the vocabulary does not name — or no longer
 # draws — is still recorded by name. The folded kinds above keep being
-# written beside them; these never replace one. The shape is not a model
-# check: by owner ruling (2026-10-13) any identifier-shaped value the tool
-# wrote in its model field is recorded as itself, which this record may hold
-# because it is machine-local and never published.
+# written beside them; these never replace one. The format check (2026-10-13)
+# accepts any identifier the tool writes in its model field, even if it is
+# not a model name. The raw record stays on this machine.
 KIND_MODEL_ID = "model-id"
 KIND_MODEL_ID_CATEGORY = "model-id-category"
 KIND_MODEL_ID_STAT = "model-id-stat"
@@ -244,7 +243,7 @@ SESSION_OPTIONAL = (SESSION_IDENTITIES,)
 # (`<identity>/<class>`). Their keys are admitted by the capture's own
 # identity rule, not as free printable text, so a path, whitespace or a
 # sentence can never be filed as a model in this record; an identifier-shaped
-# value that is not a model can, by owner ruling (2026-10-13), see above.
+# value need not name a model (2026-10-13).
 IDENTITY_KINDS = {
     KIND_MODEL_ID: False,
     KIND_MODEL_ID_CATEGORY: True,

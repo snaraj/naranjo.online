@@ -1,6 +1,4 @@
-/* The sky behind the page (owner direction, 2026-10-16): "a starry night
- * … not super scary, fast, flashy … subtle. But you can tell that in the
- * background … the background is flashing in and out with the stars" — and,
+/* The sky behind the page (2026-10-16): a slowly moving star field — and,
  * since 2026-10-19, a day sky kept for the scene's day.
  *
  * Drawn in code on one canvas rather than shipped as a GIF: a GIF bands a soft
@@ -48,9 +46,7 @@ export type SkyStars = {
   readonly glints?: SkyGlints;
 };
 
-/* PIXEL STARS (owner, 2026-10-19, of a title-card mock: "I really like the
- * animation and style of N9 title card, in particular for how the stars have
- * bigger sizes, bigger trinkles. They look much more realistic yet playful").
+/* PIXEL STARS (2026-10-19).
  * A sprinkle of crisp square stars over the fine field, drawn on whole screen
  * pixels: most are a plain square, and some flare — a pixel cross one square
  * out from the core, then a second square out, then the core alone — stepping
@@ -79,19 +75,16 @@ export type SkyPreset = {
   readonly stars: SkyStars;
 };
 
-/* THE NIGHT, WITH THE DAY KEPT (owner, 2026-10-19: "always set it to night
- * by default", then "do away with [the control] all together but keep the
- * logic"). The sky no longer reads the reader's clock, and every visit is the
+/* THE NIGHT, WITH THE DAY KEPT (2026-10-19). The sky no longer reads the reader's
+ * clock, and every visit is the
  * night; the day sky stays drawn for the phase App.svelte would hand down if
  * a control came back. The dawn the clock used to show went with the clock. */
 export type SkyPhase = 'day' | 'night';
 
 /* The two skies.
  *
- * NIGHT is the owner's pick from the gallery (2026-10-16): "I like midnight
- * blue … fine static looks good, clean and space like, and I like drift's
- * movement … maybe 15% faster", then, of the three takes on that, "midnight
- * drift deeper", made hueless on 2026-10-17: a black sky, so the stars carry
+ * NIGHT is a slowly drifting field of fine stars (2026-10-16), made hueless on
+ * 2026-10-17: a black sky, so the stars carry
  * more; a dense field of fine stars flickering gently, in three layers gliding
  * right to left at 1.15 times the gallery's drift.
  *

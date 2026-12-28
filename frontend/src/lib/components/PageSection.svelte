@@ -31,7 +31,7 @@
 </script>
 
 <section class="page-section" id={section.id} aria-labelledby={`${section.id}-title`}>
-  <!-- THE LEDGER'S SECTION HEAD (owner directive, 2026-09-03, issue 287):
+  <!-- THE LEDGER'S SECTION HEAD (2026-09-03, issue 287):
     a two-pixel rule over a hairline, with the section's number and name set
     as one mono label between them.
 
@@ -48,8 +48,8 @@
     section moved in src/page.ts renumbers itself and two sections can never
     claim the same number. -->
   <div class="section-head">
-    <!-- The mark joins the number on the decorative side of the line (owner
-      design decision, 2026-09-11, issue 313), for exactly the reason the
+    <!-- The mark joins the number on the decorative side of the line (2026-09-11, issue
+  313), for exactly the reason the
       number is already there: the heading's accessible name is what a screen
       reader navigates the page by, and a briefcase announced before
       "Professional Experience" is noise to the one reader who cannot see it.

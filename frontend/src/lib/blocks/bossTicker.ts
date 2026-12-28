@@ -12,8 +12,8 @@
  * the Jagex Fan Content Policy notice are used; a row without one renders a
  * clean initials tile rather than reaching for new art.
  *
- * The skills half is gone (owner directive, 2026-09-03, issue 287: the owner
- * cut the skills grid). The skill icons went with it — ATTRIBUTION.md records
+ * The skills half is gone (2026-09-03, issue 287: the skills grid was removed). The
+ * skill icons went with it — ATTRIBUTION.md records
  * why, and re-vendoring them is a glob and an adapter here rather than a
  * component change, the day a skills surface returns. */
 
@@ -21,8 +21,7 @@ import { panelBlock, type PageBlock } from '../blocks.ts';
 import { bossLogPanelId, bossTickerProps, type BossIconSet } from '../bossLog.ts';
 import Ticker from '../components/Ticker.svelte';
 
-/* The strip has no lead figure and no family mark (owner, 2026-10-19, of
- * the gnome and the blade beside it: "remove this"); the collection's name
+/* The strip has no lead figure and no family mark (2026-10-19); the collection's name
  * stays where it already lives, the panel head above the strip, served by
  * the origin. */
 

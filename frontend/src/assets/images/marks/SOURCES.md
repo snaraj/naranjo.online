@@ -1,9 +1,9 @@
 # Organisation marks — sources and terms
 
-Owner ruling, 2026-09-12 (issue 326): the Professional Experience rows wear the
-real marks of the organisations they name — "LinkedIn style … they all have to
-be uniform so square may be the best way" — in place of the two-letter
-monograms issue 313 drew. Four files, one per role, ~10 KB for the whole set.
+The Professional Experience rows use square tiles with the marks of the
+organisations they name. These replaced the two-letter monograms from
+issue 313 on 2026-09-12 (issue 326). Four files, one per role, total about
+10 KB.
 
 **Why they are vendored.** The origin serves `img-src 'self'`, so an
 external image cannot load at all: a mark on this page is a file in this

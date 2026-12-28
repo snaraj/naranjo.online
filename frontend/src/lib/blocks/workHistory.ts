@@ -2,12 +2,12 @@
  * captured rows in lib/work.ts. Static — the build already carries the data.
  *
  * It used to bind EntryLog, which drew four cards with every accomplishment
- * on the page at once. The owner's ledger redesign (2026-09-03, issue 287)
+ * on the page at once. The ledger redesign (2026-09-03, issue 287)
  * made the section a summary that opens: the same four roles, the same order,
  * the same accomplishments, as ruled rows with a drawer each.
  *
  * THE ONE THING THIS MODULE DOES OF ITS OWN is turn each role's mark FILE NAME
- * into the URL the bundler emitted for it (owner ruling, 2026-09-12, issue
+ * into the URL the bundler emitted for it (2026-09-12, issue
  * 326), through the same import.meta.glob pattern lib/blocks/mediaGallery.ts
  * uses for the gallery. The rule is the same one that keeps a file name out of
  * MediaGallery.svelte: naming files is the bundler's business and a component

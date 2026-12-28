@@ -1,9 +1,9 @@
-/* The two multi-panel adapters the commit record feeds (owner directive,
- * 2026-09-03, issue 287; split by the owner's 2026-09-11 directive, issue
+/* The two multi-panel adapters the commit record feeds (2026-09-03, issue 287; split by
+ * the change on 2026-09-11, issue
  * 318): a cycling calendar, and Ongoing Work's stream (issue #399).
  *
  * THE SECTION SPLIT, THE CODE DID NOT. The commits section used to be one
- * block — a calendar over a log. The owner's design decision moved the log
+ * block — a calendar over a log. The redesign moved the log
  * into Ongoing Work and the calendar down into Trackers under the token cards,
  * so this module builds TWO props bags from the same pieces:
  * `contributionCalendarProps` takes the sets, `projectsCommitsProps` takes the
@@ -33,11 +33,10 @@
  * days, then the contributions calendar — a source with no daily record is
  * offered no segment at all, because a segment over a grid drawing its
  * placeholder reserve is a box held open for something that cannot arrive
- * (owner ruling, 2026-08-24). A third reporting source would add a fourth
+ * (2026-08-24). A third reporting source would add a fourth
  * segment with no edit anywhere.
  *
- * THE TOKEN SETS TAKE THE VOCABULARY'S ORDER (owner, 2026-10-21, issue 385:
- * "the order should be codex, then claude then contributions"), which
+ * THE TOKEN SETS TAKE THE VOCABULARY'S ORDER (2026-10-21, issue 385), which
  * replaces opening on the busiest series (2026-09-04, issue 294): a source
  * that overtakes another no longer reorders the page. The order is the
  * source file's, so no key is spelled here; a source the file does not name
@@ -93,7 +92,7 @@ import { knownSourceKeys, sourceName, tokenUsagePanelId, tokenUsageSources } fro
 export const calendarPanelIds: readonly string[] = [activityPanelId, tokenUsagePanelId];
 export const spreadPanelIds: readonly string[] = [codingProjectsPanelId, activityPanelId];
 
-/* The id the stream answers to (owner design decision, 2026-09-11, issue 318).
+/* The id the stream answers to (2026-09-11, issue 318).
  * The log had a numbered section of its own until that directive and the nav
  * no longer links this word — but an address a reader already shared has to
  * keep landing them on the commits (issue 287's rule: never break a URL), so
@@ -107,8 +106,8 @@ export const commitColumnId = 'commits';
  * one names exactly the list of entries. */
 export const commitLogListId = 'commits-log';
 
-/* HOW MANY ENTRIES A PAGE OF THE STREAM SHOWS (owner, 2026-11-02, issue #399:
- * "Keep it at 5 entries with sleek pagination"). Five on every width, and the
+/* HOW MANY ENTRIES A PAGE OF THE STREAM SHOWS (2026-11-02, issue #399). Five on
+ * every width, and the
  * list reserves exactly five entries' height before a payload lands, so a page
  * turn, a filter and an arriving payload all land in a box that was already
  * its size. The scroll box and the phone's "show all" disclosure it replaces
@@ -119,13 +118,11 @@ export const streamPageRows = 5;
  * lists (vcsActivity.commits.max in internal/panels/config/fetch.json, pinned
  * against this number by tests/stream.test.mjs). Every feed is cut here, the
  * commits' private days included, so a full feed is the same number of pages
- * as any other full feed (owner, 2026-11-03, issue #401: "if one shows 6 and
- * it takes 100 px in height, then the other should match as well"). */
+ * as any other full feed (2026-11-03, issue #401). */
 export const streamFeedRows = 30;
 
-/* The stream's three marks are three FEEDS of the recent work (owner,
- * 2026-11-03, issue #401: "all entries should display the same thing and
- * they all should display based on latest"): the newest commits with the
+/* The stream's three marks are three FEEDS of the recent work (2026-11-03, issue
+ * #401): the newest commits with the
  * private days among them, the newest merged pull requests, the newest
  * releases, each as far as the origin's bounded selection reaches (its
  * vcs-activity field comments state it). Each is newest first and every
@@ -206,8 +203,8 @@ export function commitMark(sha: string): string {
  * repository they cannot open would be worse than no link at all. */
 export const privateRowLabel = 'private';
 
-/* What one private day says, in the host's own wording (owner directive,
- * 2026-09-11, issue #315): how many contributions, across how many
+/* What one private day says, in the host's own wording (2026-09-11, issue #315): how
+ * many contributions, across how many
  * repositories, and not one word more. No name, no identity, no subject —
  * the aggregate IS the row, and a plural that reads "1 contributions" is the
  * kind of small lie a page tells when nobody says its sentences out loud. */
@@ -219,7 +216,7 @@ export function privateRowText(day: VCSPrivateDay): string {
 
 /* THE COMMIT FEED IS ONE LIST, newest first, of two kinds of row (issue
  * #315): a public commit, and a day of private contribution the account made
- * without publishing it. Interleaving them is the whole of the owner's ruling
+ * without publishing it. Interleaving them is the entire rule
  * — a separate private section would read as a footnote to the record rather
  * than as part of it — and the merge is a plain two-pointer walk over two
  * lists that each already arrive newest first, so nothing here sorts and
@@ -309,8 +306,8 @@ function releaseMap(envelope: PanelEnvelope | null): ReleaseMap {
  * repository's link is built from the validated slug and nothing else
  * (commitRepoUrl), so a hostile name is text and never an address.
  *
- * THE RELEASE RIDES ON ITS COMMIT (owner, 2026-11-02, issue #399: "combine
- * both entries"). An entry carries its repository's version exactly when the
+ * THE RELEASE RIDES ON ITS COMMIT (2026-11-02, issue #399). An entry carries its
+ * repository's version exactly when the
  * repository's latest release names THIS commit: the full forty-digit
  * identities compared for equality, never a prefix and never case-folded,
  * because a near match is a different commit and a version on the wrong entry
@@ -396,8 +393,8 @@ export function contributionCalendarProps(
     format: formatWhole
   };
   const tokenSets: CalendarSet[] = [];
-  /* A SOURCE WITH NO DAILY SERIES IS OFFERED NO SEGMENT (owner ruling,
-     2026-08-24). Pushing a set for it would put a pressable segment over a
+  /* A SOURCE WITH NO DAILY SERIES IS OFFERED NO SEGMENT (2026-08-24). Pushing a set for
+ * it would put a pressable segment over a
      grid that draws its 371-cell reserve and an empty note underneath — a
      graph-shaped box held open for data that cannot arrive, which is the
      exact arrangement that ruling threw out. A reserve is a promise that
@@ -441,8 +438,7 @@ export function contributionCalendarProps(
   };
 }
 
-/* ONGOING WORK AS ONE STREAM (owner, 2026-11-02, issue #399, mock 04:
- * "Implement the 04 one stream and combine both entries"). The repositories
+/* ONGOING WORK AS ONE STREAM (2026-11-02, issue #399). The repositories
  * and the commits were two columns of one section; they are one dated list
  * now, newest first, and what the repositories column said about a release
  * rides on the commit that release was cut from. The repositories panel is
@@ -450,7 +446,7 @@ export function contributionCalendarProps(
  * empty release map, so the stream renders every commit and marks no version
  * — the honest face of not knowing one.
  *
- * THE SECTION CARRIES NO FRESHNESS LINE (owner ruling, 2026-09-12, on the live
+ * THE SECTION CARRIES NO FRESHNESS LINE (2026-09-12, on the live
  * page: "DATA THROUGH SEP 12, 2026 · LAST CAPTURE JUST NOW" goes): every entry
  * is dated in its own byline, and the contributions panel keeps its
  * data-through line where the reader meets that panel, under the calendar.

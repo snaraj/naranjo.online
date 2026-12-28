@@ -1,4 +1,4 @@
-/* The tracker-chronicle block (owner direction, 2026-10-16): the token board
+/* The tracker-chronicle block (2026-10-16): the token board
  * and the contribution calendar, drawn as ONE diagram on one timeline — the
  * daily lines over the year's cells, the large figures above and each
  * source's account below.

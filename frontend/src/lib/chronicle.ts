@@ -1,4 +1,4 @@
-/* The chronicle's adapter (owner direction, 2026-10-16): the trackers' board
+/* The chronicle's adapter (2026-10-16): the trackers' board
  * and the calendar, composed into ONE diagram on one timeline.
  *
  * Nothing is re-derived here. The calendar's sets come from
@@ -42,7 +42,7 @@ import {
  * the projects panel for the pull requests its repositories have closed. */
 export const chroniclePanelIds: readonly string[] = [...calendarPanelIds, codingProjectsPanelId];
 
-/* The figures beside the graph, in the owner's words (2026-10-16): the
+/* The figures beside the graph (2026-10-16): the
  * contributions' two, and the words a source's two are made of (2026-10-21). */
 export const pullsLabel = 'Pull Requests Closed';
 export const commitsLabel = 'Commits Pushed';
@@ -50,11 +50,10 @@ export const tokensWord = 'Tokens';
 export const overallCaption = 'overall';
 export const latestLabel = 'Latest Day';
 
-/* AN ACCOUNT IS A LEAF OF THE CHAINED TOME (owner, 2026-10-20, picking T3 of
- * the tome's five settings, after "remove 'itemised' insted just put cache
- * write and cache read"). It opens on its lifetime, in all, and then reads the
- * same rows in the same order as every other account (owner, 2026-10-16:
- * "they must be aligned"): its cache, read and written; the two windows every
+/* AN ACCOUNT IS A LEAF OF THE CHAINED TOME (T3, 2026-10-20, separate cache reads
+ * and writes). It opens on its lifetime, in all, and then reads the
+ * same rows in the same order as every other account (aligned since 2026-10-16):
+ * its cache, read and written; the two windows every
  * source reports; and its records. The input and output totals and the row
  * that said how much of the lifetime they itemised are not printed — what
  * each model took in and gave out reads on the tome's second leaf, model by
@@ -89,8 +88,7 @@ export const chronicleEmptyNote = 'no tracker data captured yet';
 export const contributionsKey = 'contributions';
 /* The figure a day reads as when nothing was measured on it. */
 export const noReading = '—';
-/* The span the graph and the calendar cover (owner, 2026-10-16: "make the
- * graph represent the entire heatmap not just a subsection"), as the figures'
+/* The span the graph and the calendar cover (2026-10-16), as the figures'
  * captions name it. */
 export const windowName = 'past year';
 /* The ink the contributions layer is drawn in: the calendar's own green. */
@@ -203,9 +201,8 @@ export function chronicleProps(
      when it is padding or still in the future. A source that stopped
      reporting leaves its later days unmeasured — drawn hollow — instead of
      taking them out of the window, which is how a stale feed used to read as
-     a calendar that simply ended early (owner, 2026-10-16: "github heatmap is
-     not updating properly, and not catching it means a fault in testing
-     procedures"). The last day is today, or a later day a payload already
+     a calendar that simply ended early (2026-10-16). The last day is today, or a
+     later day a payload already
      measured, which is the calendar's own anchor rule. */
   const reference = calendar.sets.find((set) => set.columns.length > 0);
   const cells = reference === undefined ? [] : flatten(reference.columns);
@@ -281,10 +278,8 @@ export function chronicleProps(
     daily: commits
   };
 
-  /* THE FIGURES FOLLOW THE PICKED SEAL, and the tokens open the roll (owner,
-     2026-10-21: "put Codex tokens the first thing that renders on the website,
-     the order should be codex, then claude then contributions"; asked what
-     the figures should read, the owner picked "follow the picked seal"). A
+  /* THE FIGURES FOLLOW THE PICKED SEAL, and the tokens open the roll (Codex first,
+   figures follow the selected seal, 2026-10-21). A
      source's seal reads that source's tokens over its whole life, followed
      day by day as the reader scrubs, and its latest measured day; the
      contributions' seal reads what the contributions are made of. Every seal
@@ -366,7 +361,7 @@ export function chronicleProps(
     /* The calendar's weeks; while either calendar panel is still in flight,
        the year it will fill, so the graph and the calendar hold their boxes
        and draw no day they were not given. A panel that answered with nothing
-       holds nothing (owner ruling, 2026-08-24: a reserve is a promise that
+       holds nothing (2026-08-24: a reserve is a promise that
        something is coming). */
     weeks: reference?.columns.length ?? (activityEnvelope === null || usageEnvelope === null ? pendingWeeks : 0),
     layers,

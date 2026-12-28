@@ -1,7 +1,7 @@
 ;; producer.sb — the OS-enforced capability boundary the usage-series producer
 ;; runs inside (issue #142; 2026-08-24 security review, round 3, finding 1).
 ;;
-;; WHY THIS FILE EXISTS. The owner's ruling is that the step which walks raw
+;; The step that reads raw
 ;; local transcripts must be STRUCTURALLY unable to start an agent session or
 ;; reach a network. Until this file, that claim rested on an AST lint over the
 ;; producer's import names. A lint over import NAMES cannot carry it, and the
@@ -23,7 +23,7 @@
 ;;   (deny process-fork)  No new process can be created, by any spelling.
 ;;       fork(2), vfork(2), posix_spawn(2) and everything layered on them —
 ;;       os.system, os.popen, subprocess, multiprocessing — fail with EPERM.
-;;       This is the owner's "cannot spawn a session" ruling, enforced.
+;;       The producer therefore cannot start a separate session.
 ;;
 ;;   (deny network*)      No socket may be opened, bound, or connected, so no
 ;;       byte of a transcript can leave over a network from inside this step

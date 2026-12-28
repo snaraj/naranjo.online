@@ -82,7 +82,7 @@ export type BossIconSet = ReadonlyMap<string, string>;
 /* The shell heading before any envelope arrives; afterwards the ORIGIN's own
  * title rides the envelope, exactly as it always has.
  *
- * It lost the word "Stats" with the levels grid the owner cut (2026-09-03,
+ * It lost the word "Stats" with the retired levels grid (2026-09-03,
  * issue 287), which is also what the origin's own served title dropped in the
  * same change (SPEC §8.16, internal/panels/config). The two are still separate
  * strings for a reason — this one is the page's own word for a panel that has
@@ -92,14 +92,14 @@ export type BossIconSet = ReadonlyMap<string, string>;
 export const bossLogFallbackTitle = 'Old School RuneScape';
 
 /* The two honest non-data states, verbatim from the retired component. The
- * third — the empty-skills line — left with the skills grid the owner cut
+ * third — the empty-skills line — left with the retired skills grid
  * (2026-09-03, issue 287): a note about a surface nothing renders is a
  * sentence nobody can reach. */
 export const bossLogLoadingNote = 'Loading the boss log.';
 export const bossLogUnavailableNote = 'Boss data is unavailable right now.';
 
 /* ---------------------------------------------------------------------------
- * The ticker (owner directive, 2026-09-03, issue 287)
+ * The ticker (2026-09-03, issue 287)
  *
  * The three-column tally grid became one scrolling strip: every boss the
  * hiscores list, in their order, each an icon and its count. The grid's
@@ -118,7 +118,7 @@ export const bossLogUnavailableNote = 'Boss data is unavailable right now.';
  *
  * The account is still never read. It is not in this file and it is not in
  * any accessible name. The lead line that counted bosses fought and kills is
- * gone (owner directive, 2026-09-04, issue 292: noise); the strip leads with
+ * gone (2026-09-04, issue 292: noise); the strip leads with
  * the collection's figure alone.
  * ------------------------------------------------------------------------ */
 
@@ -127,9 +127,8 @@ export const bossLogEmptyBossesNote = 'No boss kills reported.';
 /* The strip's accessible name. */
 export const bossLogStripLabel = 'Boss kill counts, in the hiscores\' order';
 
-/* The strip's order is the hiscores' own (owner, 2026-10-19: "by the order in
- * which they appear in the runelite plugin viewer" — RuneLite's Hiscore
- * panel, which lists the bosses as the hiscores do). The origin keeps the
+/* The strip's order is the hiscores' own (RuneLite's Hiscore panel order,
+ * 2026-10-19). The origin keeps the
  * upstream order (internal/panels/mapping.go), so the strip keeps the
  * payload's: a redraw of the same payload is byte-identical, and no count can
  * move a boss. An unreported count reads as the absence it is. */

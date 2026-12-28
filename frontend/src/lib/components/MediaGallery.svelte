@@ -1,16 +1,14 @@
-<!-- MediaGallery is the sheet's last section (owner directive, 2026-09-03,
+<!-- MediaGallery is the sheet's last section (2026-09-03,
   issue 287): a mosaic of tiles, a page at a time, and a native <dialog> that
-  is the stage. Drawings and films share the one grid in manifest order (owner,
-  2026-11-02, issue 399: "let's combine videos and drawings"), so the set
+  is the stage. Drawings and films share the one grid in manifest order (issue 399,
+  2026-11-02), so the set
   switch that chose between them is gone; what an item is lives under it on
   the stage.
 
-  A FILM'S TILE OPENS THE STAGE LIKE A PICTURE'S (issue 384). The user, on an
-  iPhone, 2026-10-22: "the videos are not responsive to the touch, I should be
-  able to click the video to expand it just as the pictures in the gallery".
+  A FILM'S TILE OPENS THE STAGE LIKE A PICTURE'S (issue 384). On iPhone a tap
+  anywhere on the tile opens the film in the dialog as of 2026-10-22.
   That supersedes two earlier rulings this component carried — a film playing
-  INLINE in its own tile and never in the dialog (issue 233), and "the
-  sensitive area should only be the button and not the entire video" (the play
+  INLINE in its own tile and never in the dialog (issue 233), and a separate play target (the play
   control of issue 243) — because together they made a film the one tile in
   the row that a press on the picture did nothing to. So every tile is now the
   same button over the same lazy preview, a film's carrying a play mark that
@@ -49,7 +47,7 @@
 
   let { items, width, height, pageSize = 5 }: MediaGalleryProps = $props();
 
-  /* THE MOSAIC'S PAGE (owner, 2026-11-02, issue 399): every item in manifest
+  /* THE MOSAIC'S PAGE (2026-11-02, issue 399): every item in manifest
      order, films and drawings together, a page of tiles at a time. */
   let page = $state(1);
   const pages = $derived(pageCount(items.length, pageSize));
@@ -394,7 +392,7 @@
 {/if}
 
 <style>
-  /* THE MOSAIC (owner, 2026-11-02, issue 399): six columns at the reading
+  /* THE MOSAIC (2026-11-02, issue 399): six columns at the reading
      width and two on a phone, every row a fixed height, and each tile spanning
      the cells its shape names (lib/mosaic.ts), so a page of any count fills its
      rows to the edge (owner rule: content short of its container's edge is a

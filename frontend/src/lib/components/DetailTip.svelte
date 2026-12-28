@@ -1,5 +1,5 @@
-<!-- DetailTip is the page's ONE hover-detail primitive (owner directive,
-  issue 136 rule 1: one card object, not per-section markup — and the same
+<!-- DetailTip is the page's ONE hover-detail primitive (issue 136 rule 1: one card
+  object, not per-section markup — and the same
   rule applies to the readout that hangs off one).
 
   It exists because there were two of them, and only one was any good. The
@@ -7,8 +7,7 @@
   then its figures as labelled rows — while the skill tiles had a bare
   `title=` attribute, which is the browser's own tooltip: no styling, no
   tokens, a half-second delay before it appears, and a shape that varies by
-  operating system. The owner asked for the two to be ALIGNED rather than for
-  the better one to be copied, so there is now one component and both call
+  operating system. Both readouts share one component so the two call
   sites render it.
 
   CONTENT IS DATA, NOT MARKUP. A caller passes a TipDetail — a name and a
@@ -77,7 +76,7 @@
      as unused, which is a detail that never appears and a green build. The
      action reports into it from the pointer handler, and the update lands in
      the same task's microtask checkpoint — before the frame paints, which is
-     the responsiveness the owner asked to keep. */
+     the original responsiveness. */
   let open = $state(false);
 </script>
 
@@ -139,8 +138,8 @@
 
   /* Reveal is an attribute the action sets, in the same task as the pointer
      event that caused it, so the box appears in the frame the pointer entered
-     rather than after one. There is deliberately no transition: the owner
-     asked for the responsiveness to be kept, and a fade is a frame of
+     rather than after one. There is deliberately no transition: the design requires the
+     responsiveness to be kept, and a fade is a frame of
      latency a reader can feel. Nothing here animates, so there is nothing for
      a reduced-motion preference to have to switch off. */
   .cell-tip[data-tip-open='true'] {

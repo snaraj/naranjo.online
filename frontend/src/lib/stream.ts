@@ -1,5 +1,4 @@
-/* The stream's paging and filtering (owner, 2026-11-02, issue #399: "Keep it
- * at 5 entries with sleek pagination"). Three pure functions the stream
+/* The stream's paging and filtering (2026-11-02, issue #399). Three pure functions the stream
  * component pages and filters its rows with, kept here rather than in the
  * component so the node suite executes them: which rows a filter keeps, how
  * many pages they make, and which rows one page shows. The gallery's mosaic
@@ -7,7 +6,7 @@
 
 import type { StreamFilter, StreamKind, StreamRow } from './blocks.ts';
 
-/* The kinds each feed keeps (owner, 2026-11-03, issue #401): the commit feed
+/* The kinds each feed keeps (2026-11-03, issue #401): the commit feed
  * is the public commits and the private days among them, the merge feed the
  * merged pull requests, the release feed the releases. Every kind is in
  * exactly one feed, so every entry is too. */

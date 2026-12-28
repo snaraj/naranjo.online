@@ -1,6 +1,4 @@
-/* THE TORCHES' FIRE (owner, 2026-10-19: "add torches to the sides of the
- * border and light them up with nice fire animations (that you build from
- * scratch) at nighttime, during the day they can be extinguished").
+/* THE TORCHES' FIRE (2026-10-19).
  *
  * A pixel flame from a heat field, the way the old demo fires were made: a
  * small grid of heat values, fed at the bottom where the torch's cup burns,
@@ -200,9 +198,8 @@ export function firePixels(fire: Fire, palette: Uint8ClampedArray, out: Uint8Cla
   }
 }
 
-/* THE LIGHT IT THROWS (owner, 2026-10-19: "the light and fire should behave
-   and look like a fire reflection on a real surface. we should see slightly
-   dimming"). How bright the flame is this frame, and which way it leans, read
+/* THE LIGHT IT THROWS (2026-10-19). How bright the flame is this frame, and which
+   way it leans, read
    from the field itself so the light on the wall moves with the fire drawn
    above it. A burning flame's total heat wanders between fireLightLow and
    fireLightHigh (measured over 2000 frames: 337 to 435, the middle 80% 371 to
@@ -259,9 +256,7 @@ export function nextGlow(glow: Glow, thrown: Firelight, random: () => number, te
   };
 }
 
-/* EVERY TORCH IS ITS OWN FIRE (owner, 2026-10-19: "the lights do not all have
-   the same gif feel … in the real world the lights would all move, behave and
-   shine lights in different ways"). A torch's temper is drawn once from its
+/* EVERY TORCH IS ITS OWN FIRE (2026-10-19). A torch's temper is drawn once from its
    seed, so it is the same torch on every load: how far its base breathes, how
    fast it cools (tall or short), how sharply it tapers, the share of the
    loop's frames it steps on (its flicker's tempo), how quickly its light
@@ -352,9 +347,8 @@ export function kindledFire(seed: number, temper: Temper = steadyTemper): Fire {
   return fire;
 }
 
-/* THE AIR AROUND IT (owner, 2026-10-19: "make the lights seem a bit more real
-   by adding light particle diffusion against all the surfaces that it is
-   hitting"). Two kinds of mote, in a field moteColumns by moteRows centred on
+/* THE AIR AROUND IT (2026-10-19). Two kinds of mote, in a field moteColumns by
+   moteRows centred on
    the flame, half a torch unit a pixel: sparks, thrown up from the flame's tip
    now and then (more from a brighter fire and a sparkier torch), rising fast,
    bending with its lean and burning out inside a second; and dust, the air's

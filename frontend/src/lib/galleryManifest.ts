@@ -152,7 +152,7 @@ export interface GalleryItem {
   readonly title?: string;
   readonly description?: string;
   readonly link?: GalleryManifestLink;
-  /* The named set this item belongs to (owner sketch, 2026-08-31, issue
+  /* The named set this item belongs to (2026-08-31, issue
    * 275): the Media block's dropdown groups items by this label, verbatim.
    * Optional and additive — an item without one falls into the kind-derived
    * default set downstream (image → Drawings, video → Videos), so every

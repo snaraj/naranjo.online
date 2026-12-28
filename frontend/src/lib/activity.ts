@@ -428,7 +428,7 @@ export function releaseTitleLink(release: VCSRelease): ActivityLink {
 }
 
 /* ---------------------------------------------------------------------------
- * What the COMMITS section renders from (owner directive, 2026-09-03, issue
+ * What the COMMITS section renders from (2026-09-03, issue
  * 287). The adapter that turned this envelope into a whole panel's props moved
  * and became a composite: the calendar it drew is now one of three the commits
  * section cycles between, and the section reads two panels, so its adapter
@@ -438,7 +438,7 @@ export function releaseTitleLink(release: VCSRelease): ActivityLink {
  * and is imported from there.
  *
  * The reserve the log's box was computed from left this module entirely
- * (owner design decision, 2026-09-11, issue 318). The rows are Ongoing Work's
+ * (2026-09-11, issue 318). The rows are Ongoing Work's
  * stream now (issue #399), which reserves one page of entries, so the number
  * is `streamPageRows` in lib/commits.ts beside the adapter that pages them.
  * ------------------------------------------------------------------------ */

@@ -498,8 +498,8 @@ type VCSActivityData struct {
 	// snapshot says.
 	Coverage string `json:"coverage,omitempty"`
 	// PrivateActivity carries the account's PRIVATE contribution days, one
-	// entry per day that had any, newest first (issue #315). It is how the
-	// owner's ruling — private work is marked the way its host marks it — is
+	// entry per day that had any, newest first (issue #315). It is how the rule —
+	// private work is marked the way its host marks it — is
 	// served without serving a private repository: an aggregate is the whole
 	// row, and no name, URL, identity, subject or description of a private
 	// repository ever reaches it.
@@ -511,7 +511,7 @@ type VCSActivityData struct {
 	// CommitWeeks holds the commits the account pushed each day, public and
 	// private repositories alike, in the SAME week columns as Weeks: the same
 	// number of seven-day columns, Sunday first, the same window and the same
-	// zero padding after EndDate (owner direction, 2026-10-16: the trackers
+	// zero padding after EndDate (2026-10-16: the trackers
 	// board's "Commits Pushed"). Its days come out of the SAME credentialed
 	// request as the calendar — the commit buckets are asked for in aliased
 	// sub-collections that split the calendar's own window at seams computed
@@ -566,7 +566,7 @@ const (
 // and a breaking change mints a new kind version): one row per
 // repository the owner publishes, carrying what its host currently says about
 // it. Rows arrive most recently pushed first, DERIVED from the account's own
-// public listing at fetch time (issue 281): the owner's ruling is that a new
+// public listing at fetch time (issue 281): the requirement is that a new
 // public repository appears without a release, so membership is the
 // listing's to report — bounded by the account pin, the name grammar, the
 // exclusion list, and the served-row cap in mapRepositoryListing, which is
@@ -608,8 +608,8 @@ type CodingProject struct {
 	// document carries no such figure, and a dash says "not known" where a
 	// zero would claim "none ever".
 	ClosedPulls *int64 `json:"closedPulls,omitempty"`
-	// Pinned marks a row the owner has PINNED on the host (owner directive,
-	// 2026-09-11). It is curation expressed where the owner already expresses
+	// Pinned marks a row the owner has PINNED on the host (2026-09-11). It is curation
+	// expressed where the owner already expresses
 	// it — pinning a repository puts it on the page with no edit here — and it
 	// is served as a flag rather than acted on here, because which rows the
 	// PAGE lists is the page's decision and this producer's job is to say
@@ -1203,7 +1203,7 @@ const calendarWindowDays = 357
 // The roster is DERIVED from the listing rather than enumerated here, for
 // exactly the reason the boss list is derived from the hiscores table: an
 // enumerated list silently drops everything created after the last edit,
-// and the owner's ruling is that a new public repository appears on its own.
+// and the requirement is that a new public repository appears on its own.
 // Curation is the explicit Exclude list — data, never a whitelist that goes
 // stale.
 //
@@ -1241,7 +1241,7 @@ type codingProjectsFetchSpec struct {
 	// Repositories optionally names the CREDENTIALED query document, preferred
 	// over the public listing whenever the credential is present (issue #317).
 	// It exists because the listing document carries neither of the two
-	// figures the owner's columns ask for — the released version and the
+	// figures the columns require — the released version and the
 	// all-time closed pull-request count — and reading them per repository
 	// would be one request per row per refresh.
 	//
@@ -1308,8 +1308,8 @@ const (
 
 // vcsCommitsFetchSpec configures the recent-commit producer: TWO credentialed
 // query documents against one fixed endpoint, replacing the hand-spelled list
-// of three repository URLs the panel shipped with (issue #315). The owner's
-// ruling is that the log shows every contribution on every project, and a list
+// of three repository URLs the panel shipped with (issue #315). The requirement is
+// that the log shows every contribution on every project, and a list
 // somebody maintains can only ever show what its last edit knew.
 //
 // The list is gone; the property it protected is not. The old comment here
@@ -1797,8 +1797,8 @@ type repositoriesViewer struct {
 	// against the configured account before any row is stamped with it.
 	Login string `json:"login"`
 	// PinnedItems is the account's own PINNED set, which is the owner's
-	// curation expressed where the owner already expresses it (owner
-	// directive, 2026-09-11): pinning a repository on the host is what puts
+	// curation expressed where the owner already expresses it (2026-09-11): pinning a
+	// repository on the host is what puts
 	// it on the page, with no edit here and no release.
 	PinnedItems  pinnedConnection       `json:"pinnedItems"`
 	Repositories repositoriesConnection `json:"repositories"`
@@ -1830,8 +1830,7 @@ type repositoriesConnection struct {
 
 // repositoryNode is one repository row of the credentialed listing. Its
 // admission is the identical two-tier gate mapRepositoryListing applies to the
-// public document, over the identical facts plus the two the owner's columns
-// added (issue #317).
+// public document, over the identical facts plus the two the extra columns added (issue #317).
 type repositoryNode struct {
 	// Name is the repository's public name.
 	Name string `json:"name"`
@@ -2444,7 +2443,7 @@ const (
 	// count before doing anything destructive.
 	//
 	// That second gate is no longer the FAR TIGHTER one, and saying so would
-	// now be false: the owner raised MaxPanelResponseBytes to this same
+	// now be false: MaxPanelResponseBytes increased to this same
 	// 128 KiB on 2026-08-24, precisely so a document the pipeline can carry
 	// is a document the origin can serve. The two checks measure different
 	// bytes, though, and the difference runs the safe way: this one bounds
@@ -2904,8 +2903,7 @@ type usageSeriesSource struct {
 	// null` — or a producer that emitted the key and forgot the number —
 	// decoded to a plain 0, satisfied the completeness rule, and overwrote a
 	// truthfully null tile with a figure nobody measured. A null is now
-	// refused by name rather than published as a zero (owner directive,
-	// 2026-08-28: "if its either 0 or unknown I rather it be Unknown").
+	// refused by name rather than published as a zero (2026-08-28).
 	Derived map[string]*int64 `json:"derived"`
 	// Stats carries the CAPTURED lifetime-class figures, keyed by the closed
 	// usageSeriesStatKeys vocabulary (issue #276). Absent as a SECTION only

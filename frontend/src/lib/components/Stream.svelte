@@ -1,10 +1,9 @@
 <!-- Stream is one dated column of entries, newest first, a page at a time
-  (owner, 2026-11-02, issue 399, mock 04: "Implement the 04 one stream and
-  combine both entries … Keep it at 5 entries with sleek pagination"). It
+  (2026-11-02, issue 399). It
   replaced the sheet's two columns side by side, and the scroll box and the
   phone's "show all" disclosure with them.
 
-  THREE FEEDS OF THE RECENT WORK (owner, 2026-11-03, issue 401): the marks
+  THREE FEEDS OF THE RECENT WORK (2026-11-03, issue 401): the marks
   choose the commits, the merges or the releases, and the stream opens on the
   first. ONE SHAPE FOR EVERY ENTRY whatever its feed: a mark for its kind, a
   byline — where, when, and the version when there is one — the subject under
@@ -14,7 +13,7 @@
   link grows the entry, so every entry is the same pitch whatever it says.
 
   THE FILTERS ARE MARKS, not words: the active one is the brand's ink, with no
-  underline and no ground (owner: "don't underline it"), and pressing one makes
+  underline and no ground, and pressing one makes
   its mark shine and throws three sparks — only where the reader has not asked
   for less motion. Each mark is drawn here rather than through Icon because the
   shine has to be masked by the mark's own strokes; the strokes are the same

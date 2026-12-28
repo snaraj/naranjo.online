@@ -171,7 +171,7 @@ func newHandler(assets fs.FS) (*handler, error) {
 	}
 	// One document for every visitor: every visit is the night, and the
 	// reading-mode variants the origin once stamped from a theme cookie went
-	// with the control that set it (owner, 2026-10-19). A cookie left over
+	// with the control that set it (2026-10-19). A cookie left over
 	// from that control changes nothing.
 	return &handler{files: files, index: index}, nil
 }

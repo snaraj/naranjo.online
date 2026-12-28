@@ -1,8 +1,8 @@
-/* The repositories panel's information module (owner directive, issue 134;
+/* The repositories panel's information module (issue 134;
  * live since issue 242): the owner's public repositories as the origin reads
  * them, and the one link shape every repository address on this page takes.
  *
- * THE ROSTER IS THE PANEL'S (issue 281). The owner's ruling reversed the
+ * THE ROSTER IS THE PANEL'S (issue 281). The change reversed the
  * curated-seven reading of 2026-08-29: a new public repository must appear
  * on the site without a release, so the origin enumerates the account's own
  * public listing and this module admits whatever roster the payload carries.
@@ -14,7 +14,7 @@
  * owner's repositories show and can never point a link at another host or
  * an unparseable path.
  *
- * WHAT READS IT NOW (owner, 2026-11-02, issue #399). The repositories stopped
+ * WHAT READS IT NOW (2026-11-02, issue #399). The repositories stopped
  * being a column of their own when Ongoing Work became one stream: what the
  * stream takes from this panel is each repository's latest release and the
  * commit its tag names, so a commit that IS a release carries the version

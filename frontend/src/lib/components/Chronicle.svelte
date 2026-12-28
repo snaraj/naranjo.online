@@ -1,23 +1,20 @@
-<!-- Chronicle is the trackers' one diagram (owner direction, 2026-10-16): the
+<!-- Chronicle is the trackers' one diagram (2026-10-16): the
   large figures beside the graph, the picked layer's daily line, and the same
   layer's calendar of cells under it, with each source's account below.
 
-  IT IS WRITTEN ON A ROLL (owner, 2026-10-20, picking "The Rotulus" of ten
+  IT IS WRITTEN ON A ROLL (2026-10-20, picking "The Rotulus" of ten
   ways to make the trackers one piece with the tome under them): parchment
   hung level on the wall by a cord between two upright rollers, the role
   scroll's own rollers stood on end. The figures open it as its incipit under
   one illuminated initial; the line is inked across it and the days are
   squares inked in the calendar's greens, darker as a day was busier, with no
-  mark for the busiest ("we don't need to highlight the highest day like
-  that"). Three wax seals hanging from its first roller pick what it shows,
+  mark for the busiest. Three wax seals hanging from its first roller pick what it shows,
   and a green seal hangs under its edge at the day being read. It unrolls
   from its middle the first time it is seen.
 
-  The line IS the calendar read as a line ("make the graph represent the entire
-  heatmap not just a subsection"): it covers exactly the weeks the calendar
+  The line IS the calendar read as a line: it covers exactly the weeks the calendar
   shows, each day standing over its own week's column, and picking a layer
-  redraws both ("it makes no sense that the graph doesn't change to show
-  contributions when I pick contributions"). It moves the way a brokerage chart
+  redraws both. It moves the way a brokerage chart
   does: a pointer, a finger or the arrow keys pick a day, the day's reading
   rides above the cursor, the line ahead of it dims, its cell is outlined, and
   every figure reads that day until the reader lets go; pointing at a cell
@@ -81,7 +78,7 @@
   let pointerY = 0;
 
   const layer = $derived(layers.find((candidate) => candidate.key === layerKey) ?? layers[0]);
-  /* The figures beside the graph are the picked seal's own (owner, 2026-10-21). */
+  /* The figures beside the graph are the picked seal's own (2026-10-21). */
   /* While no layer has landed the figures' room is held: each slot sets one
      no-break space in every line, so it takes a landed figure's lines and
      baselines exactly and shows nothing. */
@@ -562,7 +559,7 @@
           </div>
 
           {#if days.length > 0 && layers.length > 1}
-            <!-- The diagram's layer (owner direction, 2026-10-16): three wax
+            <!-- The diagram's layer (2026-10-16): three wax
               seals hanging from the roll's first roller, each its layer's
               name and nothing else; the picked one hangs lower, and its name
               is written beside them. -->
@@ -952,7 +949,7 @@
   /* A day is a square inked on the parchment: a quiet day a faint square,
      and a busier one in a deeper green, the calendar's greens from the
      lightest to the darkest, as ink deepens on a skin. The busiest day is
-     simply the deepest (owner, 2026-10-20). The key below inks the same five
+     simply the deepest (2026-10-20). The key below inks the same five
      steps, and every day says its count in words when it is read. */
   .chronicle-cell {
     fill: var(--keep-parchment-ink);

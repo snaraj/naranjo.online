@@ -1,5 +1,5 @@
-/* THE CHAINED TOME (owner, 2026-10-20: T3, "the corbel", of the tome's five
- * settings). The accounts are leaves of one illuminated tome lying open on a
+/* THE CHAINED TOME (T3, corbel mount, 2026-10-20). The accounts are leaves of one
+ * illuminated tome lying open on a
  * lectern built out from the wall on a stepped stone corbel, a dagged madder
  * cloth hanging from its desk and a heavy chain run from the tome's corner to
  * a staple leaded into the masonry.
@@ -37,9 +37,8 @@ export function openingLeaves(opening: number, single: boolean): number[] {
   return single ? [opening] : [opening * 2, opening * 2 + 1];
 }
 
-/* THE LEAVES STILL TO TURN, AND THE ONES TURNED (owner, 2026-11-02, issue
- * #399: "on the phone it needs to be more readable that there are more pages;
- * this is a book, so use that"). An open book shows them as the edges of its
+/* THE LEAVES STILL TO TURN, AND THE ONES TURNED (2026-11-02, issue #399). An open
+ * book shows them as the edges of its
  * stacked leaves: those ahead under the open leaf's outer edge, those behind
  * under its other edge. Counted in LEAVES on a spread as on a phone, so a pair
  * turned is two edges, and capped, because past a handful of leaves a stack

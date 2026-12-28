@@ -12,7 +12,7 @@ read-only data volume described by ADR 0012.
 
 ## The Keep's surfaces
 
-The sheet is a castle wall (owner direction, 2026-10-19). Its two tiles,
+The sheet uses a castle wall texture (2026-10-19). Its two tiles,
 `images/keep/wall-night.webp` (193,088 bytes) and `images/keep/wall-day.webp`
 (100,012 bytes), are derived from ONE third-party photograph, credited with its
 licence in the repository's `ATTRIBUTION.md`: cropped, made seamless, sharpened
@@ -29,8 +29,6 @@ torches' light falls through); none carries third-party material. The sky
 behind the sheet and the torches' fire, sparks and lit dust are drawn in code
 (`src/lib/sky.ts`, `src/lib/fire.ts`) and ship no image at all.
 
-The picture bands and their `textures/` directory are gone (owner direction,
-2026-10-16: "remove the stock image from this only leave it with my name"),
-the citadel painting with them — its licence was never verified, and the four
-Unsplash photographs before it had stopped being shown. They remain in the
-repository's history.
+The picture bands and their `textures/` directory were removed on 2026-10-16.
+The citadel painting had no verified licence, and the four earlier Unsplash
+photographs were no longer displayed. They remain in the repository history.

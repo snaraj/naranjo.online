@@ -1,4 +1,4 @@
-/* THE CHAINED TOME'S DRAWING (owner, 2026-10-20: T3, the corbel). Paints what
+/* THE CHAINED TOME'S DRAWING (2026-10-20: T3, the corbel). Paints what
  * lib/tome.ts lays out — the corbel, the desk and its lip, the dagged cloth,
  * the hasp, the staple and the chain — on a canvas, once for each size. The
  * light is laid in once too, at the resting brightness of the torches beside

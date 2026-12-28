@@ -1,5 +1,5 @@
-<!-- Icon draws one glyph of the Hairline family (owner design decision,
-  2026-09-11, issue 313). It is the ONLY place on the site that writes an
+<!-- Icon draws one glyph of the Hairline family (2026-09-11, issue 313). It is the ONLY
+  place on the site that writes an
   <svg> for a mark, which is what makes the family one contract: the viewBox,
   the four stroke attributes and the assistive-technology posture are written
   once here, and lib/icons.ts holds nothing but the drawings.

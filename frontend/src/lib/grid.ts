@@ -1,5 +1,5 @@
 /* Pure helpers behind the page's calendar heatmap — the Chronicle's year of
- * cells (owner direction, 2026-10-16). Token consumption per day and
+ * cells (2026-10-16). Token consumption per day and
  * version-control contributions per day are laid on it alike; they differ
  * only in the noun they count, so these helpers take prepared cells and know
  * nothing about either source.
@@ -164,8 +164,8 @@ export function seriesCells(startDate: string, totals: readonly number[]): GridC
 
 /* monthAbbreviations indexes month numbers 1..12 with the three-letter form
  * (issue 189: replaces the earlier single-initial axis, which could not tell
- * March from May or June from July — exactly the ambiguity the owner's
- * reference designs avoid by spelling three letters). */
+ * March from May or June from July — exactly the ambiguity the reference designs avoid
+ * by spelling three letters). */
 const monthAbbreviations = [
   'Jan',
   'Feb',
@@ -282,7 +282,7 @@ export function visibleMonths(
 }
 
 /* formatCalendarDate renders a plain ISO date as "Aug 12" (or, with a year,
- * "Aug 12, 2026") the way the owner's reference designs read a date — never
+ * "Aug 12, 2026") the way the reference designs read a date — never
  * as the ISO form a machine wrote it in. Returns null for anything that is
  * not a well-formed calendar date, so a caller can fall back to the RAW
  * string rather than mis-format one: the hostile-string floor (a payload
@@ -303,13 +303,13 @@ export function formatCalendarDate(date: string, withYear: boolean): string | nu
   return withYear ? `${label}, ${year}` : label;
 }
 
-/* cellPeriod is the day phrase the owner's reference designs pair with a
+/* cellPeriod is the day phrase the reference designs pair with a
  * value — "on Aug 13" (issue 189). It is the ONE function that knows how a
  * cell's date reads, so cellLabel's accessible text and the DetailTip card can
  * never drift apart by one growing its own date formatting later. Empty for
  * an undated cell: there is no calendar phrase for a source that cannot date
  * itself. The weekly, monthly and cumulative phrasings left with the display
- * lenses (owner directive, 2026-09-03, issue 287: one graph per source,
+ * lenses (2026-09-03, issue 287: one graph per source,
  * cycled, never re-read through a lens). */
 export function cellPeriod(cell: GridCell): string {
   if (!cell.date) {
@@ -394,7 +394,7 @@ export function formatMagnitude(value: number): string {
 /* formatMagnitudeFixed is the same reading with the decimal place KEPT: the
  * token board's figures are read down a column against each other, and a
  * column that alternates "129M" with "44.9B" is a column whose digits no
- * longer line up (owner directive, 2026-09-11 — the approved board prints
+ * longer line up (2026-09-11 — the approved board prints
  * "129.0M"). Identical below the floor, where the exact grouped figure is
  * what both write.
  *
@@ -433,8 +433,7 @@ function magnitudeStep(value: number): { scaled: number; suffix: string } | null
 /* A calendar cell's state. A day nobody measured is NOT a day that measured
  * nothing: the first is drawn hollow, the second as the empty step of the
  * ramp. Conflating them is how a feed that stopped arriving reads as a quiet
- * month (owner, 2026-10-16: "github heatmap is not updating properly, and not
- * catching it means a fault in testing procedures"). */
+ * month (2026-10-16). */
 export function measuredCell(value: number | null | undefined, peak: number): { measured: boolean; level: number } {
   if (value === null || value === undefined) {
     return { measured: false, level: 0 };

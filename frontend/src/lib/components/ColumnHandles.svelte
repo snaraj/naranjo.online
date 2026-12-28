@@ -225,7 +225,7 @@
   }
 </script>
 
-<!-- The reader's grip on the page width (owner directive, 2026-08-24).
+<!-- The reader's grip on the page width (2026-08-24).
 
   TWO handles, mirrored, and that is a consequence of the layout rather than a
   preference: the column is centred, so both of its edges are equally "the
@@ -288,18 +288,16 @@
      itself, because a handle that computed the column's edge from its own copy
      of that expression would be a second derivation free to drift.
 
-     Bare drag, with no visible bar at rest OR during the gesture (owner
-     directive, issue 177: "no bar, no animation... the edge is simply
-     draggable and the width follows the pointer"; issue 168: "I don't like...
-     how the ugly bars show when I drag it, lets also remove those bars").
+     Bare drag, with no visible bar at rest OR during the gesture (issues 177 and
+     168, no visible bar or animation).
      This element paints NOTHING itself, ever — the cursor (col-resize,
      styles.css) over the 44px hot zone is the whole pointer affordance, and
      the drag itself is instant with zero easing (columnWidth.ts's
      dragColumnRem tracks the pointer 1:1, and nothing here adds a transition
      on top of that). The only visible mark this control ever draws is the
      ordinary site focus ring below, and it is invisible until a keyboard
-     reader actually focuses the handle — the non-pointer affordance the
-     owner asked to keep, in the one state a mouse or touch drag never
+     reader actually focuses the handle — the keyboard affordance, in the one state
+     a mouse or touch drag never
      reaches. */
   .column-handle {
     -webkit-user-select: none;

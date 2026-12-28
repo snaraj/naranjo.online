@@ -1,24 +1,24 @@
-<!-- LedgerLog is the openable ruled row (owner directive, 2026-09-03, issue
+<!-- LedgerLog is the openable ruled row (2026-09-03, issue
   287): a line of facts across four columns, a chevron at its end, and a drawer
   of points that grows open underneath it.
 
-  IT IS THE ROW THAT OPENS, not a control tucked into the row. The owner asked
-  for the whole line to be the target, which is also the accessible answer — a
+  IT IS THE ROW THAT OPENS, not a control tucked into the row. The whole line is the
+  target, which is also the accessible answer — a
   32px chevron beside a 17px name is two things to aim at where there is one
   thing to do. So the row is a real `<button>` with `aria-expanded`, which
   brings keyboard operation, the disclosure role and the focus ring with it and
   needs no ARIA of this component's own.
 
   THE ENTRY'S OWN LINK LIVES INSIDE THE DRAWER, and that is a consequence of
-  the sentence above rather than a preference. The employers became links at
-  the owner's direction (2026-08-28, issue 243) and they stay links — but an
+  the sentence above rather than a preference. The employers became links (2026-08-28,
+  issue 243) and they stay links — but an
   anchor inside a button is invalid content, unreachable by a keyboard, and
   ambiguous to every assistive technology, so the two cannot share the row.
   Inside the drawer the link is a link, at the site's own touch floor, beside
   the points it belongs to.
 
-  WHAT IT SAYS CHANGED, not whether it exists (owner ruling, 2026-09-12, issue
-  326). The owner read an open row and counted the organisation's name three
+  WHAT IT SAYS CHANGED, not whether it exists (2026-09-12, issue
+  326). An open row repeated the organisation's name three
   times in it: the tile's initials, the heading, and this link. The tile
   carries a picture now, the heading keeps the name, and the link prints the
   HOST it goes to — where, not who. The component composes none of that: the
@@ -46,10 +46,10 @@
 
   let { rows, emptyNote, expandLabel, collapseLabel }: LedgerLogProps = $props();
 
-  /* Which rows are open, by key. Collapsed by default (owner directive,
-     2026-09-03: the section opens as a summary and expands on request), and
-     held as a set rather than a single index because the owner opens more than
-     one at a time when comparing two roles. */
+  /* Which rows are open, by key. Collapsed by default (2026-09-03: the section opens as a
+ * summary and expands on request), and
+     held as a set rather than a single index because several may be open at once when
+     comparing two roles. */
   let opened = $state(new Set<string>());
 
   function toggle(key: string): void {
@@ -76,7 +76,7 @@
           data-open={open ? 'true' : 'false'}
           onclick={() => toggle(row.key)}>
           <span class="ledger-span">{row.span}</span>
-          <!-- THE ORGANISATION'S OWN MARK (owner ruling, 2026-09-12, issue
+          <!-- THE ORGANISATION'S OWN MARK (2026-09-12, issue
             326). Issue 313 drew two letters here instead, on the reasoning
             that a logo is a trademark; the owner looked at four lettered
             squares and asked for the real marks, uniform and square. Each is a
@@ -108,17 +108,17 @@
           <span class="ledger-role">{row.role}</span>
           <span class="ledger-place">{row.place}</span>
           <!-- The chevron POINTS at what it does: down to open, up to close.
-            It is a glyph swap rather than a rotation (owner design decision,
-            2026-09-11, issue 313): a swap adds no transform, so a reader who
+            It is a glyph swap rather than a rotation (2026-09-11, issue 313): a swap
+            adds no transform, so a reader who
             asked for less motion sees the same thing everyone else does, and
-            the iron ring it hangs in (owner, 2026-10-19) never turns over. -->
+            the iron ring it hangs in (2026-10-19) never turns over. -->
           <span class="ledger-chevron" aria-hidden="true">
             <Icon name={open ? 'chevron-up' : 'chevron-down'} slot="row" />
           </span>
         </button>
         <div class="ledger-drawer" data-open={open ? 'true' : 'false'} inert={!open}>
           <div class="ledger-drawer-clip">
-            <!-- The role unrolls as a parchment scroll (owner, 2026-10-19):
+            <!-- The role unrolls as a parchment scroll (2026-10-19):
               the paper and its upper roller here, the lower roller after the
               clip (styles.css, "a role opens as a scroll"). -->
             <div class="ledger-scroll">

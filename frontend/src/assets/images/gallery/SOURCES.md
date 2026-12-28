@@ -1,26 +1,21 @@
 # Gallery placeholder photography — sources and licence
 
-Owner UX directive, issue 176: eight different royalty-free 4K photographs,
-curled once from Lorem Picsum with fixed seeds and vendored into this
-repository (no runtime fetch). Real photography replaces every row here
-later; nothing about this note or the code that reads these files claims to
-know what any photograph depicts.
+The gallery placeholders are eight different royalty-free 4K photographs
+downloaded from Lorem Picsum with fixed seeds (issue 176). They are stored
+in the repository and require no runtime fetch from Picsum. Their filenames
+identify placeholders without describing what each photograph depicts.
 
 **Licence.** Lorem Picsum serves Unsplash photography under the Unsplash
 Licence: free to use, no attribution required. That is what was verified
 here; nothing more is claimed.
 
 **Pipeline note (AGENTS.md requirement 11).** The origin's separate media
-pipeline (`src/lib/media.ts` + the Go server's `/media/` route) needs an
-operator-provisioned, read-only data volume (ADR 0012) that a frontend-only
-change cannot provision — enabling it is a platform/deploy decision, still
-pending. Routing these eight placeholders through that pipeline today would
-mean the gallery keeps showing empty frames, which is exactly the "8 ugly
-placeholder boxes" problem issue 176 asks to fix. Vendoring these two-encode
-WebP pairs directly is issue 176's own explicit, dated instruction and a
-narrow, stated exception to requirement 11's general rule — scoped to this
-temporary placeholder set alone, reviewed here, and retired the day real
-photography replaces it.
+pipeline (`src/lib/media.ts` + the Go server's `/media/` route) needs a
+read-only data volume provisioned by the operator (ADR 0012). These WebP
+pairs keep the placeholders available without that volume. The exception
+to requirement 11 applies only to the eight pairs reviewed in issue 176.
+Remove the placeholders and the exception when the gallery switches to
+operator-provided photography.
 
 **Encoding.** Each row below is fetched once at `3840x2160` (4K, 16:9) from
 `https://picsum.photos/seed/<seed>/3840/2160`, then re-encoded locally to two

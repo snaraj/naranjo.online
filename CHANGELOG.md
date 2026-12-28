@@ -7,6 +7,13 @@ Git, image, and GitHub Release tags use the exact plain `vX.Y.Z` form.
 
 ## [Unreleased]
 
+## [0.1.106] - 2026-12-26
+
+### Changed
+
+- Clarified the asset sources, layout rules and data contracts in the site
+  documentation and source comments. The interface is unchanged (#447).
+
 ## [0.1.105] - 2026-12-25
 
 ### Security

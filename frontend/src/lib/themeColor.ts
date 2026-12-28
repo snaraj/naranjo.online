@@ -1,7 +1,7 @@
-// The colour the browser's own chrome is told to wear (owner directive,
-// 2026-09-04, issue 294: on a phone the toolbars sat in their own grey above
+// The colour the browser's own chrome is told to wear (2026-09-04, issue 294: on a
+// phone the toolbars sat in their own grey above
 // the page, and the join read as a second bar). The sheet is the night's on
-// every visit (owner, 2026-10-19), so the shell calls syncThemeColor once the
+// every visit (2026-10-19), so the shell calls syncThemeColor once the
 // phase is written at hydration, and again if a phase is ever written anew.
 
 // themeColorToken is the one token the browser's chrome wears: the sheet.
