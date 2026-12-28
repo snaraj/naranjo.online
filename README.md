@@ -1,9 +1,17 @@
+<div align="center">
+
 # naranjo.online
 
-[Samuel Naranjo's portfolio](https://naranjo.online) brings together a work
-history, a calendar of development activity and a gallery of drawings,
-photographs and films. Pick a day on the calendar to explore the numbers
-behind it. Open a gallery tile to step through the collection.
+Samuel Naranjo’s work, development activity and gallery.
+
+**[Visit the portfolio](https://naranjo.online)** · [Activity panels](#panels) · [Response sizes](#response-sizes) · [Gallery](#media)
+
+![The portfolio artwork shows a white dragon working at a laptop beside the SN monogram](frontend/public/og.png)
+
+</div>
+
+Pick a day on the calendar to explore the numbers behind it. Open a
+gallery tile to step through drawings, photographs and films.
 
 The work history travels with the site. A contribution count can change
 minutes after a build, and the source of that count can go offline.
@@ -181,7 +189,9 @@ for each platform's software bill of materials. A weekly read-only audit
 repeats the checks. The pre-manifest alias and SBOM proof is required
 before publication. See [security policy](SECURITY.md).
 
-## License
+<a id="license"></a>
+
+## Rights and attribution
 
 The [MIT license](LICENSE) covers the code. All rights reserved for site
 text, images, video, audio and branding. Third-party materials retain
